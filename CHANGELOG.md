@@ -14,6 +14,7 @@
 - **Breaking:** removed the `gradient` variant from `Card`
 - removed the `custom_setup.css` theme generator
 - **Breaking (visual):** WCAG 2.2 AA colour fixes across all themes (default, EOSC, eLTER, light and dark): added `--control`, `--control-foreground` and `--border-control` tokens, `text-link` for brand-coloured text, and darker/lighter chart colours
+- Fixed placeholder text in `Input`, `Textarea`, `SelectTrigger` and `CommandInput` using the body text colour instead of `text-muted`, which made empty fields look filled in
 
 ## v0.2.0
 
