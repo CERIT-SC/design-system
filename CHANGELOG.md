@@ -12,6 +12,7 @@
 - Fixed outdated Sidebar styling notes in the Sidebar docs
 - Fixed Stepper docs examples that omitted `totalSteps`, which made the step count come from the number of child components instead of the steps
 - **Breaking:** removed the `gradient` variant from `Card`
+- removed the `custom_setup.css` theme generator
 - **Breaking (visual):** WCAG 2.2 AA colour fixes across all themes (default, EOSC, eLTER, light and dark): added `--control`, `--control-foreground` and `--border-control` tokens, `text-link` for brand-coloured text, and darker/lighter chart colours
 
 ## v0.2.0
@@ -51,7 +52,7 @@
 
 ## v0.1.7
 
-- custom color palette available in beta
+- custom color palette available in beta (removed in v1.0.0)
 
 ## v0.1.6
 

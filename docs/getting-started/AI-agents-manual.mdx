@@ -148,7 +148,6 @@ Package exports:
 - `@e-infra/design-system/setup.css` — required base CSS and default e-INFRA CZ theme
 - `@e-infra/design-system/eosc_setup.css` — EOSC theme (optional, on top of `setup.css`)
 - `@e-infra/design-system/elter_setup.css` — eLTER theme (optional, on top of `setup.css`)
-- `@e-infra/design-system/custom_setup.css` — 3-color custom theme generator (optional, on top of `setup.css`)
 
 Use `cn(...)` from the package to merge class names (`clsx` + `tailwind-merge`).
 
@@ -168,19 +167,11 @@ Never write `dark:` overrides on semantic token classes — they are already the
 Branding themes are switched with `data-theme` on the **same element** as `.dark`:
 
 ```tsx
-<html data-theme="eosc" className="dark">   {/* "eosc" | "elter" | "custom"; omit for the default theme */}
+<html data-theme="eosc" className="dark">   {/* "eosc" | "elter"; omit for the default theme */}
 ```
 
 - EOSC needs the app to load Roboto and set `--font-roboto` (body and headings); eLTER needs Montserrat and `--font-montserrat` (headings only). Code text in both still uses Atkinson Hyperlegible Mono.
-- Custom theme: import `custom_setup.css`, then define three colors — everything else (ramps, foregrounds, dark mode) is derived:
-
-```css
-[data-theme="custom"] {
-  --brand-primary:   #6d28d9;
-  --brand-secondary: #db2777;
-  --brand-tertiary:  #0d9488;
-}
-```
+- Custom brand colours: there is no theme generator. Write a `[data-theme="mybrand"]` block and a `[data-theme="mybrand"].dark` block that override the colour tokens from `setup.css`, load them after `setup.css`, and set `data-theme="mybrand"` — see the template in [Themes → Custom Colours](/docs/foundations/themes#custom-colours).
 
 ---
 
