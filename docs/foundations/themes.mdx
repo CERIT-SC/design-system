@@ -147,75 +147,160 @@ Each color family includes a 50-950 shade ramp for styling:
 <div className="text-primary-900">Near-black</div>
 ```
 
-## Custom Themes from 3 Colors
+## Custom Colours
 
-You don't need to fork `setup.css` to brand the system. Import the **custom theme
-generator** and define just three colors — primary, secondary, and tertiary. It
-derives the full 50–950 shade ramps, readable foregrounds, and a sensible dark
-mode for you. Nothing else (radius, spacing, transitions, animations) is exposed
-or overridable, so consumers can't accidentally break layout or motion.
-
-### 1. Import the generator
-
-```tsx
-// app/globals.css or index.tsx
-import '@e-infra/design-system/setup.css';         // required base
-import '@e-infra/design-system/custom_setup.css';   // 3-color generator
-```
-
-### 2. Define your three brand colors
-
-Set them on the `[data-theme="custom"]` selector anywhere in your own CSS:
+The design system has no theme generator. To use your own brand colours, copy
+the template below into your app's CSS, load it **after** `setup.css`, replace
+the hex values, and set `data-theme="mybrand"` on `<html>`. Any token you leave
+out falls back to the default e-INFRA CZ theme.
 
 ```css
-/* your-theme.css */
-[data-theme="custom"] {
-  --brand-primary:   #6d28d9;
-  --brand-secondary: #db2777;
-  --brand-tertiary:  #0d9488;
+/* mybrand.css — load after '@e-infra/design-system/setup.css'.
+   Values below are the default e-INFRA CZ theme; replace them with yours. */
+
+/* ─── Light mode ──────────────────────────────────────────── */
+[data-theme="mybrand"] {
+  --text-heading: #2f2557;
+
+  /* Brand */
+  --primary:            #2f2557;
+  --primary-foreground: #ffffff;
+  --secondary:            #d9d6e6;
+  --secondary-foreground: #2f2543;
+  --tertiary:            #d3eef3;
+  --tertiary-foreground: #0e444e;
+
+  /* Links and form-control indicators */
+  --link:               #2f2557;
+  --control:            #2f2557;
+  --control-foreground: #ffffff;
+
+  /* Borders */
+  --border-focus:   #2f2557;
+  --border-control: #6e6a82;
+
+  /* First chart series follows the brand */
+  --chart-1: #2f2557;
+
+  /* Shade ramps */
+  --color-primary-50:  #ebeaf5;
+  --color-primary-100: #d8d5eb;
+  --color-primary-200: #b5aeda;
+  --color-primary-300: #9086c7;
+  --color-primary-400: #7061b2;
+  --color-primary-500: #4e3f8b;
+  --color-primary-600: #2f2557;
+  --color-primary-700: #251d47;
+  --color-primary-800: #1b1436;
+  --color-primary-900: #120d27;
+  --color-primary-950: #080516;
+
+  --color-secondary-50:  #f7f6f9;
+  --color-secondary-100: #ebeaf2;
+  --color-secondary-200: #d9d6e6;
+  --color-secondary-300: #bbb5d2;
+  --color-secondary-400: #a199c1;
+  --color-secondary-500: #857aae;
+  --color-secondary-600: #6b5d98;
+  --color-secondary-700: #504476;
+  --color-secondary-800: #382f55;
+  --color-secondary-900: #201a32;
+  --color-secondary-950: #120e20;
+
+  --color-tertiary-50:  #f4fbfc;
+  --color-tertiary-100: #e9f6f9;
+  --color-tertiary-200: #d3eef3;
+  --color-tertiary-300: #9cd2db;
+  --color-tertiary-400: #82b0b8;
+  --color-tertiary-500: #6b9298;
+  --color-tertiary-600: #537277;
+  --color-tertiary-700: #3e565a;
+  --color-tertiary-800: #283a3d;
+  --color-tertiary-900: #162123;
+  --color-tertiary-950: #0c1516;
+
+  /* Surfaces (--background, --surface, --surface-raised), text, semantic
+     colours (--info, --success, …) and --chart-2 … --chart-7 can be
+     overridden the same way — see setup.css for the full list. */
+}
+
+/* ─── Dark mode ───────────────────────────────────────────── */
+[data-theme="mybrand"].dark {
+  --text-heading: #b5aeda;
+
+  /* Brand */
+  --primary:            #564597;
+  --primary-foreground: #fcfcfd;
+  --secondary:            #aca4c8;
+  --secondary-foreground: #0f0e14;
+  --tertiary:            #9cd2db;
+  --tertiary-foreground: #0c1516;
+
+  /* --primary is a fill here — text and indicators need a lighter step */
+  --link:               #9086c7;
+  --control:            #9086c7;
+  --control-foreground: #0f0e14;
+
+  /* Borders */
+  --border-focus:   #d9d6e6;
+  --border-control: #736f87;
+
+  --chart-1: #7262b7;
+
+  /* Ramps — repeat them here, or adjust them for dark surfaces */
+  --color-primary-50:  #ebeaf5;
+  --color-primary-100: #d8d5eb;
+  --color-primary-200: #b5aeda;
+  --color-primary-300: #9086c7;
+  --color-primary-400: #7061b2;
+  --color-primary-500: #4e3f8b;
+  --color-primary-600: #2f2557;
+  --color-primary-700: #251d47;
+  --color-primary-800: #1b1436;
+  --color-primary-900: #120d27;
+  --color-primary-950: #080516;
+
+  --color-secondary-50:  #f7f6f9;
+  --color-secondary-100: #ebeaf2;
+  --color-secondary-200: #d9d6e6;
+  --color-secondary-300: #bbb5d2;
+  --color-secondary-400: #a199c1;
+  --color-secondary-500: #857aae;
+  --color-secondary-600: #6b5d98;
+  --color-secondary-700: #504476;
+  --color-secondary-800: #382f55;
+  --color-secondary-900: #201a32;
+  --color-secondary-950: #120e20;
+
+  --color-tertiary-50:  #f4fbfc;
+  --color-tertiary-100: #e9f6f9;
+  --color-tertiary-200: #d3eef3;
+  --color-tertiary-300: #9cd2db;
+  --color-tertiary-400: #82b0b8;
+  --color-tertiary-500: #6b9298;
+  --color-tertiary-600: #537277;
+  --color-tertiary-700: #3e565a;
+  --color-tertiary-800: #283a3d;
+  --color-tertiary-900: #162123;
+  --color-tertiary-950: #0c1516;
 }
 ```
 
-### 3. Activate the theme
-
 ```tsx
-<html data-theme="custom">              {/* light */}
-<html data-theme="custom" class="dark"> {/* dark  */}
+// app/globals.css or index.tsx
+import '@e-infra/design-system/setup.css';
+import './mybrand.css';
+
+<html data-theme="mybrand">              {/* light */}
+<html data-theme="mybrand" class="dark"> {/* dark  */}
 ```
 
-That's it. `bg-primary`, `text-tertiary-foreground`, `bg-primary-100`, and every
-other token-based utility now reflect your colors in both light and dark mode.
-
-### How it works
-
-The library is built with Tailwind v4 `@theme inline`, so utilities compile to
-`var(--primary)` and read their value **at runtime**. The generator scopes a set
-of `color-mix()`-derived ramps and auto-contrast foregrounds to
-`[data-theme="custom"]`, seeded from your three `--brand-*` inputs — no rebuild,
-no JavaScript, and the internal hand-tuned themes (default, EOSC) are untouched.
-
-### Optional fine-tuning
-
-All of these have automatic fallbacks; set them only if you want more control:
-
-| Token | Purpose |
-|-------|---------|
-| `--brand-primary-dark` / `--brand-secondary-dark` / `--brand-tertiary-dark` | Pin explicit dark-mode seeds (otherwise the light seeds are auto-lightened). |
-| `--brand-fg-threshold` | Lightness cutoff (default `0.62`) for flipping foreground text between black and white. |
-
-> Requires evergreen browsers for `color-mix()` and relative color syntax —
-> Chrome 119+, Safari 16.4+, Firefox 128+.
-
-### Need full control?
-
-For a completely bespoke theme (custom surfaces, semantic colors, charts, or
-hand-tuned ramps), define a `[data-theme="yourtheme"]` block that overrides the
-raw tokens directly — see the shipped [setup.css](https://github.com/CERIT-SC/design-system/blob/main/lib_public/setup.css),
-[eosc_setup.css](https://github.com/CERIT-SC/design-system/blob/main/lib_public/eosc_setup.css),
+The shipped [setup.css](https://github.com/CERIT-SC/design-system/blob/main/lib_public/setup.css),
+[eosc_setup.css](https://github.com/CERIT-SC/design-system/blob/main/lib_public/eosc_setup.css)
 and [elter_setup.css](https://github.com/CERIT-SC/design-system/blob/main/lib_public/elter_setup.css)
-as references for the complete token list.
+are complete references for every token.
 
-Set every token in **both** your light block and your `[data-theme="yourtheme"].dark`
+Set every token you override in **both** your light block and your `[data-theme="mybrand"].dark`
 block — including `--link`, `--control`, `--control-foreground` and
 `--border-control`. A token missing from the dark block resolves to either the
 default theme's dark value or your light value, depending on stylesheet order —
