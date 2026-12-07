@@ -1,10 +1,10 @@
 # Tabs
 
-Tabs organize content into multiple sections that can be toggled to reveal different content while keeping the same container.
+Tabs organize content into multiple sections that can be toggled to reveal different content while keeping the same container. The default look is an underlined tab row, as in most design systems. The pill-shaped look, often called a segmented control, is available as `variant="segmented"`.
 
 <ComponentPreview>
   <Tabs defaultValue="account" className="w-full max-w-md">
-    <TabsList className="grid w-full grid-cols-2">
+    <TabsList>
       <TabsTrigger value="account">Account</TabsTrigger>
       <TabsTrigger value="password">Password</TabsTrigger>
     </TabsList>
@@ -83,6 +83,39 @@ import {
 
 ## Variants and states
 
+### Underline (default)
+
+A row of tabs on a bottom border, with a bar under the selected tab. Use it for sections of a page or a card.
+
+### Segmented
+
+<ComponentPreview>
+  <Tabs defaultValue="day" className="w-full max-w-md">
+    <TabsList variant="segmented">
+      <TabsTrigger value="day">Day</TabsTrigger>
+      <TabsTrigger value="week">Week</TabsTrigger>
+      <TabsTrigger value="month">Month</TabsTrigger>
+    </TabsList>
+    <TabsContent value="day" className="text-sm text-text">
+      {"Events for today."}
+    </TabsContent>
+    <TabsContent value="week" className="text-sm text-text">
+      {"Events for this week."}
+    </TabsContent>
+    <TabsContent value="month" className="text-sm text-text">
+      {"Events for this month."}
+    </TabsContent>
+  </Tabs>
+</ComponentPreview>
+
+Pill-shaped buttons in a filled track, also called a segmented control. Use it for two to four short options that switch the view of the same content, such as Day / Week / Month. It still behaves as tabs: each option shows its own panel. If the options do not show a panel but set a value or a tool state, use [Toggle Group](/docs/components/primitives/toggle-group) instead.
+
+```tsx
+<TabsList variant="segmented">...</TabsList>
+```
+
+### General
+
 - Use few tabs that fit on one line, with short text labels. Icon-only tabs are discouraged because they have no visible name.
 - Avoid disabled tabs. A tab users cannot open gives no way to learn why; hide it or explain the condition in the page.
 - `defaultValue` for uncontrolled use, `value` with `onValueChange` for controlled use.
@@ -135,6 +168,14 @@ import {
 | className     | string                  | -       | Additional CSS classes            |
 | ...props      | React.ComponentProps    | -       | Radix UI Tabs props               |
 
+### TabsList
+
+| Prop      | Type                         | Default       | Description                                         |
+| --------- | ---------------------------- | ------------- | --------------------------------------------------- |
+| variant   | `"underline" \| "segmented"` | `"underline"` | Underlined tab row or pill-shaped segmented control |
+| className | string                       | -             | Additional CSS classes                              |
+| ...props  | React.ComponentProps         | -             | Radix UI List props                                 |
+
 ### TabsTrigger
 
 | Prop      | Type                 | Default | Description            |
@@ -145,5 +186,5 @@ import {
 
 ## Related
 
-- [Accordion](/docs/components/primitives/accordion), [Stepper](/docs/components/primitives/stepper), [NavigationMenu](/docs/components/primitives/navigation-menu).
+- [Toggle Group](/docs/components/primitives/toggle-group), [Accordion](/docs/components/primitives/accordion), [Stepper](/docs/components/primitives/stepper), [NavigationMenu](/docs/components/primitives/navigation-menu).
 - Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/tabs/overview

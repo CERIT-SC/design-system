@@ -210,19 +210,9 @@ export default function ComponentsOverview() {
             </Breadcrumb>
 
             <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="bg-surface rounded-md p-1">
-                <TabsTrigger
-                  value="overview"
-                  className="data-[state=active]:bg-primary text-sm text-text-muted data-[state=active]:text-primary-foreground rounded-md px-3 py-1"
-                >
-                  Overview
-                </TabsTrigger>
-                <TabsTrigger
-                  value="details"
-                  className="data-[state=active]:bg-primary text-sm text-text-muted data-[state=active]:text-primary-foreground rounded-md px-3 py-1"
-                >
-                  Details
-                </TabsTrigger>
+              <TabsList>
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="details">Details</TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="p-4">
                 Project overview content goes here.

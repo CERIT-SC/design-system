@@ -396,6 +396,7 @@ Default value first. Values not listed here do not exist — e.g. there is no `p
 | `CardTitle`                                            | `asChild`                                                           | Renders your own heading element. Default is `h3`; use `<CardTitle asChild><h2>...</h2></CardTitle>` for another level                                                                                                    |
 | `Card`                                                 | `animation`                                                         | `static` · `translate` (lifts on hover)                                                                                                                                                                                   |
 | `CardMedia`                                            | `aspectRatio`                                                       | `video` · `square` · `auto`. Renders an `<img>` (pass `src`, `alt`) or `asChild` for your own image component                                                                                                             |
+| `TabsList`                                             | `variant`                                                           | `underline` (tab row with a bar under the selected tab) · `segmented` (pill buttons in a track, a "segmented control"). Both show panels; for a value without panels use `ToggleGroup`                                    |
 | `Toggle` / `ToggleGroup`                               | `variant`, `size`                                                   | `default` · `outline`; `default` · `sm` · `lg`. `ToggleGroup` also takes `spacing` (number, default `0`)                                                                                                                  |
 | `SelectTrigger`                                        | `size`                                                              | `default` · `sm`                                                                                                                                                                                                          |
 | `Checkbox` / `Switch` / `RadioGroup` / `SelectTrigger` | `readOnly`                                                          | `false`. Keeps the value visible and focusable but blocks changes (`aria-readonly`)                                                                                                                                       |
@@ -763,20 +764,21 @@ Every component page in the docs has **When to use** and **When not to use** sec
 
 **Choices and input**
 
-| Situation                                         | Use                                         | Not                                    |
-| ------------------------------------------------- | ------------------------------------------- | -------------------------------------- |
-| Pick exactly one of fewer than about 7 options    | `RadioGroup` (all options stay visible)     | `Select`, a row of `Button`s           |
-| Pick one of about 7 or more                       | `Select`                                    | `RadioGroup`                           |
-| Long list the user must search                    | `Popover` + `Command` (combobox)            | `Select`                               |
-| Pick several options                              | `Checkbox` group in a `Fieldset`            | `RadioGroup`, `Select`                 |
-| Single yes/no in a form, saved on submit          | `Checkbox`                                  | `Switch`                               |
-| Setting that takes effect immediately             | `Switch`                                    | `Checkbox`                             |
-| Pressed state of a tool or view (bold, grid/list) | `Toggle` / `ToggleGroup`                    | `Switch`, `Button`                     |
-| Switch between sections of the same content       | `Tabs`                                      | `ToggleGroup`, `Pagination`            |
-| Known date (birth date, document date)            | `Input` with a format hint or `type="date"` | `Calendar` alone                       |
-| Exact number                                      | `Input`                                     | `Slider` alone                         |
-| Multi-line text                                   | `Textarea`; chat composer: `MessageInput`   | `Input`                                |
-| Action menu from a visible trigger                | `DropdownMenu`                              | `Select` (values), `ContextMenu` alone |
+| Situation                                                   | Use                                         | Not                                    |
+| ----------------------------------------------------------- | ------------------------------------------- | -------------------------------------- |
+| Pick exactly one of fewer than about 7 options              | `RadioGroup` (all options stay visible)     | `Select`, a row of `Button`s           |
+| Pick one of about 7 or more                                 | `Select`                                    | `RadioGroup`                           |
+| Long list the user must search                              | `Popover` + `Command` (combobox)            | `Select`                               |
+| Pick several options                                        | `Checkbox` group in a `Fieldset`            | `RadioGroup`, `Select`                 |
+| Single yes/no in a form, saved on submit                    | `Checkbox`                                  | `Switch`                               |
+| Setting that takes effect immediately                       | `Switch`                                    | `Checkbox`                             |
+| Pressed state of a tool or view (bold, grid/list)           | `Toggle` / `ToggleGroup`                    | `Switch`, `Button`                     |
+| Switch between sections of the same content                 | `Tabs`                                      | `ToggleGroup`, `Pagination`            |
+| 2 to 4 short views of the same content (Day / Week / Month) | `Tabs` with `TabsList variant="segmented"`  | `ToggleGroup` (it shows no panel)      |
+| Known date (birth date, document date)                      | `Input` with a format hint or `type="date"` | `Calendar` alone                       |
+| Exact number                                                | `Input`                                     | `Slider` alone                         |
+| Multi-line text                                             | `Textarea`; chat composer: `MessageInput`   | `Input`                                |
+| Action menu from a visible trigger                          | `DropdownMenu`                              | `Select` (values), `ContextMenu` alone |
 
 **Feedback and status**
 

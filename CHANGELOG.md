@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Breaking (visual):** `Tabs` now look like tabs in other design systems: an underlined tab row with a bar under the selected tab. The previous pill look is a segmented control, kept as `<TabsList variant="segmented">`
 - Added `Spinner`, `Tag`, `Fieldset` (with `FieldsetLegend`, `FieldsetDescription`, `FieldsetError`), `ErrorSummary` (with heading, list, item and link parts) and `SkipLink` components
 - Added `H5` and `H6` typography components; `H1` to `H6` now accept `asChild`
 - Added `loading` prop to `Button` (shows a `Spinner`, sets `aria-busy`, blocks clicks)
