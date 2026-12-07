@@ -1,10 +1,22 @@
 # Calendar
 
-Calendar provides a date picker component with month and year navigation for selecting dates.
+Calendar is a month grid for choosing a date, a range of dates or several dates. It is a building block, not a finished date field. For most forms, pair it with a text input or a popover (see below).
 
 <ComponentPreview>
   <Calendar mode="single" />
 </ComponentPreview>
+
+## When to use
+
+- The user needs to see the surrounding days: booking a slot, picking a deadline relative to other dates, choosing a range.
+- The date is close to today, so browsing a month is faster than typing.
+- Availability matters and unavailable days should be visible but not selectable.
+
+## When not to use
+
+- The user already knows the date, such as a birth date or a document date. Use an [Input](/docs/components/primitives/input) with a clear format hint or a native `type="date"` input. Typing is faster and works better with assistive technology.
+- You need a time as well as a date. Use separate, labelled inputs; Calendar only selects days.
+- The date is far in the past or future. Month-by-month navigation is slow, so use typed input or the `dropdown` caption layout.
 
 ## Usage
 
@@ -13,6 +25,56 @@ import { Calendar } from "@e-infra/design-system";
 
 <Calendar mode="single" selected={date} onSelect={setDate} />;
 ```
+
+To pick a date from a field, place the Calendar inside a [Popover](/docs/components/primitives/popover) and keep a typed input next to it as the primary route.
+
+## Variants and states
+
+| Need             | How                                                        |
+| ---------------- | ---------------------------------------------------------- |
+| One date         | `mode="single"`                                            |
+| Start and end    | `mode="range"`                                             |
+| Several dates    | `mode="multiple"`                                          |
+| Unavailable days | `disabled` (a matcher, array or function) from `DayPicker` |
+| Quick year jump  | `captionLayout="dropdown"`                                 |
+| Initial month    | `defaultMonth`                                             |
+
+Read-only and loading states are not supported. If a date must not change, show it as plain text.
+
+Make unavailable days obvious and say why in text near the calendar (for example "Closed on weekends"). Do not rely on the dimmed style alone.
+
+## Content
+
+- Write dates in one format across the product and show the expected format next to any typed field.
+- Label the field by what the date means ("Start date"), not "Date".
+- Use the same wording for ranges throughout: "Start date" and "End date".
+
+## Accessibility
+
+### Handled by the component
+
+- The grid is built on `react-day-picker`, which exposes the days as a keyboard-navigable grid with accessible names for the days and the month navigation.
+- Navigation buttons are real buttons with focus rings.
+
+### Your responsibility
+
+- Provide a text alternative to picking in the grid: a typed input, or at least a way to reach the date without a pointer.
+- Label the field that owns the calendar and say what format the typed value takes (WCAG 3.3.2).
+- Explain disabled dates in text, not only by colour (WCAG 1.4.1).
+- When the calendar opens in a popover, return focus to the trigger on close (the Popover does this for you).
+
+### Keyboard
+
+| Key                             | Action                                               |
+| ------------------------------- | ---------------------------------------------------- |
+| Arrow keys                      | Move between days                                    |
+| `Enter` / `Space`               | Select the focused day                               |
+| `PageUp` / `PageDown`           | Previous / next month                                |
+| `Shift` + `PageUp` / `PageDown` | Previous / next year                                 |
+| `Home` / `End`                  | Start / end of the week                              |
+| `Tab`                           | Move to the next control (navigation, then the grid) |
+
+Verify the exact behaviour in Storybook, since it comes from `DayPicker`.
 
 ## Props
 
@@ -30,15 +92,12 @@ import { Calendar } from "@e-infra/design-system";
 | formatters      | object                            | -        | Custom date formatters                  |
 | components      | object                            | -        | Custom component overrides              |
 
-## Notes
+`Calendar` forwards the rest of the `DayPicker` props, so selection limits, disabled dates and other behaviour are configured directly. `buttonVariant` only changes the navigation buttons rendered by the wrapper.
 
-- `Calendar` forwards the rest of the `DayPicker` props, so you can configure selection limits, disabled dates, and other behavior directly.
-- The `buttonVariant` prop only changes the navigation buttons rendered by the wrapper, not the rest of the `DayPicker` UI.
+## Related
 
-## Modes
+- [Popover](/docs/components/primitives/popover): host the calendar behind a field.
+- [Input](/docs/components/primitives/input): the typed-date route.
+- [Form](/docs/components/primitives/form): validation and error messages for date fields.
 
-| Mode       | Description               |
-| ---------- | ------------------------- |
-| `single`   | Select one date           |
-| `range`    | Select start and end date |
-| `multiple` | Select multiple dates     |
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/datepicker/overview and https://designsystemet.no/en/patterns/date-and-time

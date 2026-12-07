@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- Added `Spinner`, `Tag`, `Fieldset` (with `FieldsetLegend`, `FieldsetDescription`, `FieldsetError`), `ErrorSummary` (with heading, list, item and link parts) and `SkipLink` components
+- Added `H5` and `H6` typography components; `H1` to `H6` now accept `asChild`
+- Added `loading` prop to `Button` (shows a `Spinner`, sets `aria-busy`, blocks clicks)
+- Added `fieldId` prop to `FormItem`
+- Added `readOnly` prop to `Checkbox`, `Switch`, `RadioGroup` and `SelectTrigger`; `Switch` now has `aria-invalid` styles
+- Added `hidePreviousOnFirstStep` prop to `StepperFooter`
+- Added `asChild` to `AlertTitle` and `CardTitle` so the heading level can be chosen (`CardTitle` stays an `h3` by default)
+- Added docs pages for `alert-dialog`, `aspect-ratio`, `carousel`, `chart`, `command`, `context-menu`, `error-summary`, `fieldset`, `popover`, `resizable`, `scroll-area`, `sheet`, `skip-link`, `sonner`, `spinner`, `tag`, `toggle` and `toggle-group`; rewrote the other component pages to a common structure (when to use, accessibility, keyboard, related)
+- Reduced motion: `Button`, `Skeleton`, `Spinner` and the `Card` translate animation respect `prefers-reduced-motion`
+- Visual: `Input` and `Textarea` show read-only styles
+- Label strings: `Pagination` and `Breadcrumb` now announce screen reader labels ("Pagination", "Previous page", "Next page", "Breadcrumb"); tests that query by these labels may need updating
+- `FeedbackForm` markup changed: it now uses `Fieldset` + `RadioGroup` and a labelled `Textarea`; props and the submitted payload are unchanged
+- Updated the AI agents manual with the new components, props, SkipLink in the page layouts and heading-level guidance
+
 ## v0.3.0
 
 - **Breaking (visual):** updated the default e-INFRA CZ theme fonts: Atkinson Hyperlegible Next for headings (`h1`–`h6`), Source Sans 3 for body text and Atkinson Hyperlegible Mono for code.

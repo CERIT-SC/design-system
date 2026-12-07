@@ -43,6 +43,24 @@ export const Disabled: Story = {
   ),
 };
 
+export const ReadOnly: Story = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      <Switch id="switch-readonly" readOnly defaultChecked />
+      <Label htmlFor="switch-readonly">Managed by your administrator</Label>
+    </div>
+  ),
+};
+
+export const Invalid: Story = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      <Switch id="switch-invalid" aria-invalid />
+      <Label htmlFor="switch-invalid">Enable two-factor sign-in</Label>
+    </div>
+  ),
+};
+
 export const WithLabel: Story = {
   render: () => (
     <div className="flex items-center gap-3">

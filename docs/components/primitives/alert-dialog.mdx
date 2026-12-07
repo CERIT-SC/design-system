@@ -1,0 +1,127 @@
+# Alert Dialog
+
+An alert dialog interrupts the user to confirm a choice that is hard or impossible to undo. It must be answered; clicking outside does not close it.
+
+<ComponentPreview>
+  <AlertDialog>
+    <AlertDialogTrigger asChild>
+      <Button variant="error">Delete project</Button>
+    </AlertDialogTrigger>
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+        <AlertDialogDescription>
+          All files, settings and members of this project will be removed. This
+          cannot be undone.
+        </AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel>Keep project</AlertDialogCancel>
+        <AlertDialogAction variant="error">Delete project</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+</ComponentPreview>
+
+## When to use
+
+- Deleting data, revoking access or any action the user cannot take back.
+- A choice with a large side effect, such as leaving a page with unsaved work.
+
+## When not to use
+
+- Ordinary tasks and forms: use a [Dialog](/docs/components/primitives/dialog).
+- Reversible actions: do the action and offer undo instead of asking first.
+- Passive information: use an [Alert](/docs/components/primitives/alert).
+- Frequent actions. Confirming everything teaches people to click through without reading.
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+  Button,
+} from "@e-infra/design-system";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="error">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+      <AlertDialogDescription>
+        All files, settings and members will be removed. This cannot be undone.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Keep project</AlertDialogCancel>
+      <AlertDialogAction variant="error" onClick={handleDelete}>
+        Delete project
+      </AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>;
+```
+
+## Variants and states
+
+- `AlertDialogCancel` defaults to the `outline` button variant, so the safe choice looks calmer than the action.
+- `AlertDialogAction` takes the `variant` and `size` of `Button`. Use `error` for destructive actions and the default for other confirmations.
+- Both buttons close the dialog. For an action that can fail, use a controlled `open` state and close it yourself.
+- There is no close icon and no dismissal by outside click. This is intentional.
+
+## Content
+
+- Title: a question that names the object ("Delete this project?").
+- Description: state the consequence in plain words, and say if it cannot be undone.
+- Button labels repeat the verb ("Delete project", "Keep project"). Avoid "Yes" and "No".
+
+## Accessibility
+
+### Handled by the component
+
+- Radix renders `role="alertdialog"` and links the title and description to it.
+- Focus starts on the Cancel button, the least destructive choice, then is trapped until the dialog closes.
+- Escape cancels. Focus returns to the trigger afterwards.
+
+### Your responsibility
+
+- Always provide a title and a description (WCAG 4.1.2).
+- Keep the wording of the title and the action in sync, so the action makes sense when read alone (WCAG 2.4.6).
+- Do not use it for non-critical messages; the strong interruption is its signal.
+
+### Keyboard
+
+| Key                 | Action                          |
+| ------------------- | ------------------------------- |
+| `Tab` / `Shift+Tab` | Moves between Cancel and Action |
+| `Enter` / `Space`   | Activates the focused button    |
+| `Escape`            | Cancels and closes              |
+
+## Props
+
+`AlertDialog`, `AlertDialogTrigger` and the layout parts forward the props of the matching Radix UI Alert Dialog part. The button parts add the props below.
+
+### AlertDialogAction / AlertDialogCancel
+
+| Prop      | Type                 | Default                                    | Description                    |
+| --------- | -------------------- | ------------------------------------------ | ------------------------------ |
+| variant   | Button `variant`     | `outline` for Cancel, `default` for Action | Button style                   |
+| size      | Button `size`        | `default`                                  | Button size                    |
+| className | string               | -                                          | Additional CSS classes         |
+| ...props  | React.ComponentProps | -                                          | Radix UI Action / Cancel props |
+
+## Related
+
+- [Dialog](/docs/components/primitives/dialog) for tasks that are not destructive
+- [Button](/docs/components/primitives/button) for the variants used by the actions
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/dialog/overview

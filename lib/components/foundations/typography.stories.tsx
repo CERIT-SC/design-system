@@ -4,6 +4,8 @@ import {
   H2,
   H3,
   H4,
+  H5,
+  H6,
   P,
   Lead,
   Strong,
@@ -47,6 +49,23 @@ export const AllTypography: StoryObj = {
       <div className="space-y-2">
         <Muted>SUB-SECTION (H4)</Muted>
         <H4>The quick brown fox jumps over the lazy dog</H4>
+      </div>
+
+      <div className="space-y-2">
+        <Muted>MINOR HEADING (H5)</Muted>
+        <H5>The quick brown fox jumps over the lazy dog</H5>
+      </div>
+
+      <div className="space-y-2">
+        <Muted>SMALLEST HEADING (H6)</Muted>
+        <H6>The quick brown fox jumps over the lazy dog</H6>
+      </div>
+
+      <div className="space-y-2">
+        <Muted>H2 LEVEL WITH H4 SIZE (asChild)</Muted>
+        <H4 asChild>
+          <h2>Section heading styled smaller</h2>
+        </H4>
       </div>
 
       <div className="space-y-2">

@@ -1,0 +1,92 @@
+# Skip Link
+
+Skip Link is a link that stays hidden until a keyboard user focuses it. It jumps past repeated page chrome, such as the header and navigation, straight to the main content.
+
+<ComponentPreview>
+  <SkipLink href="#main" className="not-sr-only static">Skip to main content</SkipLink>
+</ComponentPreview>
+
+The preview forces the link to be visible. In a real page it is invisible until it receives focus, so press `Tab` once on a fresh page load to see it.
+
+## When to use
+
+- Every page that has a header, navigation or other blocks before the main content.
+- Pages where keyboard and screen reader users would otherwise tab through dozens of links on each visit.
+
+## When not to use
+
+- As a replacement for a good landmark structure. Use `header`, `nav`, `main` and `footer` as well, see [Header](/docs/components/layout/header) and [Sidebar](/docs/components/layout/sidebar).
+- For in-page navigation such as a table of contents. Use a regular list of links or [Breadcrumb](/docs/components/primitives/breadcrumb) for location.
+- For moving focus after a validation error. Move focus from your form code, see [Form](/docs/components/primitives/form).
+
+## Usage
+
+```tsx
+import { SkipLink } from "@e-infra/design-system"
+
+<>
+  <SkipLink href="#main" />
+  <Header>{/* ... */}</Header>
+  <main id="main" tabIndex={-1}>
+    {/* page content */}
+  </main>
+</>
+```
+
+Place it as the first focusable element on the page. If a cookie banner sits at the top of the DOM, put the skip link after it so the banner can be answered first.
+
+The target needs `tabIndex={-1}`. Without it, some browsers move the scroll position but keep focus on the link, so the next `Tab` lands back in the header.
+
+## Variants and states
+
+| State | Behaviour |
+| ----- | --------- |
+| Resting | Visually hidden, still in the tab order and the accessibility tree |
+| Focused | Fixed at the top left of the viewport, above the sticky header (`z-[60]`, the header is `z-50`), with the standard focus ring |
+
+There are no visual variants and no disabled state. Pass `className` to adjust position or spacing.
+
+## Content
+
+- Default text is "Skip to main content". Keep it short and start with the verb.
+- If a page has several jump targets, use one skip link per target with a specific label, for example "Skip to results".
+- Write in the language of the page.
+
+## Accessibility
+
+### Handled by the component
+
+- Renders a native `a` element, so Enter activates it and the browser performs the fragment jump.
+- Hidden with the `sr-only` technique, not `display: none`, so it stays reachable by keyboard.
+- Visible focus indicator with `border-border-focus`, and a colour pair that meets WCAG 1.4.3 contrast.
+
+### Your responsibility
+
+- Make sure `href` points at an element that exists, with a matching `id` (WCAG 2.4.1 Bypass Blocks).
+- Give the target `tabIndex={-1}` so focus moves with the scroll position.
+- Keep it the first focusable element, ahead of the header and navigation.
+- Do not hide it with `display: none` or `visibility: hidden` through `className`.
+
+### Keyboard
+
+| Key | Behaviour |
+| --- | --------- |
+| `Tab` | Reveals the link when it is the first focusable element |
+| `Enter` | Moves focus to the target and scrolls it into view |
+| `Tab` (after Enter) | Continues from the target, skipping the header |
+
+## Props
+
+`SkipLink` accepts all native `a` props.
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| href | string | - | Required. Fragment of the target, for example `#main` |
+| children | React.ReactNode | `Skip to main content` | Link text |
+| className | string | - | Additional CSS classes |
+
+## Related
+
+[Header](/docs/components/layout/header) and [Sidebar](/docs/components/layout/sidebar) for the page shell, [Cookies Banner](/docs/components/compounds/cookies-banner) for the banner that comes before the link in the DOM.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/skip-link/overview

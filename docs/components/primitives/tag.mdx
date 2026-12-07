@@ -1,0 +1,87 @@
+# Tag
+
+Tags label an item with a short word that names its category or status, such as "Approved" or "Storage".
+
+<ComponentPreview>
+  <div className="flex flex-wrap gap-3">
+    <Tag>Draft</Tag>
+    <Tag variant="info">In review</Tag>
+    <Tag variant="success">Approved</Tag>
+    <Tag variant="warning">Expiring</Tag>
+    <Tag variant="error">Rejected</Tag>
+    <Tag appearance="outline">Storage</Tag>
+  </div>
+</ComponentPreview>
+
+## When to use
+
+- A category or status next to an item title, in a list row, card or table cell.
+- A short label that helps users scan many items.
+
+## When not to use
+
+- Counts and numeric markers: use [Badge](/docs/components/primitives/badge).
+- A message about the page or an area: use [Alert](/docs/components/primitives/alert).
+- Anything the user can click, remove or toggle: Tag is not interactive. Use [Button](/docs/components/primitives/button), [Toggle](/docs/components/primitives/toggle) or a link.
+
+## Usage
+
+```tsx
+import { Tag } from "@e-infra/design-system"
+
+<Tag variant="success">Approved</Tag>
+
+<ul aria-label="Project labels">
+  <li><Tag appearance="outline">Storage</Tag></li>
+  <li><Tag appearance="outline" variant="info">Compute</Tag></li>
+</ul>
+```
+
+## Variants and states
+
+| Prop       | Values                                                   | Intent                                         |
+| ---------- | -------------------------------------------------------- | ---------------------------------------------- |
+| variant    | `neutral` \| `info` \| `success` \| `warning` \| `error` | Meaning of the label; `neutral` is the default |
+| appearance | `subtle` \| `outline`                                    | Tinted fill, or border only                    |
+| size       | `sm` \| `default`                                        | Text size                                      |
+
+- Pick the variant from the meaning of the word, not from the page colours.
+- Invalid, read-only, disabled and loading states are not supported. The tag is static.
+
+## Content
+
+- One or two words, in sentence case, with no full stop.
+- Put it after the item title.
+- Keep wording consistent across the product: the same status always gets the same word and variant.
+
+## Accessibility
+
+### Handled by the component
+
+- Renders a plain `span` with text colour that passes AA contrast on every tint in all themes.
+
+### Your responsibility
+
+- Do not rely on colour alone to show status. The word itself must say it (WCAG 1.4.1).
+- When several tags sit together, put them in a list with an accessible name, for example `<ul aria-label="Project labels">` (WCAG 1.3.1).
+- Do not make a tag clickable. A tag that looks like a button misleads keyboard and screen reader users.
+
+### Keyboard
+
+Not focusable and no key handling.
+
+## Props
+
+| Prop       | Type                                                     | Default   | Description               |
+| ---------- | -------------------------------------------------------- | --------- | ------------------------- |
+| variant    | `neutral` \| `info` \| `success` \| `warning` \| `error` | `neutral` | Meaning of the label      |
+| appearance | `subtle` \| `outline`                                    | `subtle`  | Fill or border only       |
+| size       | `sm` \| `default`                                        | `default` | Text size                 |
+| asChild    | boolean                                                  | `false`   | Render as child component |
+| className  | string                                                   | -         | Additional CSS classes    |
+| ...props   | React.HTMLAttributes                                     | -         | Native span props         |
+
+## Related
+
+- [Badge](/docs/components/primitives/badge), [Alert](/docs/components/primitives/alert)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/tag/overview

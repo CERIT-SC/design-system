@@ -79,8 +79,21 @@ A composable navigation menu system built on Radix UI primitives. It provides a 
         <NavigationMenuIndicator />
       </NavigationMenu>
     </div>
+
   </div>
 </ComponentPreview>
+
+## When to use
+
+- Primary navigation in the header of a header-only layout, placed in `HeaderLeft`.
+- Sites with a few sections, some of which expand into grouped links.
+
+## When not to use
+
+- Apps with a sidebar. There the sidebar owns primary navigation; the header keeps only utilities (search, notifications, user). Never show primary navigation in both places.
+- A list of actions. Use [DropdownMenu](/docs/components/primitives/dropdown).
+- Showing location in a hierarchy. Use [Breadcrumb](/docs/components/primitives/breadcrumb).
+- Footer links. Use `FooterNavLink` or ghost buttons.
 
 ## Usage
 
@@ -153,9 +166,7 @@ import { BarChart3, Users } from "lucide-react";
             </div>
             <div>
               <div className="text-sm font-medium">Users</div>
-              <div className="text-xs text-text">
-                Manage user analytics
-              </div>
+              <div className="text-xs text-text">Manage user analytics</div>
             </div>
           </div>
         </div>
@@ -184,80 +195,114 @@ import {
 </NavigationMenu>;
 ```
 
+## Variants and states
+
+- A plain `NavigationMenuLink` goes to a page; `NavigationMenuTrigger` plus `NavigationMenuContent` opens a group of links.
+- Mark the current page with `aria-current="page"` on its link.
+- With a client-side router, pass `asChild` and put the router link inside.
+- Disabled, invalid, read-only and loading states are not supported.
+
+## Content
+
+- Link text names the destination, in sentence case, and stays the same as the page title.
+- Keep top-level items to roughly seven or fewer; put detail in the dropdown groups.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix provides the `nav` landmark, list structure, roving focus and Escape handling, and exposes the open state of triggers.
+- Dropdown content is announced as expanded or collapsed.
+
+### Your responsibility
+
+- Set `aria-current="page"` on the active link (WCAG 1.3.1).
+- Use a distinct `aria-label` when more than one navigation landmark exists (WCAG 2.4.1).
+- Do not hide the only route to a page inside a hover-only panel.
+
+### Keyboard
+
+| Key                        | Action                       |
+| -------------------------- | ---------------------------- |
+| Tab / Shift+Tab            | Move between top-level items |
+| Left / Right arrow         | Move between triggers        |
+| Enter / Space / Arrow down | Open a trigger's content     |
+| Escape                     | Close the open content       |
+
 ## Component Breakdown
 
 ### NavigationMenu (Root)
 
 The outermost wrapper. It manages the overall state of the menu and optionally renders the floating Viewport. The `viewport` prop controls whether the dropdown content appears in a detached floating panel or inline.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| viewport | `boolean` | `true` | Whether to automatically render the floating viewport |
-| className | `string` | - | Additional CSS classes |
-| children | `React.ReactNode` | - | Navigation content |
+| Prop      | Type              | Default | Description                                           |
+| --------- | ----------------- | ------- | ----------------------------------------------------- |
+| viewport  | `boolean`         | `true`  | Whether to automatically render the floating viewport |
+| className | `string`          | -       | Additional CSS classes                                |
+| children  | `React.ReactNode` | -       | Navigation content                                    |
 
 ### NavigationMenuList
 
 A horizontal flex container that holds all the top-level menu items. Think of it as the navbar row — it spaces items evenly and handles the list semantics.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | `string` | - | Additional CSS classes |
-| children | `React.ReactNode` | - | Navigation items |
+| Prop      | Type              | Default | Description            |
+| --------- | ----------------- | ------- | ---------------------- |
+| className | `string`          | -       | Additional CSS classes |
+| children  | `React.ReactNode` | -       | Navigation items       |
 
 ### NavigationMenuItem
 
 Wraps each individual nav entry. It adds a subtle animated underline on hover via a CSS `after:` pseudo-element that grows from 0 to full width.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | `string` | - | Additional CSS classes |
-| children | `React.ReactNode` | - | Item content (link or trigger) |
+| Prop      | Type              | Default | Description                    |
+| --------- | ----------------- | ------- | ------------------------------ |
+| className | `string`          | -       | Additional CSS classes         |
+| children  | `React.ReactNode` | -       | Item content (link or trigger) |
 
 ### NavigationMenuTrigger
 
 A button that opens a dropdown submenu. It renders a `ChevronDownIcon` that rotates 180° when the menu is open. Uses `NavigationMenuTriggerStyle` (a CVA variant) so the same base styles can be reused elsewhere without the trigger behavior.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | `string` | - | Additional CSS classes |
-| children | `React.ReactNode` | - | Trigger label |
+| Prop      | Type              | Default | Description            |
+| --------- | ----------------- | ------- | ---------------------- |
+| className | `string`          | -       | Additional CSS classes |
+| children  | `React.ReactNode` | -       | Trigger label          |
 
 ### NavigationMenuContent
 
 The dropdown panel that appears when a trigger is activated. It handles enter/exit animations (slide + fade) depending on which direction the user navigates between menu items (left/right).
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | `string` | - | Additional CSS classes |
-| children | `React.ReactNode` | - | Dropdown content |
+| Prop      | Type              | Default | Description            |
+| --------- | ----------------- | ------- | ---------------------- |
+| className | `string`          | -       | Additional CSS classes |
+| children  | `React.ReactNode` | -       | Dropdown content       |
 
 ### NavigationMenuViewport
 
 A detached floating container anchored below the navbar. When `viewport={true}` on the root, all Content panels are portaled into this single element — this is what enables the smooth shared-height animation as you move between items.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | `string` | - | Additional CSS classes |
+| Prop      | Type     | Default | Description            |
+| --------- | -------- | ------- | ---------------------- |
+| className | `string` | -       | Additional CSS classes |
 
 ### NavigationMenuLink
 
 A styled anchor/link element for use inside content panels or directly in items. It mirrors the underline hover effect from `NavigationMenuItem` and supports an active state with a tinted background.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | `string` | - | Additional CSS classes |
-| href | `string` | - | Link destination |
-| active | `boolean` | `false` | Whether the link is active |
-| children | `React.ReactNode` | - | Link content |
+| Prop      | Type              | Default | Description                |
+| --------- | ----------------- | ------- | -------------------------- |
+| className | `string`          | -       | Additional CSS classes     |
+| href      | `string`          | -       | Link destination           |
+| active    | `boolean`         | `false` | Whether the link is active |
+| children  | `React.ReactNode` | -       | Link content               |
 
 ### NavigationMenuIndicator
 
 A small decorative arrow/caret that appears above the viewport, pointing up toward the active trigger. It fades in/out and visually connects the trigger to the dropdown below it.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | `string` | - | Additional CSS classes |
+| Prop      | Type     | Default | Description            |
+| --------- | -------- | ------- | ---------------------- |
+| className | `string` | -       | Additional CSS classes |
 
 ### NavigationMenuTriggerStyle
 
@@ -267,9 +312,7 @@ Not a component — it's a reusable style factory using `class-variance-authorit
 import { NavigationMenuTriggerStyle } from "@e-infra/design-system";
 
 // Use for custom triggers
-<button className={NavigationMenuTriggerStyle()}>
-  Custom Trigger
-</button>
+<button className={NavigationMenuTriggerStyle()}>Custom Trigger</button>;
 
 // Or extend with variants
 import { cva } from "class-variance-authority";
@@ -300,18 +343,16 @@ NavigationMenu                    ← state + viewport toggle
 
 ## Animation Details
 
-| Animation | Trigger | Description |
-|-----------|---------|-------------|
-| Underline grow | Hover on Item/Link | `after:` pseudo-element expands from 0 to full width |
-| Chevron rotate | Menu open/close | Chevron icon rotates 180° when dropdown opens |
-| Content slide | Navigation direction | Slides from left/right based on navigation direction |
-| Content fade | Menu open/close | Fade in/out animation for dropdown content |
-| Viewport zoom | Menu open/close | Viewport scales in/out when opening/closing |
-| Indicator fade | Menu open/close | Indicator fades in/out above active trigger |
+| Animation      | Trigger              | Description                                          |
+| -------------- | -------------------- | ---------------------------------------------------- |
+| Underline grow | Hover on Item/Link   | `after:` pseudo-element expands from 0 to full width |
+| Chevron rotate | Menu open/close      | Chevron icon rotates 180° when dropdown opens        |
+| Content slide  | Navigation direction | Slides from left/right based on navigation direction |
+| Content fade   | Menu open/close      | Fade in/out animation for dropdown content           |
+| Viewport zoom  | Menu open/close      | Viewport scales in/out when opening/closing          |
+| Indicator fade | Menu open/close      | Indicator fades in/out above active trigger          |
 
-## Accessibility
+## Related
 
-- Full keyboard navigation support (arrow keys, Enter, Escape)
-- ARIA attributes managed by Radix UI primitives
-- Focus trapping within open dropdowns
-- Screen reader announcements for menu state changes
+- [Breadcrumb](/docs/components/primitives/breadcrumb), [Menubar](/docs/components/primitives/menubar), [DropdownMenu](/docs/components/primitives/dropdown), [Tabs](/docs/components/primitives/tabs).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/dropdown/overview

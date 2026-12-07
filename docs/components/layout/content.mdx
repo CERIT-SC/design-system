@@ -14,6 +14,16 @@ Content is a layout component that provides a structured container for page cont
 </div>
 </ComponentPreview>
 
+## When to use
+
+- To give a page a consistent heading, subheading and spacing rhythm.
+- Inside `<main>` as the wrapper for page content.
+
+## When not to use
+
+- Inside cards or small panels. Use `CardTitle` or the [Typography](/docs/foundations/typography) headings directly.
+- To add a second page title. A page has one `ContentHeading`.
+
 ## Usage
 
 ```tsx
@@ -88,3 +98,25 @@ All parts accept `className` and pass through native HTML attributes for their u
 |---------|-----|
 | Container | `space-y-8 py-8 px-4` |
 | Body | `space-y-4` |
+
+## Accessibility
+
+### Handled by the component
+
+- `ContentHeading` renders an `h1` and `ContentSubheading` an `h2` through the typography primitives, so the outline starts correctly.
+
+### Your responsibility
+
+- Use `ContentHeading` once per page, and make its text describe the page (WCAG 2.4.6).
+- Do not skip levels. Inside `ContentBody`, continue with `H3` for sub-sections (WCAG 1.3.1).
+- Choose the heading by meaning, not size. Restyle with `className` if the look must differ.
+
+### Keyboard
+
+Content is static and has no key handling.
+
+## Related
+
+[Typography](/docs/foundations/typography), [Header](/docs/components/layout/header) and [Skip Link](/docs/components/primitives/skip-link) for the `main` target.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/heading/overview

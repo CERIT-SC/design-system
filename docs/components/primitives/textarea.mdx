@@ -1,22 +1,83 @@
 # Textarea
 
-Textareas allow users to enter multi-line text, useful for messages, descriptions, and other longer form inputs.
+Textareas let people type multi-line text, such as messages, descriptions and comments.
 
 <ComponentPreview>
   <div className="flex flex-col gap-4 w-full max-w-sm">
-    <Textarea placeholder="Type your message here." rows={4} />
-    <Textarea disabled placeholder="Disabled textarea" rows={3} />
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="textarea-message">Message</Label>
+      <Textarea id="textarea-message" rows={4} />
+    </div>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="textarea-readonly">Submitted message</Label>
+      <Textarea
+        id="textarea-readonly"
+        readOnly
+        defaultValue="The cluster account was approved on Monday."
+      />
+    </div>
   </div>
 </ComponentPreview>
+
+## When to use
+
+- Answers that need more than one line or may contain line breaks.
+
+## When not to use
+
+- Short single-line values: use [Input](/docs/components/primitives/input).
+- Chat composers with send-on-Enter: use the Message input compound.
+- Rich text formatting: not supported by this component.
 
 ## Usage
 
 ```tsx
-import { Textarea } from "@e-infra/design-system"
+import { Textarea, Label } from "@e-infra/design-system"
 
-<Textarea placeholder="Type your message here." rows={4} />
-<Textarea disabled placeholder="Disabled textarea" />
+<Label htmlFor="message">Message</Label>
+<Textarea id="message" rows={4} />
 ```
+
+## Variants and states
+
+- Invalid: `aria-invalid` gives a red border and ring. Always show a visible message. `FormControl` sets this for you.
+- Read-only: `readOnly` uses the plain border and surface background, stays focusable and is submitted.
+- Disabled: `disabled` dims the field. Prefer `readOnly` or hide the field.
+
+## Content
+
+- Visible [Label](/docs/components/primitives/label) always; a placeholder is not a label.
+- Use `FormDescription` to state limits, such as a maximum length.
+- Keep the field wide enough for roughly 50 to 75 characters per line, so lines stay readable.
+- Enter inserts a new line. Never submit the form on Enter in a textarea.
+
+## Accessibility
+
+### Handled by the component
+
+- Native `textarea` semantics, focus ring and `aria-invalid` styling.
+
+### Your responsibility
+
+- Label it with `htmlFor` and `id` (WCAG 1.3.1, 3.3.2).
+- If you enforce a character limit, announce it in the description and do not truncate silently.
+- Add `autoComplete` where the content is personal data (WCAG 1.3.5).
+
+### Keyboard
+
+| Key             | Action                            |
+| --------------- | --------------------------------- |
+| Tab / Shift+Tab | Moves focus to and from the field |
+| Enter           | Inserts a new line                |
+
+## Sizing
+
+The field grows with its content (`field-sizing-content`) and never shrinks below `min-h-16`. `rows` sets the initial height in browsers that ignore auto-grow.
+
+| Prop        | Description                                                  |
+| ----------- | ------------------------------------------------------------ |
+| `rows`      | Initial number of visible lines                              |
+| `className` | Set `max-h-*` to cap growth, or `min-h-*` for a taller start |
 
 ## Props
 
@@ -24,15 +85,14 @@ import { Textarea } from "@e-infra/design-system"
 | ------------ | ---------------------------- | ------- | ---------------------------- |
 | value        | string                       | -       | Value (controlled)           |
 | defaultValue | string                       | -       | Initial value (uncontrolled) |
-| placeholder  | string                       | -       | Placeholder text             |
-| rows         | number                       | -       | Number of visible text lines |
+| placeholder  | string                       | -       | Format example only          |
+| rows         | number                       | -       | Initial visible text lines   |
+| readOnly     | boolean                      | `false` | Show the value, block edits  |
 | disabled     | boolean                      | `false` | Disable the textarea         |
 | className    | string                       | -       | Additional CSS classes       |
 | ...props     | React.TextareaHTMLAttributes | -       | Native textarea props        |
 
-## Sizing
+## Related
 
-| Prop        | Description                                        |
-| ----------- | -------------------------------------------------- |
-| `rows`      | Sets the number of visible text lines              |
-| `className` | Can override height with `h-auto` or custom height |
+- [Label](/docs/components/primitives/label), [Input](/docs/components/primitives/input), [Form](/docs/components/primitives/form)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/textarea/overview

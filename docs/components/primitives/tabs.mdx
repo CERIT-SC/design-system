@@ -3,83 +3,147 @@
 Tabs organize content into multiple sections that can be toggled to reveal different content while keeping the same container.
 
 <ComponentPreview>
-<Tabs defaultValue="account" className="w-full max-w-md">
-  <TabsList className="grid w-full grid-cols-2">
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="password">Password</TabsTrigger>
-  </TabsList>
-  <TabsContent value="account">
-    <Card>
-      <CardHeader>
-        <CardTitle>Account</CardTitle>
-        <CardDescription>Make changes to your account here.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5"><Label htmlFor="username">Username</Label><Input id="username" defaultValue="@shadcn" /></div>
-      </CardContent>
-      <CardFooter><Button>Save changes</Button></CardFooter>
-    </Card>
-  </TabsContent>
-  <TabsContent value="password">
-    <Card>
-      <CardHeader>
-        <CardTitle>Password</CardTitle>
-        <CardDescription>Change your password here.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5"><Label htmlFor="current">Current password</Label><Input id="current" type="password" /></div>
-        <div className="flex flex-col gap-1.5"><Label htmlFor="new-pass">New password</Label><Input id="new-pass" type="password" /></div>
-      </CardContent>
-      <CardFooter><Button>Save password</Button></CardFooter>
-    </Card>
-  </TabsContent>
-</Tabs>
+  <Tabs defaultValue="account" className="w-full max-w-md">
+    <TabsList className="grid w-full grid-cols-2">
+      <TabsTrigger value="account">Account</TabsTrigger>
+      <TabsTrigger value="password">Password</TabsTrigger>
+    </TabsList>
+    <TabsContent value="account">
+      <Card>
+        <CardHeader>
+          <CardTitle>Account</CardTitle>
+          <CardDescription>Make changes to your account here.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="username">Username</Label>
+            <Input id="username" defaultValue="@shadcn" />
+          </div>
+        </CardContent>
+        <CardFooter>
+          <Button>Save changes</Button>
+        </CardFooter>
+      </Card>
+    </TabsContent>
+    <TabsContent value="password">
+      <Card>
+        <CardHeader>
+          <CardTitle>Password</CardTitle>
+          <CardDescription>Change your password here.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="current">Current password</Label>
+            <Input id="current" type="password" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="new-pass">New password</Label>
+            <Input id="new-pass" type="password" />
+          </div>
+        </CardContent>
+        <CardFooter>
+          <Button>Save password</Button>
+        </CardFooter>
+      </Card>
+    </TabsContent>
+  </Tabs>
 </ComponentPreview>
+
+## When to use
+
+- Splitting related content of one page into a few parallel sections, where users view one at a time.
+- Sections that share a purpose and are of similar weight (for example Overview, Activity, Settings).
+
+## When not to use
+
+- Steps in order. Use [Stepper](/docs/components/primitives/stepper).
+- Navigating to different pages. Use [NavigationMenu](/docs/components/primitives/navigation-menu) or links.
+- Hiding a long text in expandable blocks. Use [Accordion](/docs/components/primitives/accordion) or [Collapsible](/docs/components/primitives/collapsible).
+- Many sections. If the tabs do not fit on one line, rethink the structure.
 
 ## Usage
 
 ```tsx
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@e-infra/design-system'
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@e-infra/design-system";
 
 <Tabs defaultValue="account">
   <TabsList>
     <TabsTrigger value="account">Account</TabsTrigger>
     <TabsTrigger value="password">Password</TabsTrigger>
   </TabsList>
-  <TabsContent value="account">
-    Make changes to your account here.
-  </TabsContent>
-  <TabsContent value="password">
-    Change your password here.
-  </TabsContent>
-</Tabs>
+  <TabsContent value="account">Make changes to your account here.</TabsContent>
+  <TabsContent value="password">Change your password here.</TabsContent>
+</Tabs>;
 ```
+
+## Variants and states
+
+- Use few tabs that fit on one line, with short text labels. Icon-only tabs are discouraged because they have no visible name.
+- Avoid disabled tabs. A tab users cannot open gives no way to learn why; hide it or explain the condition in the page.
+- `defaultValue` for uncontrolled use, `value` with `onValueChange` for controlled use.
+- Invalid, read-only and loading states are not supported by the component.
+
+## Content
+
+- Labels are one or two words in sentence case, nouns that describe the content.
+- Keep labels unique and avoid repeating the page title.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix sets `role="tablist"`, `tab` and `tabpanel`, links each tab to its panel, and manages `aria-selected`.
+- Only the selected tab is in the tab order; arrow keys move between tabs.
+
+### Your responsibility
+
+- Give each tab a visible text label, or an `aria-label` if you must use an icon (WCAG 2.5.3, 4.1.2).
+- Put focusable or meaningful content in the panel; an empty panel confuses screen-reader users.
+- Do not use tabs for steps or navigation that changes the page; that is a different pattern.
+
+### Keyboard
+
+| Key                | Action                                                     |
+| ------------------ | ---------------------------------------------------------- |
+| Tab                | Move focus into the tab list, then to the active panel     |
+| Left / Right arrow | Move to the previous or next tab (activates it by default) |
+| Home / End         | Move to the first or last tab                              |
 
 ## Components
 
-| Component | Description |
-|-----------|-------------|
-| `Tabs` | Container component |
-| `TabsList` | Container for tab triggers |
-| `TabsTrigger` | Clickable tab button |
-| `TabsContent` | Content for each tab |
+| Component     | Description                |
+| ------------- | -------------------------- |
+| `Tabs`        | Container component        |
+| `TabsList`    | Container for tab triggers |
+| `TabsTrigger` | Clickable tab button       |
+| `TabsContent` | Content for each tab       |
 
 ## Props
 
 ### Tabs
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| defaultValue | string | - | Default active tab (uncontrolled) |
-| value | string | - | Active tab (controlled) |
-| onValueChange | (value: string) => void | - | Callback when tab changes |
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Radix UI Tabs props |
+| Prop          | Type                    | Default | Description                       |
+| ------------- | ----------------------- | ------- | --------------------------------- |
+| defaultValue  | string                  | -       | Default active tab (uncontrolled) |
+| value         | string                  | -       | Active tab (controlled)           |
+| onValueChange | (value: string) => void | -       | Callback when tab changes         |
+| className     | string                  | -       | Additional CSS classes            |
+| ...props      | React.ComponentProps    | -       | Radix UI Tabs props               |
 
 ### TabsTrigger
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| value | string | - | Tab value (required) |
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Radix UI Trigger props |
+| Prop      | Type                 | Default | Description            |
+| --------- | -------------------- | ------- | ---------------------- |
+| value     | string               | -       | Tab value (required)   |
+| className | string               | -       | Additional CSS classes |
+| ...props  | React.ComponentProps | -       | Radix UI Trigger props |
+
+## Related
+
+- [Accordion](/docs/components/primitives/accordion), [Stepper](/docs/components/primitives/stepper), [NavigationMenu](/docs/components/primitives/navigation-menu).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/tabs/overview

@@ -208,6 +208,13 @@ export const Disabled: Story = {
   },
 };
 
+export const Loading: Story = {
+  args: {
+    children: "Saving",
+    loading: true,
+  },
+};
+
 // Combination examples
 export const WithIcon: Story = {
   args: {

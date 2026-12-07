@@ -81,8 +81,15 @@ const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue
 );
 
-function FormItem({ className, ...props }: React.ComponentProps<"div">) {
-  const id = React.useId();
+interface FormItemProps extends React.ComponentProps<"div"> {
+  /** Stable id for the control, so links such as ErrorSummaryLink can target
+   * it. Defaults to a generated id. */
+  fieldId?: string;
+}
+
+function FormItem({ className, fieldId, ...props }: FormItemProps) {
+  const generatedId = React.useId();
+  const id = fieldId ?? generatedId;
   const [hasDescription, setHasDescription] = React.useState(false);
   const [hasMessage, setHasMessage] = React.useState(false);
   const value = React.useMemo(

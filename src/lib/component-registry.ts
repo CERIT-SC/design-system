@@ -27,6 +27,20 @@ import {
   AlertTitle,
 } from "../../lib/components/primitives/alert";
 import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+  AlertDialogCancel,
+} from "../../lib/components/primitives/alert-dialog";
+import { AspectRatio } from "../../lib/components/primitives/aspect-ratio";
+import {
   Avatar,
   AvatarFallback,
   AvatarImage,
@@ -63,12 +77,54 @@ import {
   CardIcon,
   CardMedia,
 } from "../../lib/components/primitives/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "../../lib/components/primitives/carousel";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+} from "../../lib/components/primitives/chart";
 import { Checkbox } from "../../lib/components/primitives/checkbox";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../../lib/components/primitives/collapsible";
+import {
+  Command,
+  CommandDialog,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+  CommandShortcut,
+  CommandSeparator,
+} from "../../lib/components/primitives/command";
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuCheckboxItem,
+  ContextMenuRadioItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuGroup,
+  ContextMenuPortal,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuRadioGroup,
+} from "../../lib/components/primitives/context-menu";
 import {
   Dialog,
   DialogClose,
@@ -107,6 +163,19 @@ import {
   FormLabel,
   FormMessage,
 } from "../../lib/components/primitives/form";
+import {
+  ErrorSummary,
+  ErrorSummaryHeading,
+  ErrorSummaryList,
+  ErrorSummaryItem,
+  ErrorSummaryLink,
+} from "../../lib/components/primitives/error-summary";
+import {
+  Fieldset,
+  FieldsetLegend,
+  FieldsetDescription,
+  FieldsetError,
+} from "../../lib/components/primitives/fieldset";
 import { Input } from "../../lib/components/primitives/input";
 import { Label } from "../../lib/components/primitives/label";
 import {
@@ -146,11 +215,22 @@ import {
   PaginationNext,
   PaginationEllipsis,
 } from "../../lib/components/primitives/pagination";
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverAnchor,
+} from "../../lib/components/primitives/popover";
 import { Progress } from "../../lib/components/primitives/progress";
 import {
   RadioGroup,
   RadioGroupItem,
 } from "../../lib/components/primitives/radio-group";
+import {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+} from "../../lib/components/primitives/resizable";
 import {
   ScrollArea,
   ScrollBar,
@@ -187,8 +267,10 @@ import {
   CollapsibleGroup,
 } from "../../lib/components/layout/sidebar";
 import { Skeleton } from "../../lib/components/primitives/skeleton";
+import { SkipLink } from "../../lib/components/primitives/skip-link";
 import { Slider } from "../../lib/components/primitives/slider";
 import { Toaster } from "../../lib/components/primitives/sonner";
+import { Spinner } from "../../lib/components/primitives/spinner";
 import {
   Stepper,
   StepperContent,
@@ -212,8 +294,13 @@ import {
   TabsList,
   TabsTrigger,
 } from "../../lib/components/primitives/tabs";
+import { Tag } from "../../lib/components/primitives/tag";
 import { Textarea } from "../../lib/components/primitives/textarea";
 import { Toggle } from "../../lib/components/primitives/toggle";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "../../lib/components/primitives/toggle-group";
 import {
   Tooltip,
   TooltipContent,
@@ -301,6 +388,8 @@ import {
   H2,
   H3,
   H4,
+  H5,
+  H6,
   Lead,
   Link,
   List,
@@ -344,6 +433,20 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   Alert,
   AlertDescription,
   AlertTitle,
+  // AlertDialog
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+  AlertDialogCancel,
+  // AspectRatio
+  AspectRatio,
   // Avatar
   Avatar,
   AvatarFallback,
@@ -378,12 +481,50 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   CardTitle,
   CardIcon,
   CardMedia,
+  // Carousel
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  // Chart
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
   // Checkbox
   Checkbox,
   // Collapsible
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  // Command
+  Command,
+  CommandDialog,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+  CommandShortcut,
+  CommandSeparator,
+  // ContextMenu
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuCheckboxItem,
+  ContextMenuRadioItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuGroup,
+  ContextMenuPortal,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuRadioGroup,
   // Dialog
   Dialog,
   DialogClose,
@@ -411,6 +552,17 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  // ErrorSummary
+  ErrorSummary,
+  ErrorSummaryHeading,
+  ErrorSummaryList,
+  ErrorSummaryItem,
+  ErrorSummaryLink,
+  // Fieldset
+  Fieldset,
+  FieldsetLegend,
+  FieldsetDescription,
+  FieldsetError,
   // Form
   Form,
   FormControl,
@@ -457,11 +609,20 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   PaginationPrevious,
   PaginationNext,
   PaginationEllipsis,
+  // Popover
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverAnchor,
   // Progress
   Progress,
   // RadioGroup
   RadioGroup,
   RadioGroupItem,
+  // Resizable
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
   // ScrollArea
   ScrollArea,
   ScrollBar,
@@ -496,10 +657,14 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   CollapsibleGroup,
   // Skeleton
   Skeleton,
+  // SkipLink
+  SkipLink,
   // Slider
   Slider,
   // Sonner
   Toaster,
+  // Spinner
+  Spinner,
   // Stepper
   Stepper,
   StepperContent,
@@ -521,10 +686,15 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   TabsContent,
   TabsList,
   TabsTrigger,
+  // Tag
+  Tag,
   // Textarea
   Textarea,
   // Toggle
   Toggle,
+  // ToggleGroup
+  ToggleGroup,
+  ToggleGroupItem,
   // Tooltip
   Tooltip,
   TooltipContent,
@@ -589,6 +759,8 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   H2,
   H3,
   H4,
+  H5,
+  H6,
   Lead,
   Link,
   List,

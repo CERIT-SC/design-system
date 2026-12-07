@@ -1,0 +1,83 @@
+# Sonner (Toaster)
+
+`Toaster` shows brief toast messages that appear over the page and disappear on their own. It wraps the `sonner` library with e-INFRA theme colours. Toasts are a last resort: use them only for low-stakes feedback that the user can miss without harm.
+
+Live previews are not available here, because `toast()` is imported from `sonner` and not from this library.
+
+## When to use
+
+- A light confirmation of a completed action, such as "Link copied" or "Preferences saved", where missing the message costs nothing.
+
+## When not to use
+
+- Errors, or anything the user must act on: use an inline [Alert](/docs/components/primitives/alert) near the cause.
+- Form validation: use [FormMessage](/docs/components/primitives/form) and [ErrorSummary](/docs/components/primitives/error-summary).
+- A choice or a confirmation before a risky action: use [Dialog](/docs/components/primitives/dialog) or [AlertDialog](/docs/components/primitives/alert-dialog).
+- Information the user needs to find later: put it in the page.
+
+## Usage
+
+Render `Toaster` once, at the app root. Call `toast` from `sonner` anywhere.
+
+```tsx
+import { Toaster } from "@e-infra/design-system";
+import { toast } from "sonner";
+
+// root layout
+<Toaster />;
+
+// anywhere
+toast.success("Link copied");
+```
+
+## Variants and states
+
+| Call            | Intent                                  |
+| --------------- | --------------------------------------- |
+| `toast()`       | Plain message                           |
+| `toast.success` | Completed action                        |
+| `toast.info`    | Neutral note                            |
+| `toast.warning` | Soft warning; prefer inline Alert       |
+| `toast.error`   | Avoid; prefer inline Alert              |
+| `toast.loading` | Short pending state with a spinner icon |
+
+- Each toast closes after about 4 seconds by default (the installed `sonner` 2.0.7 uses a 4000 ms lifetime). Pass `duration` to change it, or `Infinity` to keep it.
+- A toast does not pause the user's work and is easy to miss, so never use it as the only place a result is shown for something important.
+
+## Content
+
+- One short sentence, sentence case, past tense for results ("Link copied").
+- No action buttons that the user must reach in 4 seconds.
+- Do not stack several toasts. Merge messages or show an inline Alert instead.
+
+## Accessibility
+
+### Handled by the component
+
+- `sonner` renders a live region, so toasts are announced to screen readers.
+- Colours come from theme tokens (`--success`, `--info`, `--warning`, `--error`, `--surface-raised`).
+
+### Your responsibility
+
+- Timed content is a risk (WCAG 2.2.1, 4.1.3): anyone who needs more time or uses a screen magnifier may miss it. Keep messages non-essential, or persist them with a longer `duration`.
+- Do not hold the only copy of an error or instruction in a toast.
+- Write toasts that make sense without the icon or colour (WCAG 1.4.1).
+
+### Keyboard
+
+`sonner` lets users move focus into the toast region with the `alt+T` hotkey. Toasts that contain actions can then be reached with Tab. Pressing Escape while a toast has focus dismisses it. Verify this in your own build, since it depends on the `sonner` version.
+
+## Props
+
+`Toaster` accepts all `sonner` `ToasterProps`, for example `position`, `duration`, `closeButton` and `visibleToasts`. The following are set by the library and can be overridden:
+
+| Prop         | Default set by Toaster                                  |
+| ------------ | ------------------------------------------------------- |
+| `richColors` | `true`                                                  |
+| `icons`      | Lucide icons for success, info, warning, error, loading |
+| `style`      | Theme CSS variables for each type                       |
+
+## Related
+
+- [Alert](/docs/components/primitives/alert), [Dialog](/docs/components/primitives/dialog), [AlertDialog](/docs/components/primitives/alert-dialog)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/patterns/systemnotifications

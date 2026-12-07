@@ -144,6 +144,7 @@ Requires React 18 or 19 and Tailwind CSS v4 (v3 is not supported). The other pee
 Fonts: the library ships no font files. The app must load Atkinson Hyperlegible Next (headings), Source Sans 3 (body) and Atkinson Hyperlegible Mono (code, used by every theme) and set `--font-atkinson-hyperlegible-next`, `--font-source-sans-3` and `--font-atkinson-hyperlegible-mono` — e.g. with `next/font/google` and its `variable` option on `<html>`. Don't put a font class on `<body>`; it would override the theme fonts.
 
 Package exports:
+
 - `@e-infra/design-system` — components, utilities (`cn`), hooks
 - `@e-infra/design-system/setup.css` — required base CSS and default e-INFRA CZ theme
 - `@e-infra/design-system/eosc_setup.css` — EOSC theme (optional, on top of `setup.css`)
@@ -158,7 +159,7 @@ Use `cn(...)` from the package to merge class names (`clsx` + `tailwind-merge`).
 Dark mode is the `.dark` class on `<html>`. There is no React provider — it is a pure CSS class strategy. All tokens switch automatically.
 
 ```tsx
-document.documentElement.classList.toggle('dark')
+document.documentElement.classList.toggle("dark");
 // or: <html className={isDark ? 'dark' : ''}>
 ```
 
@@ -179,10 +180,10 @@ Branding themes are switched with `data-theme` on the **same element** as `.dark
 
 **Surfaces — use in order, never skip or reverse:**
 
-| Token | Role | Light | Dark |
-|---|---|---|---|
-| `bg-background` | Page canvas, app shell | `#f4f5f9` | `#0f0e14` |
-| `bg-surface` | Cards, inputs, sidebar | `#eaebf1` | `#191820` |
+| Token               | Role                        | Light     | Dark      |
+| ------------------- | --------------------------- | --------- | --------- |
+| `bg-background`     | Page canvas, app shell      | `#f4f5f9` | `#0f0e14` |
+| `bg-surface`        | Cards, inputs, sidebar      | `#eaebf1` | `#191820` |
 | `bg-surface-raised` | Popovers, modals, dropdowns | `#dddee6` | `#242330` |
 
 Text: `text-text` (body) · `text-text-muted` (secondary / helper) · `text-text-heading` (headings) · `text-link` (inline links and any brand-coloured text — never use `text-primary` for text: `primary` is a fill colour and fails contrast as text in several themes, while `link` is ≥ 4.5:1 on every surface in light and dark)
@@ -191,15 +192,15 @@ Form-control indicators: `bg-control` / `text-control-foreground` for checked, s
 
 **Brand and semantic tokens + ramps:**
 
-| Token | Filled | Ramp |
-|---|---|---|
-| `primary` | `bg-primary text-primary-foreground` | `primary-50` … `primary-950` |
+| Token       | Filled                                   | Ramp                             |
+| ----------- | ---------------------------------------- | -------------------------------- |
+| `primary`   | `bg-primary text-primary-foreground`     | `primary-50` … `primary-950`     |
 | `secondary` | `bg-secondary text-secondary-foreground` | `secondary-50` … `secondary-950` |
-| `tertiary` | `bg-tertiary text-tertiary-foreground` | `tertiary-50` … `tertiary-950` |
-| `info` | `bg-info text-info-foreground` | `info-50` … `info-950` |
-| `success` | `bg-success text-success-foreground` | `success-50` … `success-950` |
-| `warning` | `bg-warning text-warning-foreground` | `warning-50` … `warning-950` |
-| `error` | `bg-error text-error-foreground` | `error-50` … `error-950` |
+| `tertiary`  | `bg-tertiary text-tertiary-foreground`   | `tertiary-50` … `tertiary-950`   |
+| `info`      | `bg-info text-info-foreground`           | `info-50` … `info-950`           |
+| `success`   | `bg-success text-success-foreground`     | `success-50` … `success-950`     |
+| `warning`   | `bg-warning text-warning-foreground`     | `warning-50` … `warning-950`     |
+| `error`     | `bg-error text-error-foreground`         | `error-50` … `error-950`         |
 
 Ramps: `50–200` subtle tints · `300–600` interactive / hover states · `700–950` strong accents and text on light backgrounds.
 Neutral: `base-50` … `base-950` (theme-independent cool grey). Charts: `chart-1` … `chart-7` (each ≥ 3:1 against `background`, `surface` and `surface-raised` in every theme).
@@ -212,12 +213,12 @@ Always write token classes as complete literal strings. Tailwind only generates 
 
 8px base grid. Breakpoints: phone (default) · `md:` 768px · `lg:` 1024px · `xl:` 1280px · `3xl:` 1920px.
 
-| Token | Phone | Tablet `md:` | Desktop `lg:` | XL `xl:` | Role |
-|---|---|---|---|---|---|
-| `token-space-1` | `p-2` | `p-3` | `p-4` | `p-6` | Inner padding |
-| `token-space-2` | `p-4` | `p-6` | `p-8` | `p-12` | Section gutter |
-| `token-space-3` | `p-6` | `p-8` | `p-12` | `p-16` | Card padding |
-| `token-space-4` | `p-8` | `p-12` | `p-16` | `p-24` | Section rhythm |
+| Token           | Phone | Tablet `md:` | Desktop `lg:` | XL `xl:` | Role           |
+| --------------- | ----- | ------------ | ------------- | -------- | -------------- |
+| `token-space-1` | `p-2` | `p-3`        | `p-4`         | `p-6`    | Inner padding  |
+| `token-space-2` | `p-4` | `p-6`        | `p-8`         | `p-12`   | Section gutter |
+| `token-space-3` | `p-6` | `p-8`        | `p-12`        | `p-16`   | Card padding   |
+| `token-space-4` | `p-8` | `p-12`       | `p-16`        | `p-24`   | Section rhythm |
 
 The `token-space-*` names are conceptual — apply them as the responsive Tailwind class stacks above (e.g. card padding = `p-6 md:p-8 lg:p-12`).
 
@@ -233,27 +234,46 @@ Extra utilities from `setup.css`: `transition-default`, `transition-default-colo
 ### Typography
 
 ```tsx
-import { H1, H2, H3, H4, P, Lead, Strong, Small, Muted, Code, Link, Blockquote, List, OrderedList } from '@e-infra/design-system'
+import {
+  H1,
+  H2,
+  H3,
+  H4,
+  H5,
+  H6,
+  P,
+  Lead,
+  Strong,
+  Small,
+  Muted,
+  Code,
+  Link,
+  Blockquote,
+  List,
+  OrderedList,
+} from "@e-infra/design-system";
 ```
 
-| Component | Element | Default classes |
-|---|---|---|
-| `H1` | `h1` | `text-4xl font-bold tracking-tight` |
-| `H2` | `h2` | `text-3xl font-semibold` |
-| `H3` | `h3` | `text-2xl font-semibold` |
-| `H4` | `h4` | `text-xl font-semibold` |
-| `P` | `p` | `text-base leading-7` |
-| `Lead` | `p` | `text-lg text-text-muted leading-8` |
-| `Strong` | `p` | `text-base font-semibold leading-7` |
-| `Small` | `p` | `text-sm text-text-muted leading-6` |
-| `Muted` | `p` | `text-xs text-text-muted leading-5` |
-| `Code` | `code` | `text-sm font-mono bg-surface px-2 py-1 rounded` |
-| `Link` | `a` | `text-link underline hover:no-underline` |
-| `Blockquote` | `blockquote` | `border-l-4 border-primary pl-4 italic` |
-| `List` | `ul` | `list-disc list-inside space-y-2` |
-| `OrderedList` | `ol` | `list-decimal list-inside space-y-2` |
+| Component     | Element      | Default classes                                  |
+| ------------- | ------------ | ------------------------------------------------ |
+| `H1`          | `h1`         | `text-4xl font-bold tracking-tight`              |
+| `H2`          | `h2`         | `text-3xl font-semibold`                         |
+| `H3`          | `h3`         | `text-2xl font-semibold`                         |
+| `H4`          | `h4`         | `text-xl font-semibold`                          |
+| `H5`          | `h5`         | `text-lg font-semibold`                          |
+| `H6`          | `h6`         | `text-base font-semibold`                        |
+| `P`           | `p`          | `text-base leading-7`                            |
+| `Lead`        | `p`          | `text-lg text-text-muted leading-8`              |
+| `Strong`      | `p`          | `text-base font-semibold leading-7`              |
+| `Small`       | `p`          | `text-sm text-text-muted leading-6`              |
+| `Muted`       | `p`          | `text-xs text-text-muted leading-5`              |
+| `Code`        | `code`       | `text-sm font-mono bg-surface px-2 py-1 rounded` |
+| `Link`        | `a`          | `text-link underline hover:no-underline`         |
+| `Blockquote`  | `blockquote` | `border-l-4 border-primary pl-4 italic`          |
+| `List`        | `ul`         | `list-disc list-inside space-y-2`                |
+| `OrderedList` | `ol`         | `list-decimal list-inside space-y-2`             |
 
-All accept `className` (merged) and native element props. `Lead`, `Small` and `Muted` are already muted — don't add `text-text-muted`. `Strong`, `Small` and `Muted` render a `<p>`, so don't nest them inside another `<p>`.
+All accept `className` (merged) and native element props. `H1` to `H6` also take `asChild`, which keeps the style but renders your own element, so the visual size and the heading level can differ (e.g. `<H2 asChild><h3>...</h3></H2>`). `Lead`, `Small` and `Muted` are already muted — don't add `text-text-muted`. `Strong`, `Small` and `Muted` render a `<p>`, so don't nest them inside another `<p>`.
 
 ---
 
@@ -262,6 +282,7 @@ All accept `className` (merged) and native element props. `Lead`, `Small` and `M
 All imports come from `@e-infra/design-system`. Anything not listed here does not exist in the package.
 
 **Primitives**
+
 - **accordion** — Accordion, AccordionItem, AccordionTrigger, AccordionContent
 - **alert** — Alert, AlertTitle, AlertDescription
 - **alert-dialog** — AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel
@@ -281,6 +302,8 @@ All imports come from `@e-infra/design-system`. Anything not listed here does no
 - **context-menu** — ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuGroup, ContextMenuPortal, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuRadioGroup
 - **dialog** — Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose
 - **dropdown-menu** — DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuGroup, DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuRadioGroup
+- **error-summary** — ErrorSummary, ErrorSummaryHeading, ErrorSummaryList, ErrorSummaryItem, ErrorSummaryLink
+- **fieldset** — Fieldset, FieldsetLegend, FieldsetDescription, FieldsetError
 - **form** — Form, FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage, useFormField
 - **input** — Input
 - **label** — Label
@@ -296,27 +319,33 @@ All imports come from `@e-infra/design-system`. Anything not listed here does no
 - **separator** — Separator
 - **sheet** — Sheet, SheetTrigger, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription, SheetClose
 - **skeleton** — Skeleton
+- **skip-link** — SkipLink
 - **slider** — Slider
 - **sonner** — Toaster
+- **spinner** — Spinner, spinnerVariants
 - **stepper** — Stepper, StepperHeader, StepperContent, StepperFooter, useStepper
 - **switch** — Switch
 - **table** — Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption
 - **tabs** — Tabs, TabsList, TabsTrigger, TabsContent
+- **tag** — Tag, tagVariants
 - **textarea** — Textarea
 - **toggle** — Toggle, toggleVariants
 - **toggle-group** — ToggleGroup, ToggleGroupItem
 - **tooltip** — Tooltip, TooltipTrigger, TooltipContent, TooltipProvider
 
 **Typography**
-- **typography** — H1, H2, H3, H4, P, Lead, Strong, Small, Muted, Code, Link, Blockquote, List, OrderedList
+
+- **typography** — H1, H2, H3, H4, H5, H6, P, Lead, Strong, Small, Muted, Code, Link, Blockquote, List, OrderedList
 
 **Layout**
+
 - **content** — Content, ContentHeading, ContentSubheading, ContentBody
 - **header** — Header, HeaderContent, HeaderLeft, HeaderCenter, HeaderRight
 - **sidebar** — Sidebar, SidebarHeader, SidebarContent, SidebarFooter, NavItem, CollapsibleGroup
 - **footer** — Footer, FooterContent, FooterLeft, FooterLogo, FooterLeftText, FooterRight, FooterNavHeading, FooterNavLink, FooterMeta
 
 **Compounds**
+
 - **chat** — Chat, ChatHeader, ChatMessages, ChatFooter
 - **message** — Message, MessageGroup, MessageAvatar, MessageHeader, MessageContent, MessageFooter, MessageTimestamp, messageTimestampVariants
 - **message-input** — MessageInput, MessageInputTextarea, MessageInputAttachments, MessageInputAttachButton, MessageInputSubmit, MessageInputToolbar, MessageInputToolbarLeft, MessageInputToolbarRight
@@ -328,55 +357,67 @@ All imports come from `@e-infra/design-system`. Anything not listed here does no
 - **feedback-form** — FeedbackForm
 
 **Utilities and hooks**
+
 - **utils** — cn
 - **hooks** — useIsMobile
 
 Common needs that are compositions, not components:
+
 - Toast → render `<Toaster />` once at the app root, then call `toast()` from the `sonner` package
-- Date picker → `Popover` + `Calendar`
-- Combobox / autocomplete → `Popover` + `Command`
+- Date picker → offer a typed or native date input first (`Input type="date"`), and add `Popover` + `Calendar` only as an optional helper
+- Combobox / autocomplete → `Popover` + `Command` (see `/docs/components/primitives/command`)
+- Grouped controls (radios, checkboxes) → `Fieldset` + `FieldsetLegend`; form-level validation summary → `ErrorSummary`
+- Skip to main content → `SkipLink` as the first focusable element of the page
 - Command palette (⌘K) → `CommandDialog`
 - Search field → `Searchbar` (presentational; wire `onValueChange` to your own search)
 - Hover card → `Tooltip` for short text, `Popover` for rich content
+
 ---
 
 ### Component API cheat-sheet — only use these prop values
 
 Default value first. Values not listed here do not exist — e.g. there is no `primary` or `destructive` Button variant (use `default` and `error`), and Badge has no `success` / `warning` / `info` variant (use literal ramp classes such as `className="bg-success-100 text-success-900"`).
 
-| Component | Prop | Values |
-|---|---|---|
-| `Button` | `variant` | `default` · `secondary` · `tertiary` · `info` · `success` · `warning` · `error` · `outline` · `ghost` · `link` · `animated-underline` |
-| `Button` | `size` | `default` · `sm` · `lg` · `icon` · `icon-sm` · `icon-lg` |
-| `Button` | `asChild` | Renders the child (e.g. a router link) with button styles |
-| `AlertDialogAction` / `AlertDialogCancel` | `variant`, `size` | Same as `Button`. Action defaults to `default`, Cancel to `outline` |
-| `Badge` | `variant` | `default` · `secondary` · `error` · `outline` |
-| `Alert` | `variant` | `default` · `success` · `warning` · `error` |
-| `Card` | `variant` | `default` (`bg-surface`) · `primary` · `secondary` · `tertiary` |
-| `Card` | `animation` | `static` · `translate` (lifts on hover) |
-| `CardMedia` | `aspectRatio` | `video` · `square` · `auto`. Renders an `<img>` (pass `src`, `alt`) or `asChild` for your own image component |
-| `Toggle` / `ToggleGroup` | `variant`, `size` | `default` · `outline`; `default` · `sm` · `lg`. `ToggleGroup` also takes `spacing` (number, default `0`) |
-| `SelectTrigger` | `size` | `default` · `sm` |
-| `SheetContent` | `side` | `right` · `top` · `bottom` · `left` |
-| `DropdownMenuItem` / `ContextMenuItem` / `MenubarItem` | `variant`, `inset` | `default` · `error` (destructive actions); `inset` aligns items without an icon |
-| `Carousel` | `orientation` | `horizontal` · `vertical` |
-| `Searchbar` | `size` | `md` · `sm` · `lg`. Also `onValueChange`, `onClear`, `clearable` (`true`), `loading`, `shortcut` (e.g. `"⌘ K"`) |
-| `Bubble` | `variant` | `default` · `secondary` · `muted` · `tinted` · `outline` · `ghost` · `error` |
-| `Bubble` | `align` | `start` · `end` |
-| `BubbleReactions` | `side`, `align` | `bottom` · `top`; `end` · `start` |
-| `Message` | `align` | `start` (other party) · `end` (the current user) |
-| `MessageTimestamp` | `placement`, `reveal` | `inline` · `beside`; `hover` · `always`. Pass the ISO value as `dateTime` and the label as children |
-| `MessageInput` | `status` | `ready` · `submitted` · `streaming` |
-| `Stepper` | `totalSteps` | Number of steps. **Always pass it** (`totalSteps={steps.length}`) — when omitted it is inferred from `Stepper`'s direct children, which are usually `StepperHeader`, `StepperContent` and `StepperFooter`, not your steps |
-| `Stepper` | `initialStep`, `step`, `onStepChange` | 0-based. `initialStep` for uncontrolled; `step` + `onStepChange` for controlled |
-| `StepperHeader` | `steps`, `showNavigation` | `{ label, description?, icon? }[]`; `true` (previous/next arrows in the header) |
-| `StepperFooter` | `showDefaultButtons`, labels, `onFinish` | `true`; `nextLabel` / `previousLabel` / `finishLabel`. Pass children to replace the buttons (use `useStepper()` inside) |
-| `HeaderContent` / `FooterContent` / `FooterMeta` | `container` | `true` (centered max-width) · `false` (full width) |
-| `Sidebar` | `fullHeight` | `false` (below the header) · `true` (beside the header) |
-| `NavItem` | `isActive`, `asChild` | Active styling; render the child as the anchor |
-| `CollapsibleGroup` | `title`, `defaultOpen` | Required string; `false` |
+| Component                                              | Prop                                                                | Values                                                                                                                                                                                                                    |
+| ------------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                                               | `variant`                                                           | `default` · `secondary` · `tertiary` · `info` · `success` · `warning` · `error` · `outline` · `ghost` · `link` · `animated-underline`                                                                                     |
+| `Button`                                               | `size`                                                              | `default` · `sm` · `lg` · `icon` · `icon-sm` · `icon-lg`                                                                                                                                                                  |
+| `Button`                                               | `asChild`                                                           | Renders the child (e.g. a router link) with button styles                                                                                                                                                                 |
+| `AlertDialogAction` / `AlertDialogCancel`              | `variant`, `size`                                                   | Same as `Button`. Action defaults to `default`, Cancel to `outline`                                                                                                                                                       |
+| `Spinner`                                              | `size`, `label`                                                     | `default` · `sm` · `lg`. Pass `label` to give it an accessible name; without it the spinner is hidden from assistive tech                                                                                                 |
+| `Button`                                               | `loading`                                                           | `false`. When `true` shows a `Spinner`, sets `aria-busy` and blocks clicks                                                                                                                                                |
+| `Tag`                                                  | `variant`, `appearance`, `size`                                     | `neutral` · `info` · `success` · `warning` · `error`; `subtle` · `outline`; `default` · `sm`. Static label, not interactive                                                                                               |
+| `Badge`                                                | `variant`                                                           | `default` · `secondary` · `error` · `outline`                                                                                                                                                                             |
+| `Alert`                                                | `variant`                                                           | `default` · `success` · `warning` · `error`                                                                                                                                                                               |
+| `AlertTitle`                                           | `asChild`                                                           | Renders your own heading element (e.g. `<AlertTitle asChild><h2>...</h2></AlertTitle>`)                                                                                                                                   |
+| `Card`                                                 | `variant`                                                           | `default` (`bg-surface`) · `primary` · `secondary` · `tertiary`                                                                                                                                                           |
+| `CardTitle`                                            | `asChild`                                                           | Renders your own heading element. Default is `h3`; use `<CardTitle asChild><h2>...</h2></CardTitle>` for another level                                                                                                    |
+| `Card`                                                 | `animation`                                                         | `static` · `translate` (lifts on hover)                                                                                                                                                                                   |
+| `CardMedia`                                            | `aspectRatio`                                                       | `video` · `square` · `auto`. Renders an `<img>` (pass `src`, `alt`) or `asChild` for your own image component                                                                                                             |
+| `Toggle` / `ToggleGroup`                               | `variant`, `size`                                                   | `default` · `outline`; `default` · `sm` · `lg`. `ToggleGroup` also takes `spacing` (number, default `0`)                                                                                                                  |
+| `SelectTrigger`                                        | `size`                                                              | `default` · `sm`                                                                                                                                                                                                          |
+| `Checkbox` / `Switch` / `RadioGroup` / `SelectTrigger` | `readOnly`                                                          | `false`. Keeps the value visible and focusable but blocks changes (`aria-readonly`)                                                                                                                                       |
+| `FormItem`                                             | `fieldId`                                                           | Optional stable id for the control; defaults to a generated one                                                                                                                                                           |
+| `SheetContent`                                         | `side`                                                              | `right` · `top` · `bottom` · `left`                                                                                                                                                                                       |
+| `DropdownMenuItem` / `ContextMenuItem` / `MenubarItem` | `variant`, `inset`                                                  | `default` · `error` (destructive actions); `inset` aligns items without an icon                                                                                                                                           |
+| `Carousel`                                             | `orientation`                                                       | `horizontal` · `vertical`                                                                                                                                                                                                 |
+| `Searchbar`                                            | `size`                                                              | `md` · `sm` · `lg`. Also `onValueChange`, `onClear`, `clearable` (`true`), `loading`, `shortcut` (e.g. `"⌘ K"`)                                                                                                           |
+| `Bubble`                                               | `variant`                                                           | `default` · `secondary` · `muted` · `tinted` · `outline` · `ghost` · `error`                                                                                                                                              |
+| `Bubble`                                               | `align`                                                             | `start` · `end`                                                                                                                                                                                                           |
+| `BubbleReactions`                                      | `side`, `align`                                                     | `bottom` · `top`; `end` · `start`                                                                                                                                                                                         |
+| `Message`                                              | `align`                                                             | `start` (other party) · `end` (the current user)                                                                                                                                                                          |
+| `MessageTimestamp`                                     | `placement`, `reveal`                                               | `inline` · `beside`; `hover` · `always`. Pass the ISO value as `dateTime` and the label as children                                                                                                                       |
+| `MessageInput`                                         | `status`                                                            | `ready` · `submitted` · `streaming`                                                                                                                                                                                       |
+| `Stepper`                                              | `totalSteps`                                                        | Number of steps. **Always pass it** (`totalSteps={steps.length}`) — when omitted it is inferred from `Stepper`'s direct children, which are usually `StepperHeader`, `StepperContent` and `StepperFooter`, not your steps |
+| `Stepper`                                              | `initialStep`, `step`, `onStepChange`                               | 0-based. `initialStep` for uncontrolled; `step` + `onStepChange` for controlled                                                                                                                                           |
+| `StepperHeader`                                        | `steps`, `showNavigation`                                           | `{ label, description?, icon? }[]`; `true` (previous/next arrows in the header)                                                                                                                                           |
+| `StepperFooter`                                        | `showDefaultButtons`, `hidePreviousOnFirstStep`, labels, `onFinish` | `true`; `false`; `nextLabel` / `previousLabel` / `finishLabel`. Pass children to replace the buttons (use `useStepper()` inside)                                                                                          |
+| `HeaderContent` / `FooterContent` / `FooterMeta`       | `container`                                                         | `true` (centered max-width) · `false` (full width)                                                                                                                                                                        |
+| `Sidebar`                                              | `fullHeight`                                                        | `false` (below the header) · `true` (beside the header)                                                                                                                                                                   |
+| `NavItem`                                              | `isActive`, `asChild`                                               | Active styling; render the child as the anchor                                                                                                                                                                            |
+| `CollapsibleGroup`                                     | `title`, `defaultOpen`                                              | Required string; `false`                                                                                                                                                                                                  |
 
-`badgeVariants`, `buttonVariants`, `toggleVariants`, `bubbleVariants`, `bubbleReactionsVariants` and `messageTimestampVariants` return the class string for the same values — use them to style a non-component element, e.g. `<a className={buttonVariants({ variant: 'outline' })}>`.
+`badgeVariants`, `buttonVariants`, `spinnerVariants`, `tagVariants`, `toggleVariants`, `bubbleVariants`, `bubbleReactionsVariants` and `messageTimestampVariants` return the class string for the same values — use them to style a non-component element, e.g. `<a className={buttonVariants({ variant: 'outline' })}>`.
 
 ---
 
@@ -416,6 +457,7 @@ Pick one of these three shells. Examples use icons from `lucide-react` (`import 
 **1. Header only** — navigation in the header:
 
 ```tsx
+<SkipLink href="#main" />
 <Header>
   <HeaderContent>
     <HeaderLeft>
@@ -437,12 +479,13 @@ Pick one of these three shells. Examples use icons from `lucide-react` (`import 
     </HeaderRight>
   </HeaderContent>
 </Header>
-<main className="bg-background"><Content>...</Content></main>
+<main id="main" tabIndex={-1} className="bg-background"><Content>...</Content></main>
 ```
 
 **2. Header on top, sidebar below** — full-width header with branding and utilities; the sidebar sticks under it (default `Sidebar`):
 
 ```tsx
+<SkipLink href="#main" />
 <Header>
   <HeaderContent container={false}>
     <HeaderLeft><Logo /></HeaderLeft>
@@ -458,13 +501,14 @@ Pick one of these three shells. Examples use icons from `lucide-react` (`import 
       </CollapsibleGroup>
     </SidebarContent>
   </Sidebar>
-  <main className="flex-1 bg-background"><Content>...</Content></main>
+  <main id="main" tabIndex={-1} className="flex-1 bg-background"><Content>...</Content></main>
 </div>
 ```
 
 **3. Sidebar beside the header** — the sidebar spans the full viewport height and owns the branding; the header only covers the content column. Pass `fullHeight`:
 
 ```tsx
+<SkipLink href="#main" />
 <div className="flex min-h-screen">
   <Sidebar fullHeight>
     <SidebarHeader><span className="font-semibold">App Name</span></SidebarHeader>
@@ -482,7 +526,7 @@ Pick one of these three shells. Examples use icons from `lucide-react` (`import 
         <HeaderRight>...</HeaderRight>
       </HeaderContent>
     </Header>
-    <main className="flex-1 bg-background"><Content>...</Content></main>
+    <main id="main" tabIndex={-1} className="flex-1 bg-background"><Content>...</Content></main>
   </div>
 </div>
 ```
@@ -493,13 +537,13 @@ The sidebar has no built-in mobile behavior. On small screens hide it with `clas
 
 Sticky top bar (`h-16`, `z-50`, backdrop blur, bottom border) built by composing subcomponents. No variant props.
 
-| Component | Description |
-|---|---|
-| `Header` | Root sticky `<header>` |
+| Component       | Description                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `Header`        | Root sticky `<header>`                                                                                                 |
 | `HeaderContent` | Flex row, `h-14`, `container mx-auto` by default. `container={false}` removes the max-width (use it next to a sidebar) |
-| `HeaderLeft` | Left slot — branding and navigation |
-| `HeaderCenter` | Center slot — search or centered controls (optional) |
-| `HeaderRight` | Right slot (`ml-auto`) — actions and user controls |
+| `HeaderLeft`    | Left slot — branding and navigation                                                                                    |
+| `HeaderCenter`  | Center slot — search or centered controls (optional)                                                                   |
+| `HeaderRight`   | Right slot (`ml-auto`) — actions and user controls                                                                     |
 
 Centered search: `<HeaderCenter><Searchbar className="max-w-md" /></HeaderCenter>`.
 `NavigationMenuViewport` renders automatically when `viewport={true}` (default). Set `viewport={false}` to position it manually.
@@ -509,12 +553,12 @@ Custom background: `<Header className="bg-linear-to-r from-primary/90 to-seconda
 
 Sticky, `w-64`, `bg-surface` with a right border, `p-6`.
 
-| Prop / component | Description |
-|---|---|
-| `Sidebar` `fullHeight` | `false` (default): below a full-width header — `top-16`, height `100vh - 64px`. `true`: beside the header — `top-0`, `h-screen` |
-| `SidebarHeader` / `SidebarContent` / `SidebarFooter` | Top area with bottom border / scrollable middle / bottom area with top border |
-| `NavItem` | Link. `isActive` → `bg-secondary text-secondary-foreground`; hover → `bg-secondary/70`. `asChild` renders a child as the anchor |
-| `CollapsibleGroup` | Animated collapsible section. `title` (required), `defaultOpen` |
+| Prop / component                                     | Description                                                                                                                     |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `Sidebar` `fullHeight`                               | `false` (default): below a full-width header — `top-16`, height `100vh - 64px`. `true`: beside the header — `top-0`, `h-screen` |
+| `SidebarHeader` / `SidebarContent` / `SidebarFooter` | Top area with bottom border / scrollable middle / bottom area with top border                                                   |
+| `NavItem`                                            | Link. `isActive` → `bg-secondary text-secondary-foreground`; hover → `bg-secondary/70`. `asChild` renders a child as the anchor |
+| `CollapsibleGroup`                                   | Animated collapsible section. `title` (required), `defaultOpen`                                                                 |
 
 ### Footer
 
@@ -524,7 +568,9 @@ Same composition model as the header. `FooterMeta` (copyright row) is a **siblin
 <Footer>
   <FooterContent>
     <FooterLeft>
-      <FooterLogo><Logo /></FooterLogo>
+      <FooterLogo>
+        <Logo />
+      </FooterLogo>
       <FooterLeftText>Operated by CERIT-SC, ICS MUNI</FooterLeftText>
     </FooterLeft>
     <FooterRight>
@@ -543,12 +589,12 @@ Same composition model as the header. `FooterMeta` (copyright row) is a **siblin
 
 Always wrap page body in `Content` — do not add ad-hoc padding to `<main>`.
 
-| Component | Element | Built-in spacing |
-|---|---|---|
-| `Content` | `div` | `mx-auto w-full max-w-7xl space-y-8 px-4 pt-8 pb-10 md:px-6 lg:px-8 xl:px-10` |
-| `ContentHeading` | wraps `H1` | `mb-6` |
-| `ContentSubheading` | wraps `H2` | `mt-12 mb-4 first:mt-0` |
-| `ContentBody` | `div` | `space-y-4` |
+| Component           | Element    | Built-in spacing                                                              |
+| ------------------- | ---------- | ----------------------------------------------------------------------------- |
+| `Content`           | `div`      | `mx-auto w-full max-w-7xl space-y-8 px-4 pt-8 pb-10 md:px-6 lg:px-8 xl:px-10` |
+| `ContentHeading`    | wraps `H1` | `mb-6`                                                                        |
+| `ContentSubheading` | wraps `H2` | `mt-12 mb-4 first:mt-0`                                                       |
+| `ContentBody`       | `div`      | `space-y-4`                                                                   |
 
 Heading margins win over the container's `space-y-8`, so pass `className` to adjust a single heading.
 
@@ -556,7 +602,9 @@ Heading margins win over the container's `space-y-8`, so pass `className` to adj
 <Content>
   <ContentHeading>Page Title</ContentHeading>
   <ContentSubheading>Section</ContentSubheading>
-  <ContentBody><P>Content here.</P></ContentBody>
+  <ContentBody>
+    <P>Content here.</P>
+  </ContentBody>
 </Content>
 ```
 
@@ -568,28 +616,51 @@ Build chat UIs (assistants, support chat, messaging) only from the chat componen
 
 ```tsx
 import {
-  Chat, ChatHeader, ChatMessages, ChatFooter,
-  MessageScrollerProvider, MessageScroller, MessageScrollerViewport,
-  MessageScrollerContent, MessageScrollerItem, MessageScrollerButton,
-  Message, MessageContent, MessageActions, MessageCopyButton, MessageTyping,
-  Bubble, BubbleContent,
-  MessageInput, MessageInputAttachments, MessageInputTextarea, MessageInputToolbar,
-  MessageInputToolbarLeft, MessageInputToolbarRight, MessageInputAttachButton, MessageInputSubmit,
+  Chat,
+  ChatHeader,
+  ChatMessages,
+  ChatFooter,
+  MessageScrollerProvider,
+  MessageScroller,
+  MessageScrollerViewport,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerButton,
+  Message,
+  MessageContent,
+  MessageActions,
+  MessageCopyButton,
+  MessageTyping,
+  Bubble,
+  BubbleContent,
+  MessageInput,
+  MessageInputAttachments,
+  MessageInputTextarea,
+  MessageInputToolbar,
+  MessageInputToolbarLeft,
+  MessageInputToolbarRight,
+  MessageInputAttachButton,
+  MessageInputSubmit,
   Small,
-} from '@e-infra/design-system'
-import type { MessageInputStatus } from '@e-infra/design-system'
+} from "@e-infra/design-system";
+import type { MessageInputStatus } from "@e-infra/design-system";
 
 // status: 'ready' | 'submitted' | 'streaming' — owned by your app
 <Chat>
-  <ChatHeader><Small className="font-medium">Support assistant</Small></ChatHeader>
+  <ChatHeader>
+    <Small className="font-medium">Support assistant</Small>
+  </ChatHeader>
   <ChatMessages>
     <MessageScrollerProvider>
       <MessageScroller>
         <MessageScrollerViewport>
-          <MessageScrollerContent busy={status === 'streaming'} className="mx-auto w-full max-w-3xl p-4">
+          <MessageScrollerContent
+            busy={status === "streaming"}
+            className="mx-auto w-full max-w-3xl p-4"
+          >
             {messages.map((m) => (
               <MessageScrollerItem key={m.id} messageId={m.id}>
-                {m.role === 'user' ? (
+                {m.role === "user" ? (
                   <Message align="end">
                     <MessageContent>
                       <Bubble variant="default" align="end">
@@ -601,7 +672,9 @@ import type { MessageInputStatus } from '@e-infra/design-system'
                   <Message align="start">
                     <MessageContent>
                       <Bubble variant="ghost">
-                        <BubbleContent className="text-base">{m.text}</BubbleContent>
+                        <BubbleContent className="text-base">
+                          {m.text}
+                        </BubbleContent>
                       </Bubble>
                       <MessageActions>
                         <MessageCopyButton value={m.text} />
@@ -611,11 +684,15 @@ import type { MessageInputStatus } from '@e-infra/design-system'
                 )}
               </MessageScrollerItem>
             ))}
-            {status === 'streaming' && (
+            {status === "streaming" && (
               <MessageScrollerItem messageId="typing">
                 <Message align="start">
                   <MessageContent>
-                    <Bubble variant="ghost"><BubbleContent><MessageTyping /></BubbleContent></Bubble>
+                    <Bubble variant="ghost">
+                      <BubbleContent>
+                        <MessageTyping />
+                      </BubbleContent>
+                    </Bubble>
                   </MessageContent>
                 </Message>
               </MessageScrollerItem>
@@ -627,31 +704,43 @@ import type { MessageInputStatus } from '@e-infra/design-system'
     </MessageScrollerProvider>
   </ChatMessages>
   <ChatFooter>
-    <MessageInput className="mx-auto max-w-3xl" status={status} onSubmit={(text, files) => send(text, files)} onStop={stop}>
+    <MessageInput
+      className="mx-auto max-w-3xl"
+      status={status}
+      onSubmit={(text, files) => send(text, files)}
+      onStop={stop}
+    >
       <MessageInputAttachments />
       <MessageInputTextarea placeholder="Send a message…" />
       <MessageInputToolbar>
-        <MessageInputToolbarLeft><MessageInputAttachButton /></MessageInputToolbarLeft>
-        <MessageInputToolbarRight><MessageInputSubmit /></MessageInputToolbarRight>
+        <MessageInputToolbarLeft>
+          <MessageInputAttachButton />
+        </MessageInputToolbarLeft>
+        <MessageInputToolbarRight>
+          <MessageInputSubmit />
+        </MessageInputToolbarRight>
       </MessageInputToolbar>
     </MessageInput>
   </ChatFooter>
-</Chat>
+</Chat>;
 ```
 
 **Structure**
+
 - Shell: `Chat` → optional `ChatHeader` → `ChatMessages` → `ChatFooter`.
 - Transcript nesting is fixed: `MessageScrollerProvider` → `MessageScroller` → `MessageScrollerViewport` → `MessageScrollerContent` → one `MessageScrollerItem` per turn, with a stable `messageId`. `MessageScrollerButton` (scroll back to the latest message) goes inside `MessageScroller`, next to the viewport. The scroller follows new messages automatically.
 - `useMessageScroller()` (`scrollToEnd`, `scrollToStart`) and `useMessageScrollerScrollable()` only work inside `MessageScrollerProvider`.
 - Constrain `MessageScrollerContent` and `MessageInput` to the same max width (`max-w-3xl`) so the transcript and composer line up.
 
 **Sizing**
+
 - `Chat` is `h-dvh` by default — right for a dedicated chat route.
 - Inside your own layout (header, sidebar, `Content`) pass `className="h-full"`, and make sure every ancestor has a constrained height; `h-full` inside an auto-height parent has nothing to fill. For a bounded panel use a fixed height such as `h-[32rem]`.
 
 **Turns**
+
 - The current user's turn: `<Message align="end">` with `<Bubble variant="default" align="end">`.
-- Assistant replies come in two styles — pick one and use it for replies *and* the typing indicator:
+- Assistant replies come in two styles — pick one and use it for replies _and_ the typing indicator:
   - **Plain text** (long or structured answers): `Bubble variant="ghost"`, `BubbleContent className="text-base"`, no avatar.
   - **Bubbles** (short exchanges, human agents): `Bubble variant="muted"` with `<MessageAvatar><Avatar><AvatarFallback>AI</AvatarFallback></Avatar></MessageAvatar>` before `MessageContent`.
 - Failed message: `Bubble variant="error"`. Sender name: `MessageHeader`; meta line below: `MessageFooter`. Group consecutive turns with `MessageGroup` / `BubbleGroup`.
@@ -659,6 +748,7 @@ import type { MessageInputStatus } from '@e-infra/design-system'
 - Timestamps: `<MessageTimestamp dateTime={iso}>{clock}</MessageTimestamp>`. Bubble style → `placement="beside"` inside the `Bubble`; plain style → inside `MessageActions` with `reveal="always"`.
 
 **Composer**
+
 - `MessageInput` is a form. `onSubmit(text, files)` fires on Enter (Shift+Enter inserts a newline) or the submit button, then clears the field.
 - Drive `status` from your request state: `submitted` while waiting, `streaming` while the reply arrives, back to `ready` when done. Sending is blocked unless `status` is `ready`; while `streaming`, `MessageInputSubmit` turns into a stop button that calls `onStop`. Pass `busy={status === 'streaming'}` to `MessageScrollerContent`.
 - `MessageInputAttachButton` (`accept`, `multiple`) adds files; `MessageInputAttachments` lists them. For a controlled field use `value` + `onValueChange`.
@@ -713,8 +803,11 @@ const statusClass = { success: 'bg-success-100 text-success-900', warning: 'bg-w
 // ❌ Invalid heading nesting — CardTitle already renders an <h3>
 <CardTitle><H4>Title</H4></CardTitle>
 
-// ✅
+// ✅ Default level
 <CardTitle>Title</CardTitle>
+
+// ✅ Another heading level
+<CardTitle asChild><h2>Title</h2></CardTitle>
 ```
 
 ---
@@ -723,21 +816,45 @@ const statusClass = { success: 'bg-success-100 text-success-900', warning: 'bg-w
 
 ```tsx
 import {
-  Badge, Button, Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle,
-  H2, Lead, Separator,
-} from '@e-infra/design-system'
+  Badge,
+  Button,
+  Card,
+  CardAction,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  H2,
+  Lead,
+  Separator,
+} from "@e-infra/design-system";
 
 const statusClass = {
-  success: 'bg-success-100 text-success-900',
-  warning: 'bg-warning-100 text-warning-900',
-  info: 'bg-info-100 text-info-900',
-} as const
+  success: "bg-success-100 text-success-900",
+  warning: "bg-warning-100 text-warning-900",
+  info: "bg-info-100 text-info-900",
+} as const;
 
 const features = [
-  { title: 'GPU Computing', description: 'High-performance GPU nodes for ML workloads.', badge: 'Available', status: 'success' },
-  { title: 'JupyterHub', description: 'Managed notebooks with persistent storage.', badge: 'Beta', status: 'warning' },
-  { title: 'Object Storage', description: 'S3-compatible storage for datasets.', badge: 'Coming soon', status: 'info' },
-] as const
+  {
+    title: "GPU Computing",
+    description: "High-performance GPU nodes for ML workloads.",
+    badge: "Available",
+    status: "success",
+  },
+  {
+    title: "JupyterHub",
+    description: "Managed notebooks with persistent storage.",
+    badge: "Beta",
+    status: "warning",
+  },
+  {
+    title: "Object Storage",
+    description: "S3-compatible storage for datasets.",
+    badge: "Coming soon",
+    status: "info",
+  },
+] as const;
 
 export function FeatureSection() {
   return (
@@ -745,7 +862,9 @@ export function FeatureSection() {
     <section className="bg-background py-8 md:py-12 lg:py-16 xl:py-24 px-4 md:px-6 lg:px-8 xl:px-16">
       <div className="mb-8 md:mb-12">
         <H2 className="text-text-heading">Platform capabilities</H2>
-        <Lead className="mt-2">Everything you need to run research workloads at scale.</Lead>
+        <Lead className="mt-2">
+          Everything you need to run research workloads at scale.
+        </Lead>
       </div>
 
       <Separator className="mb-8 md:mb-12" />
@@ -768,7 +887,7 @@ export function FeatureSection() {
         ))}
       </div>
     </section>
-  )
+  );
 }
 ```
 
@@ -788,6 +907,7 @@ export function FeatureSection() {
 10. With a client-side router, internal links use `asChild` + the router's link component — never `href` alone (full reload) and never `<Link><Button>` (invalid nesting).
 11. Only use prop values from the API cheat-sheet — never guess a `variant` or `size`.
 12. Build chat UIs from `Chat` + `MessageScroller*` + `Message`/`Bubble` + `MessageInput`, in the documented nesting — never a hand-rolled scroll container or composer.
+13. Every page starts with `<SkipLink href="#main" />` and has `<main id="main" tabIndex={-1}>` as its target.
 ````
 
 ---
@@ -800,4 +920,4 @@ The version at the top of this page and in the skill's first line tells you whic
 - New layout props — they appear in the layout sections
 - Token value changes — they appear in the color tables
 
-To verify the skill is working after any update, open a fresh session and ask your assistant: *"Which components are available in @e-infra/design-system?"* and *"How should I structure a page with a sidebar beside the header?"* The answers should match this page.
+To verify the skill is working after any update, open a fresh session and ask your assistant: _"Which components are available in @e-infra/design-system?"_ and _"How should I structure a page with a sidebar beside the header?"_ The answers should match this page.

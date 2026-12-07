@@ -6,6 +6,16 @@ Layout shell for a full-screen chat interface. The header and composer are fixed
   <ChatPreview />
 </ComponentPreview>
 
+## When to use
+
+- For a conversational interface with an assistant or a live channel, where turns arrive over time.
+- When the page is dedicated to the conversation and the composer must stay in view.
+
+## When not to use
+
+- For a one-off message or a form. Use [Message Input](/docs/components/compounds/message-input) alone or a [Form](/docs/components/primitives/form).
+- For comments under an article, where a plain list of cards reads better than a live transcript.
+
 ## Usage
 
 ```tsx
@@ -219,6 +229,30 @@ All four accept native `div` props plus `className`.
 | className | string               | -       | Additional CSS classes |
 | ...props  | React.HTMLAttributes | -       | Native div props       |
 
+## Accessibility
+
+### Handled by the component
+
+- The scroller inside `ChatMessages` is a labelled region with a `log` role, see [Message Scroller](/docs/components/compounds/message-scroller).
+- `ChatMessages` is `min-h-0`, so the transcript scrolls instead of growing the page, which keeps the composer reachable at high zoom.
+
+### Your responsibility
+
+- Give `ChatHeader` a real heading that names the conversation, at the right level for the page (WCAG 1.3.1).
+- Set `busy` on `MessageScrollerContent` while a reply streams so the log is marked as still being written.
+- Name every icon-only reply action, and label the composer, see [Message Input](/docs/components/compounds/message-input).
+- Do not move focus into the transcript on every new message. Leave focus in the composer.
+
+### Keyboard
+
+| Key | Behaviour |
+| --- | --------- |
+| `Tab` | Moves through the transcript region, reply actions and the composer |
+| `Enter` / `Shift` + `Enter` | Send or newline in the composer |
+| Arrow keys, `Page Up/Down`, `Home/End` | Scroll the focused transcript |
+
 ## Related
 
 [Message Scroller](/docs/components/compounds/message-scroller) for the transcript, [Message Input](/docs/components/compounds/message-input) for the composer, and [Message](/docs/components/compounds/message) with [Bubble](/docs/components/primitives/bubble) for the turns.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/textarea/overview

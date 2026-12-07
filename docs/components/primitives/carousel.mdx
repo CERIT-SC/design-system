@@ -1,0 +1,128 @@
+# Carousel
+
+A carousel shows one slide at a time in a row or column, with buttons to move between slides. It is built on Embla.
+
+<ComponentPreview>
+  <div className="w-full max-w-xs px-12">
+    <Carousel aria-label="Release highlights">
+      <CarouselContent>
+        <CarouselItem>
+          <div className="flex h-32 items-center justify-center rounded-md border">Faster job scheduling</div>
+        </CarouselItem>
+        <CarouselItem>
+          <div className="flex h-32 items-center justify-center rounded-md border">New storage dashboard</div>
+        </CarouselItem>
+        <CarouselItem>
+          <div className="flex h-32 items-center justify-center rounded-md border">Improved search</div>
+        </CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  </div>
+</ComponentPreview>
+
+## When to use
+
+- Use it for optional, browsable content such as screenshots or highlights, where seeing every item is not required.
+- Use it when space is tight and the items are similar in kind.
+
+## When not to use
+
+- Do not hide essential content or required steps in a carousel. Some people never move past the first slide. Show the content in the page, or use [Tabs](/docs/components/primitives/tabs) or [Stepper](/docs/components/primitives/stepper).
+- Do not use it for a long list people must compare. Use a [Table](/docs/components/primitives/table) or a grid.
+- Do not auto-advance slides. If you must, see the accessibility section.
+
+## Usage
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@e-infra/design-system";
+
+<Carousel aria-label="Release highlights">
+  <CarouselContent>
+    <CarouselItem>Slide 1</CarouselItem>
+    <CarouselItem>Slide 2</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>;
+```
+
+## Variants and states
+
+- `orientation` is `horizontal` (default) or `vertical`.
+- `opts` passes Embla options, such as `loop` and `align`. `plugins` passes Embla plugins. `setApi` returns the Embla API, for example to show the current slide number.
+- To show several slides at once, set a basis on each item, for example `className="md:basis-1/2"`.
+- `CarouselPrevious` and `CarouselNext` are disabled at the ends unless `loop` is on.
+- The buttons sit outside the slides by default, so leave horizontal room (`px-12` in the preview) or place them with `className`.
+
+## Content
+
+- Keep slides short and similar in size.
+- Say which slide is shown, for example "Slide 2 of 5", when the order matters.
+- Give the carousel a name that describes the content.
+
+## Accessibility
+
+### Handled by the component
+
+- The root has `role="region"` and `aria-roledescription="carousel"`. Each `CarouselItem` has `role="group"` and `aria-roledescription="slide"`.
+- The buttons are labelled "Previous slide" and "Next slide".
+- The left and right arrow keys move between slides when focus is inside the carousel.
+
+### Your responsibility
+
+- Name the region with `aria-label` or `aria-labelledby`.
+- Do not start moving slides on their own. If you add an autoplay plugin, provide a visible pause control and stop on hover and focus, or people cannot read in time (WCAG 2.2.2).
+- Make sure slide content that is not visible is not still focusable. Check any links or buttons inside slides.
+- Give images in slides a text alternative (WCAG 1.1.1).
+- Respect reduced motion. Disable animated transitions for users who ask for it.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| Tab | Moves focus to the buttons and to controls inside the slide |
+| Enter or Space | Activates the focused button |
+| Left arrow | Previous slide |
+| Right arrow | Next slide |
+
+## Props
+
+### Carousel
+
+| Prop        | Type                         | Default      | Description                       |
+| ----------- | ---------------------------- | ------------ | --------------------------------- |
+| orientation | `horizontal` \| `vertical`   | `horizontal` | Scroll direction                  |
+| opts        | Embla options                | -            | Passed to `embla-carousel-react`  |
+| plugins     | Embla plugins                | -            | Passed to `embla-carousel-react`  |
+| setApi      | (api: CarouselApi) => void   | -            | Receives the Embla API            |
+| className   | string                       | -            | Additional CSS classes            |
+| ...props    | React.ComponentProps         | -            | Native div props                  |
+
+### CarouselContent, CarouselItem
+
+| Prop      | Type                 | Default | Description            |
+| --------- | -------------------- | ------- | ---------------------- |
+| className | string               | -       | Additional CSS classes |
+| ...props  | React.ComponentProps | -       | Native div props       |
+
+### CarouselPrevious, CarouselNext
+
+| Prop      | Type                 | Default   | Description                  |
+| --------- | -------------------- | --------- | ---------------------------- |
+| variant   | Button variant       | `outline` | Button variant               |
+| size      | Button size          | `icon`    | Button size                  |
+| className | string               | -         | Additional CSS classes       |
+| ...props  | React.ComponentProps | -         | Native button props          |
+
+## Related
+
+- [Tabs](/docs/components/primitives/tabs) for content that must stay reachable
+- [Card](/docs/components/primitives/card) for slide content

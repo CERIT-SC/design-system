@@ -6,6 +6,16 @@ Feedback Form is a floating feedback entry point with an embedded modal for coll
 	<FeedbackFormPreview />
 </ComponentPreview>
 
+## When to use
+
+- Collecting quick, optional feedback about a page or service, without leaving it.
+- One yes/no question plus a free-text answer.
+
+## When not to use
+
+- Required, structured input. Build a form with [Form](/docs/components/primitives/form) and [Fieldset](/docs/components/primitives/fieldset).
+- Reporting a problem that needs a reply. Link to a support channel instead.
+
 ## Usage
 
 ```tsx
@@ -52,8 +62,8 @@ const [isOpen, setIsOpen] = useState(false)
 | onSubmit | `(data: { satisfaction?: "yes" \| "no"; recommendations?: string }) => Promise<{ success: boolean; message: string }>` | - | Async submit handler returning success state and message |
 | title | `React.ReactNode` | `"Leave us Feedback"` | Modal title |
 | description | `React.ReactNode` | `"Help us improve by sharing your experience."` | Modal description |
-| satisfactionLabel | `React.ReactNode` | `"Were you satisfied?"` | Label above the yes/no buttons |
-| recommendationsLabel | `React.ReactNode` | `"Do you have any recommendations for improving? If you are open to follow-up, please leave your contact details."` | Label above the textarea |
+| satisfactionLabel | `React.ReactNode` | `"Were you satisfied?"` | Legend of the yes/no radio group |
+| recommendationsLabel | `React.ReactNode` | `"Do you have any recommendations for improving? If you are open to follow-up, please leave your contact details."` | Visible label of the textarea |
 | recommendationsPlaceholder | `string` | `"Share your thoughts..."` | Placeholder for the textarea |
 | submitButtonText | `string` | `"Submit Feedback"` | Submit button label |
 | successMessage | `React.ReactNode` | success state UI with icon and thank-you text | Custom success content shown after submit |
@@ -67,9 +77,9 @@ const [isOpen, setIsOpen] = useState(false)
 | Behavior | Details |
 |----------|---------|
 | Trigger button | Fixed circular button with hover expansion and `Leave feedback?` label |
-| Satisfaction input | Two-button yes/no selection stored as `"yes"` or `"no"` |
+| Satisfaction input | Yes/No radio group inside a `Fieldset`, stored as `"yes"` or `"no"` |
 | Recommendations input | Multiline textarea with 4 rows |
-| Submit state | Shows loading spinner and disables the submit button while waiting |
+| Submit state | Shows loading spinner and disables the submit button while the request is in flight |
 | Success state | Replaces form body with success content |
 | Error state | Displays an error alert with message returned from `onSubmit` |
 | Auto-close progress | Shows a top progress bar while waiting to close after success |
@@ -120,3 +130,36 @@ const [isOpen, setIsOpen] = useState(false)
 	}}
 />
 ```
+
+## Content
+
+- Phrase the satisfaction question so that Yes and No are both clear answers. Neither is selected by default.
+- Keep the textarea label specific and say what happens with contact details, if you ask for them.
+- The placeholder is only an example of the answer. The label already names the field.
+- Write the success message in plain words ("Thank you for your feedback").
+
+## Accessibility
+
+### Handled by the component
+
+- The satisfaction question is a native fieldset with a legend, and Yes and No are labelled radios.
+- The textarea has a visible, associated label.
+- The floating trigger has `aria-label="Leave feedback"`; the close button has `aria-label="Close"`.
+
+### Your responsibility
+
+- Disabling the submit button while a request is in flight is fine. Do not disable it to force validation.
+- Keep the trigger from covering page content on small screens (WCAG 1.4.10).
+- If you set `satisfactionLabel` or `recommendationsLabel`, keep them short and meaningful when read alone.
+
+### Keyboard
+
+| Key | Behaviour |
+|-----|-----------|
+| Tab | Moves through close button, radios, textarea and submit |
+| Arrow keys | Switch between Yes and No (Radix radio group behaviour) |
+
+## Related
+
+- [Fieldset](/docs/components/primitives/fieldset), [Radio Group](/docs/components/primitives/radio-group), [Textarea](/docs/components/primitives/textarea)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/fieldset/overview

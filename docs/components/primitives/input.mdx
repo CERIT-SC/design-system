@@ -1,27 +1,110 @@
 # Input
 
-Inputs allow users to enter text data. They support various input types and validation states.
+Inputs let people type a single line of text, such as a name, an email address or a code.
 
 <ComponentPreview>
   <div className="flex flex-col gap-4 w-full max-w-sm">
-    <Input type="text" placeholder="Enter your name" />
-    <Input type="email" placeholder="Enter your email" />
-    <Input type="password" placeholder="Enter password" />
-    <Input disabled placeholder="Disabled input" />
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="input-name">Full name</Label>
+      <Input id="input-name" type="text" autoComplete="name" />
+    </div>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="input-email">Email address</Label>
+      <Input
+        id="input-email"
+        type="email"
+        autoComplete="email"
+        placeholder="name@example.com"
+      />
+    </div>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="input-readonly">Username</Label>
+      <Input id="input-readonly" readOnly defaultValue="jnovakova" />
+    </div>
   </div>
 </ComponentPreview>
+
+## When to use
+
+- Short, free-form text of one line.
+- Structured values with a known format, such as an email, phone number or URL, through the matching `type`.
+
+## When not to use
+
+- Multi-line text: use [Textarea](/docs/components/primitives/textarea).
+- A choice from a fixed list: use [Select](/docs/components/primitives/select), [Radio group](/docs/components/primitives/radio-group) or the combobox recipe in [Command](/docs/components/primitives/command).
+- A known date: see [Calendar](/docs/components/primitives/calendar) for when a picker helps.
+- Site search: use the Searchbar compound.
 
 ## Usage
 
 ```tsx
-import { Input } from "@e-infra/design-system"
+import { Input, Label } from "@e-infra/design-system"
 
-<Input type="text" placeholder="Enter text" />
-<Input type="email" placeholder="Enter email" />
-<Input type="password" placeholder="Enter password" />
-<Input type="search" placeholder="Search..." />
-<Input disabled placeholder="Disabled input" />
+<Label htmlFor="name">Full name</Label>
+<Input id="name" type="text" autoComplete="name" />
+
+<Label htmlFor="email">Email address</Label>
+<Input id="email" type="email" autoComplete="email" placeholder="name@example.com" />
+
+<Label htmlFor="user">Username</Label>
+<Input id="user" readOnly defaultValue="jnovakova" />
 ```
+
+Inside react-hook-form, wrap it in `FormItem`, `FormLabel` and `FormControl` (see [Form](/docs/components/primitives/form)).
+
+## Variants and states
+
+| State     | How                                                 | Notes                                                                                         |
+| --------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Default   | no extra props                                      |                                                                                               |
+| Invalid   | `aria-invalid` (set automatically by `FormControl`) | Red border and ring. Always pair with a visible error message.                                |
+| Read-only | `readOnly`                                          | Plain border and surface background, still focusable, selectable and submitted with the form. |
+| Disabled  | `disabled`                                          | Dimmed, not focusable, not submitted. Prefer `readOnly` or removing the field.                |
+
+There is no loading, size or addon variant. Compose them with `className` and a wrapper.
+
+## Content
+
+- Every input has a visible [Label](/docs/components/primitives/label). A placeholder is not a label.
+- Use a placeholder only for a format example, such as `name@example.com`, never for instructions.
+- Say what you need in the label, and mark optional fields with the word "Optional".
+- Avoid `disabled`. People cannot read the reason and assistive technology may skip the field. Explain the condition in a description or hide the field.
+
+## Accessibility
+
+### Handled by the component
+
+- Native `input` semantics, focus ring and `aria-invalid` styling.
+- Read-only inputs stay in the tab order.
+
+### Your responsibility
+
+- Associate a label through `htmlFor` and `id` (WCAG 1.3.1, 3.3.2).
+- Add `autoComplete` for personal data such as name, email, address and phone (WCAG 1.3.5).
+- Use `type` and `inputMode` that match the data. The browser then shows the right keyboard.
+- Do not block paste, especially for passwords and codes.
+- Connect help and error text with `aria-describedby` (done for you by `FormControl`).
+
+### Keyboard
+
+| Key             | Action                                          |
+| --------------- | ----------------------------------------------- |
+| Tab / Shift+Tab | Moves focus to and from the field               |
+| Text keys       | Edit the value, unless `readOnly` or `disabled` |
+
+## Input types
+
+| Type       | Use                 |
+| ---------- | ------------------- |
+| `text`     | Standard text input |
+| `email`    | Email address       |
+| `password` | Password            |
+| `tel`      | Telephone number    |
+| `url`      | URL                 |
+| `search`   | Search term         |
+
+Avoid `type="number"` for identifiers such as postal codes, phone numbers or card numbers, and anywhere the scroll wheel or arrows could change the value by accident. Use `type="text"` with `inputMode="numeric"` (and `pattern="[0-9]*"` if you need the numeric keypad on iOS), and validate the value yourself.
 
 ## Props
 
@@ -30,19 +113,13 @@ import { Input } from "@e-infra/design-system"
 | type         | string                    | `text`  | Input type attribute         |
 | value        | string                    | -       | Value (controlled)           |
 | defaultValue | string                    | -       | Initial value (uncontrolled) |
-| placeholder  | string                    | -       | Placeholder text             |
+| placeholder  | string                    | -       | Format example only          |
+| readOnly     | boolean                   | `false` | Show the value, block edits  |
 | disabled     | boolean                   | `false` | Disable the input            |
 | className    | string                    | -       | Additional CSS classes       |
 | ...props     | React.InputHTMLAttributes | -       | Native input props           |
 
-## Input Types
+## Related
 
-| Type       | Description            |
-| ---------- | ---------------------- |
-| `text`     | Standard text input    |
-| `email`    | Email address input    |
-| `password` | Password input         |
-| `number`   | Number input           |
-| `tel`      | Telephone number input |
-| `url`      | URL input              |
-| `search`   | Search input           |
+- [Label](/docs/components/primitives/label), [Textarea](/docs/components/primitives/textarea), [Form](/docs/components/primitives/form), [Fieldset](/docs/components/primitives/fieldset), [Error summary](/docs/components/primitives/error-summary)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/textfield/overview

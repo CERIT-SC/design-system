@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
-import { H3, Small } from "../foundations/typography";
+import { Small } from "../foundations/typography";
 import { Slot } from "@radix-ui/react-slot";
 
 const cardMediaVariants = cva("w-full overflow-hidden", {
@@ -31,7 +31,7 @@ const cardVariants = cva(
       },
       animation: {
         translate:
-          "hover:drop-shadow-lg hover:-translate-y-0.5 duration-500 transition-all",
+          "hover:drop-shadow-lg hover:-translate-y-0.5 motion-reduce:hover:translate-none duration-500 transition-all",
         static:
           "hover:drop-shadow-lg hover:translate-none duration-0 transition-none",
       },
@@ -81,11 +81,14 @@ function CardIcon({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<typeof H3>) {
+type CardTitleProps = React.ComponentProps<"h3"> & { asChild?: boolean };
+
+function CardTitle({ className, asChild = false, ...props }: CardTitleProps) {
+  const Comp = asChild ? Slot : "h3";
   return (
-    <H3
+    <Comp
       data-slot="card-title"
-      className={cn("leading-none", className)}
+      className={cn("text-2xl leading-none font-semibold", className)}
       {...props}
     />
   );

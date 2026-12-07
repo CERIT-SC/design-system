@@ -1,6 +1,6 @@
 # Button
 
-Buttons are primary interactive elements used to trigger actions or navigate. They support multiple variants and sizes for different use cases.
+A button runs an action on the current page, such as saving, opening a dialog or deleting an item. To move to another page, use a link. Buttons come in several variants and sizes.
 
 <ComponentPreview>
   <div className="flex flex-col gap-10 items-center">
@@ -18,6 +18,7 @@ Buttons are primary interactive elements used to trigger actions or navigate. Th
       <Button variant="link">Link</Button>
       <Button variant="animated-underline">Animated Underline</Button>
       <Button disabled>Disabled</Button>
+      <ButtonLoadingPreview />
     </div>
     <div className="flex flex-wrap gap-4">
       <Button size="sm">Small</Button>
@@ -27,26 +28,49 @@ Buttons are primary interactive elements used to trigger actions or navigate. Th
   </div>
 </ComponentPreview>
 
+## When to use
+
+- Actions that change something or open something: save, submit, open a dialog, delete.
+- Use one `default` button per view or dialog for the main action. Give the others less emphasis.
+
+## When not to use
+
+- Navigation to another page or section. Use a link, or `asChild` with an `<a>` or your router link, so the browser treats it as a link (middle-click, open in new tab).
+- Showing or hiding a pressed state. Use [Toggle](/docs/components/primitives/toggle).
+- Choosing one of several options. Use [RadioGroup](/docs/components/primitives/radio-group) or [Select](/docs/components/primitives/select).
+- Waiting without an action. Use [Spinner](/docs/components/primitives/spinner).
+
 ## Usage
 
 ```tsx
 import { Button } from "@e-infra/design-system";
 
 <Button variant="default" size="default">
-  Click me
+  Save changes
+</Button>;
+
+// Navigation: render a real link
+<Button asChild variant="outline">
+  <a href="/projects">View projects</a>
+</Button>;
+
+// Loading: stays focusable, ignores clicks
+<Button loading={isSaving} onClick={save}>
+  Save changes
 </Button>;
 ```
 
 ## Props
 
-| Prop      | Type                                                          | Default   | Description               |
-| --------- | ------------------------------------------------------------- | --------- | ------------------------- |
-| variant   | See variants below                                            | `default` | Visual style variant      |
-| size      | `default` \| `sm` \| `lg` \| `icon` \| `icon-sm` \| `icon-lg` | `default` | Button size               |
-| className | string                                                        | -         | Additional CSS classes    |
-| asChild   | boolean                                                       | `false`   | Render as child component |
-| disabled  | boolean                                                       | `false`   | Disable the button        |
-| ...props  | React.ButtonHTMLAttributes                                    | -         | Native button props       |
+| Prop      | Type                                                          | Default   | Description                                                               |
+| --------- | ------------------------------------------------------------- | --------- | ------------------------------------------------------------------------- |
+| variant   | See variants below                                            | `default` | Visual style variant                                                      |
+| size      | `default` \| `sm` \| `lg` \| `icon` \| `icon-sm` \| `icon-lg` | `default` | Button size                                                               |
+| className | string                                                        | -         | Additional CSS classes                                                    |
+| asChild   | boolean                                                       | `false`   | Render as child component                                                 |
+| loading   | boolean                                                       | `false`   | Shows a spinner, blocks clicks, sets `aria-busy`. Does not set `disabled` |
+| disabled  | boolean                                                       | `false`   | Disable the button                                                        |
+| ...props  | React.ButtonHTMLAttributes                                    | -         | Native button props                                                       |
 
 ## Variants
 
@@ -74,3 +98,58 @@ import { Button } from "@e-infra/design-system";
 | icon    | 36px (size-9)  | Centered               |
 | icon-sm | 32px (size-8)  | Centered               |
 | icon-lg | 40px (size-10) | Centered               |
+
+## Variants and states
+
+| Intent                         | Variant                      |
+| ------------------------------ | ---------------------------- |
+| Main action (one per view)     | `default`                    |
+| Supporting action              | `secondary`, `outline`       |
+| Low emphasis, toolbars, cancel | `ghost`, `tertiary`          |
+| Irreversible or destructive    | `error`                      |
+| Inline text action             | `link`, `animated-underline` |
+| Feedback colours               | `info`, `success`, `warning` |
+
+- Disabled: `disabled` removes the button from the tab order and dims it. Use it sparingly. When people must still reach the button to learn why it is unavailable, keep it enabled and use `aria-disabled="true"`, guard the handler yourself, and explain the reason nearby. Never disable a submit button just to force validation.
+- Loading: `loading` prepends a small [Spinner](/docs/components/primitives/spinner), sets `aria-busy="true"` and `data-loading`, and ignores clicks. Focus stays on the button. With `asChild`, only `aria-busy` is set and click blocking still applies; render your own spinner inside the child if you need one.
+- Invalid and read-only states are not supported on buttons.
+
+## Content
+
+- Labels are one to three words, in sentence case, starting with a verb: "Save changes", "Add member".
+- Be specific. "Delete project" beats "OK" or "Yes".
+- Keep the label stable while loading, or switch to a progressive form ("Saving"). Do not remove the label.
+- Icon-only buttons (`icon`, `icon-sm`, `icon-lg`) need an `aria-label`. Pair them with a [Tooltip](/docs/components/primitives/tooltip) so sighted users see the name.
+
+## Accessibility
+
+### Handled by the component
+
+- Native `<button>` semantics, so Enter and Space activate it.
+- Visible focus ring (`border-focus` plus ring).
+- Icons inside are ignored by pointer events and sized consistently.
+- Hover lift is turned off when the user prefers reduced motion.
+
+### Your responsibility
+
+- An accessible name for every button, including icon-only ones (WCAG 4.1.2, 2.5.3: the visible label should be part of the name).
+- Use a link, not a button, when the action navigates (WCAG 1.3.1).
+- Tell people about the result of a loading action, for example with a status message in a live region (WCAG 4.1.3).
+- Keep enough contrast on custom `className` overrides (WCAG 1.4.3, 1.4.11).
+- Give touch targets enough room. `sm` and the icon sizes are compact, so keep spacing between neighbours.
+
+### Keyboard
+
+| Key           | Action                    |
+| ------------- | ------------------------- |
+| Tab           | Moves focus to the button |
+| Enter / Space | Activates the button      |
+
+## Placing buttons
+
+Put the main action first in reading order within a group, followed by secondary ones. In dialogs and forms, the main action sits at the start of the button row and cancel comes after it.
+
+## Related
+
+- [Spinner](/docs/components/primitives/spinner), [Toggle](/docs/components/primitives/toggle), [Tooltip](/docs/components/primitives/tooltip), [Dialog](/docs/components/primitives/dialog).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/button/overview

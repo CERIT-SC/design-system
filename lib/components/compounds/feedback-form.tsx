@@ -9,10 +9,12 @@ import {
 } from "lucide-react";
 import { Button } from "../primitives/button";
 import { Textarea } from "../primitives/textarea";
+import { Label } from "../primitives/label";
+import { Fieldset, FieldsetLegend } from "../primitives/fieldset";
+import { RadioGroup, RadioGroupItem } from "../primitives/radio-group";
 import { Alert, AlertDescription } from "../primitives/alert";
-import { Small } from "../foundations/typography";
 import { cn } from "../../lib/utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 // ============================================================================
 // Types
@@ -126,6 +128,7 @@ function FeedbackModal({
   autoCloseOnSuccess = true,
   autoCloseDelay = 3000,
 }: FeedbackModalProps) {
+  const fieldId = useId();
   const [satisfaction, setSatisfaction] = useState<"yes" | "no" | null>(null);
   const [recommendations, setRecommendations] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -262,36 +265,37 @@ function FeedbackModal({
           ) : (
             <div className="space-y-4">
               {/* Satisfaction question */}
-              <div>
-                <Small className="block mb-4">{satisfactionLabel}</Small>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    variant={satisfaction === "yes" ? "default" : "secondary"}
-                    size="sm"
-                    onClick={() => {
-                      setSatisfaction("yes");
-                    }}
-                  >
-                    Yes
-                  </Button>
-                  <Button
-                    type="button"
-                    variant={satisfaction === "no" ? "default" : "secondary"}
-                    size="sm"
-                    onClick={() => {
-                      setSatisfaction("no");
-                    }}
-                  >
-                    No
-                  </Button>
-                </div>
-              </div>
+              <Fieldset>
+                <FieldsetLegend>{satisfactionLabel}</FieldsetLegend>
+                <RadioGroup
+                  value={satisfaction ?? ""}
+                  onValueChange={(value) => {
+                    if (value === "yes" || value === "no")
+                      setSatisfaction(value);
+                  }}
+                  className="flex flex-wrap gap-4"
+                >
+                  <div className="flex items-center gap-2">
+                    <RadioGroupItem id={`${fieldId}-yes`} value="yes" />
+                    <Label htmlFor={`${fieldId}-yes`}>Yes</Label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <RadioGroupItem id={`${fieldId}-no`} value="no" />
+                    <Label htmlFor={`${fieldId}-no`}>No</Label>
+                  </div>
+                </RadioGroup>
+              </Fieldset>
 
               {/* Recommendations text field */}
-              <div>
-                <Small className="block mb-4">{recommendationsLabel}</Small>
+              <div className="grid gap-2">
+                <Label
+                  htmlFor={`${fieldId}-recommendations`}
+                  className="leading-snug"
+                >
+                  {recommendationsLabel}
+                </Label>
                 <Textarea
+                  id={`${fieldId}-recommendations`}
                   value={recommendations}
                   onChange={(e) => {
                     setRecommendations(e.target.value);

@@ -1,0 +1,134 @@
+# Sheet
+
+A sheet is a panel that slides in from one edge of the screen and holds secondary content or a short task, while the page stays visible behind it.
+
+<ComponentPreview>
+  <Sheet>
+    <SheetTrigger asChild>
+      <Button variant="outline">Open filters</Button>
+    </SheetTrigger>
+    <SheetContent>
+      <SheetHeader>
+        <SheetTitle>Filters</SheetTitle>
+        <SheetDescription>Narrow the list of resources.</SheetDescription>
+      </SheetHeader>
+      <div className="grid gap-2 px-4">
+        <Label htmlFor="sheet-owner">Owner</Label>
+        <Input id="sheet-owner" />
+      </div>
+      <SheetFooter>
+        <SheetClose asChild>
+          <Button>Apply filters</Button>
+        </SheetClose>
+      </SheetFooter>
+    </SheetContent>
+  </Sheet>
+</ComponentPreview>
+
+## When to use
+
+- Filters, settings or details related to the page behind, where seeing the page helps.
+- Navigation on small screens that does not fit in the header.
+- A task longer than a dialog, but still tied to the current page.
+
+## When not to use
+
+- Short blocking tasks: use a [Dialog](/docs/components/primitives/dialog).
+- Irreversible choices: use an [AlertDialog](/docs/components/primitives/alert-dialog).
+- Small hints or menus next to a control: use a [Popover](/docs/components/primitives/popover) or [Dropdown](/docs/components/primitives/dropdown).
+- Content that deserves its own URL: use a page.
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter,
+  SheetClose,
+  Button,
+} from "@e-infra/design-system";
+
+<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="outline">Open filters</Button>
+  </SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Filters</SheetTitle>
+      <SheetDescription>Narrow the list of resources.</SheetDescription>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose asChild>
+        <Button>Apply filters</Button>
+      </SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>;
+```
+
+## Variants and states
+
+- `side` on `SheetContent`: `right` (default), `left`, `top` or `bottom`. Use `left` for navigation, `right` for details and filters, `bottom` for short mobile actions.
+- A close button is always rendered in the top-right corner. There is no prop to hide it.
+- Open state is uncontrolled by default; use `open` and `onOpenChange` on `Sheet` to control it.
+
+## Content
+
+- Title: a short noun phrase ("Filters", "Account settings"), sentence case.
+- Keep the panel focused on one job. Put the primary action in `SheetFooter`.
+- A sheet is modal, so do not stack another sheet or dialog on top of it.
+
+## Accessibility
+
+### Handled by the component
+
+- It is built on the Radix Dialog: `role="dialog"`, labelled by the title and described by the description.
+- Focus moves in on open, is trapped while open, and returns to the trigger on close.
+- Escape, the close button and a click on the overlay close it. The close button has the accessible name "Close".
+
+### Your responsibility
+
+- Render a `SheetTitle` (WCAG 4.1.2). Hide it with `sr-only` if the design has no visible heading.
+- Label every field inside (WCAG 1.3.1).
+- Make sure the content scrolls inside the panel on short screens (WCAG 1.4.10).
+
+### Keyboard
+
+| Key                              | Action                       |
+| -------------------------------- | ---------------------------- |
+| `Enter` / `Space` on the trigger | Opens the sheet              |
+| `Tab` / `Shift+Tab`              | Moves focus within the sheet |
+| `Escape`                         | Closes the sheet             |
+
+## Components
+
+| Component                         | Description                         |
+| --------------------------------- | ----------------------------------- |
+| `Sheet`                           | Root container                      |
+| `SheetTrigger`                    | Element that opens the sheet        |
+| `SheetContent`                    | Panel with overlay and close button |
+| `SheetHeader` / `SheetFooter`     | Layout sections                     |
+| `SheetTitle` / `SheetDescription` | Accessible name and description     |
+| `SheetClose`                      | Element that closes the sheet       |
+
+## Props
+
+### SheetContent
+
+| Prop      | Type                                   | Default | Description                   |
+| --------- | -------------------------------------- | ------- | ----------------------------- |
+| side      | `top` \| `right` \| `bottom` \| `left` | `right` | Edge the panel slides from    |
+| className | string                                 | -       | Additional CSS classes        |
+| ...props  | React.ComponentProps                   | -       | Radix UI Dialog Content props |
+
+## Related
+
+- [Dialog](/docs/components/primitives/dialog) for centred modal tasks
+- [Popover](/docs/components/primitives/popover) for lightweight content
+- [NavigationMenu](/docs/components/primitives/navigation-menu) for site navigation
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/dialog/overview

@@ -120,32 +120,50 @@ const SECTION_COPY: Record<string, string> = {
 const ITEM_DESCRIPTIONS: Record<string, string> = {
   accordion: "Expandable content blocks for grouped information.",
   alert: "Status and contextual messaging.",
+  "alert-dialog": "Modal confirmation that interrupts for a decision.",
+  "aspect-ratio": "Keeps media at a fixed width to height ratio.",
   avatar: "User profile image and initials.",
   badge: "Compact status and category labels.",
   breadcrumb: "Hierarchical navigation paths.",
   button: "Primary and secondary action controls.",
   calendar: "Date selection and calendar display.",
   card: "Structured content containers.",
+  carousel: "Swipeable, keyboard-operable content slider.",
+  chart: "Themed chart container with tooltip and legend.",
   checkbox: "Binary and multi-select controls.",
   collapsible: "Toggle visibility of optional details.",
+  command: "Searchable command list and combobox building block.",
+  "context-menu": "Right-click menu with contextual actions.",
   dialog: "Modal overlays and focused workflows.",
   dropdown: "Compact menus for grouped actions.",
+  "error-summary": "Page-level list of form errors with links to fields.",
+  fieldset: "Groups related controls under one legend.",
   form: "Validated input and submission scaffolding.",
   input: "Single-line text entry.",
   label: "Semantic labels for form fields.",
   menubar: "Desktop-style top command menus.",
   "navigation-menu": "Multi-level site/application navigation.",
   pagination: "Paged content navigation controls.",
+  popover: "Non-modal floating panel anchored to a trigger.",
   progress: "Task and operation progress indication.",
   "radio-group": "Exclusive single-choice selection.",
+  resizable: "Panel groups the user can resize with a handle.",
+  "scroll-area": "Custom scrollable region with styled scrollbars.",
   select: "Combobox-style selection control.",
   separator: "Visual dividers for related content.",
+  sheet: "Side panel overlay for secondary tasks.",
   skeleton: "Loading placeholders for async content.",
+  "skip-link": "Keyboard shortcut past repeated navigation to main content.",
   slider: "Range input for numeric values.",
+  sonner: "Toast notifications for transient feedback.",
+  spinner: "Indeterminate loading indicator.",
   switch: "On/off state toggles.",
   table: "Tabular data presentation.",
   tabs: "Segmented content switching.",
+  tag: "Short labels for categories, filters and keywords.",
   textarea: "Multi-line text input.",
+  toggle: "Two-state button for pressed and unpressed options.",
+  "toggle-group": "Set of toggles for single or multiple selection.",
   tooltip: "Contextual helper text overlays.",
   "cookies-banner": "Cookie consent messaging and actions.",
   "feedback-form": "Floating feedback collection workflow.",
@@ -193,9 +211,9 @@ function renderPreviewBySlug(slug: string): React.ReactNode {
       return (
         <Alert className="max-w-xl">
           <Info className="h-4 w-4" />
-          <AlertTitle>Heads up</AlertTitle>
+          <AlertTitle>Draft saved</AlertTitle>
           <AlertDescription>
-            This preview demonstrates alert structure and spacing.
+            Your changes are saved automatically while you work.
           </AlertDescription>
         </Alert>
       );
@@ -203,7 +221,10 @@ function renderPreviewBySlug(slug: string): React.ReactNode {
       return (
         <div className="flex gap-4">
           <Avatar>
-            <AvatarImage src="https://github.com/shadcn.png" alt="Avatar" />
+            <AvatarImage
+              src="https://github.com/shadcn.png"
+              alt="Profile photo of shadcn"
+            />
             <AvatarFallback>SC</AvatarFallback>
           </Avatar>
           <Avatar>
@@ -327,7 +348,12 @@ function renderPreviewBySlug(slug: string): React.ReactNode {
         </form>
       );
     case "input":
-      return <Input className="max-w-sm" placeholder="Type your input here" />;
+      return (
+        <div className="grid w-full max-w-sm gap-2">
+          <Label htmlFor="preview-input">Name</Label>
+          <Input id="preview-input" placeholder="Type your input here" />
+        </div>
+      );
     case "label":
       return (
         <div className="space-y-1.5">
@@ -480,7 +506,13 @@ function renderPreviewBySlug(slug: string): React.ReactNode {
       );
     case "textarea":
       return (
-        <Textarea className="max-w-md" placeholder="Write your feedback..." />
+        <div className="grid w-full max-w-md gap-2">
+          <Label htmlFor="preview-textarea">Feedback</Label>
+          <Textarea
+            id="preview-textarea"
+            placeholder="Write your feedback..."
+          />
+        </div>
       );
     case "tooltip":
       return (

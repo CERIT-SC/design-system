@@ -28,9 +28,11 @@ export const Default: Story = {
   render: () => (
     <Alert className="w-100">
       <Info className="h-4 w-4" />
-      <AlertTitle>Heads up!</AlertTitle>
+      <AlertTitle asChild>
+        <h2>Maintenance scheduled</h2>
+      </AlertTitle>
       <AlertDescription>
-        You can add components to your app using the cli.
+        The storage service is offline on Sunday from 02:00 to 04:00 UTC.
       </AlertDescription>
     </Alert>
   ),
@@ -44,9 +46,11 @@ export const Success: Story = {
   render: () => (
     <Alert variant="success" className="w-100">
       <CircleCheck className="h-4 w-4" />
-      <AlertTitle>Success</AlertTitle>
+      <AlertTitle asChild>
+        <h2>Settings saved</h2>
+      </AlertTitle>
       <AlertDescription>
-        Your settings have been saved successfully.
+        Your notification preferences are now active.
       </AlertDescription>
     </Alert>
   ),
@@ -60,10 +64,11 @@ export const Warning: Story = {
   render: () => (
     <Alert variant="warning" className="w-100">
       <CircleAlert className="h-4 w-4" />
-      <AlertTitle>Warning</AlertTitle>
+      <AlertTitle asChild>
+        <h2>Allocation expires in 3 days</h2>
+      </AlertTitle>
       <AlertDescription>
-        Your account will expire in 3 days. Please renew to continue enjoying
-        our services.
+        Renew the allocation before 12 March to keep access to your data.
       </AlertDescription>
     </Alert>
   ),
@@ -77,9 +82,12 @@ export const Error: Story = {
   render: () => (
     <Alert variant="error" className="w-100">
       <CircleX className="h-4 w-4" />
-      <AlertTitle>Error</AlertTitle>
+      <AlertTitle asChild>
+        <h2>Session expired</h2>
+      </AlertTitle>
       <AlertDescription>
-        Your session has expired. Please log in again.
+        You were signed out after 30 minutes of inactivity. Sign in again to
+        continue.
       </AlertDescription>
     </Alert>
   ),
