@@ -19,6 +19,8 @@ You add one instruction file to your project that tells the assistant:
 - How to compose layouts with the header, sidebar, footer, and content components
 - How to build chat interfaces from the chat components
 - What the surface elevation hierarchy is and how to apply it
+- Which component to choose for a job, and which to avoid (from the When to use / When not to use guidance on each component page)
+- Form, content and accessibility rules
 
 You do this once per project. From then on, every chat session and inline completion is grounded in the actual library, not the assistant's best guess.
 
@@ -755,6 +757,105 @@ import type { MessageInputStatus } from "@e-infra/design-system";
 
 ---
 
+### Choosing the right component
+
+Every component page in the docs has **When to use** and **When not to use** sections. These are the decisions agents most often get wrong. Pick the left column only when the situation matches.
+
+**Choices and input**
+
+| Situation                                         | Use                                         | Not                                    |
+| ------------------------------------------------- | ------------------------------------------- | -------------------------------------- |
+| Pick exactly one of fewer than about 7 options    | `RadioGroup` (all options stay visible)     | `Select`, a row of `Button`s           |
+| Pick one of about 7 or more                       | `Select`                                    | `RadioGroup`                           |
+| Long list the user must search                    | `Popover` + `Command` (combobox)            | `Select`                               |
+| Pick several options                              | `Checkbox` group in a `Fieldset`            | `RadioGroup`, `Select`                 |
+| Single yes/no in a form, saved on submit          | `Checkbox`                                  | `Switch`                               |
+| Setting that takes effect immediately             | `Switch`                                    | `Checkbox`                             |
+| Pressed state of a tool or view (bold, grid/list) | `Toggle` / `ToggleGroup`                    | `Switch`, `Button`                     |
+| Switch between sections of the same content       | `Tabs`                                      | `ToggleGroup`, `Pagination`            |
+| Known date (birth date, document date)            | `Input` with a format hint or `type="date"` | `Calendar` alone                       |
+| Exact number                                      | `Input`                                     | `Slider` alone                         |
+| Multi-line text                                   | `Textarea`; chat composer: `MessageInput`   | `Input`                                |
+| Action menu from a visible trigger                | `DropdownMenu`                              | `Select` (values), `ContextMenu` alone |
+
+**Feedback and status**
+
+| Situation                                       | Use                                                            | Not                                   |
+| ----------------------------------------------- | -------------------------------------------------------------- | ------------------------------------- |
+| Message about the page or a section             | `Alert` near the cause                                         | `Toaster`, a coloured `Card`          |
+| Error in one field                              | `FormMessage` / `FieldsetError` by the field                   | `Alert`, `Toaster`                    |
+| Several form errors after submit                | `ErrorSummary` above the submit button (it takes focus itself) | `Alert`                               |
+| Low-stakes confirmation ("Saved")               | `Toaster` + `toast()`                                          | toasts for errors or required actions |
+| Decision needed before continuing               | `Dialog`; destructive or irreversible: `AlertDialog`           | `Popover`, `Toaster`                  |
+| Reversible action                               | Do it, then offer undo                                         | `AlertDialog` confirmation            |
+| Wait of unknown length (over about 1 s)         | `Spinner` with `label`, or `Button loading`                    | `Progress`                            |
+| Loading content whose layout is known           | `Skeleton`                                                     | `Spinner`                             |
+| Measurable progress (upload)                    | `Progress`                                                     | `Spinner`                             |
+| Status or category word on an item ("Approved") | `Tag`                                                          | `Badge`                               |
+| Count or short numeric marker                   | `Badge`                                                        | `Tag`                                 |
+
+**Overlays and disclosure**
+
+| Situation                                     | Use                                                         | Not                                |
+| --------------------------------------------- | ----------------------------------------------------------- | ---------------------------------- |
+| Hint of a few words on hover/focus            | `Tooltip` (never essential info, never interactive content) | `Popover`                          |
+| Rich or interactive content next to a control | `Popover`                                                   | `Tooltip`                          |
+| Side panel (filters, details) beside the page | `Sheet`                                                     | `Dialog` for long forms            |
+| Several related expandable sections           | `Accordion`; one block: `Collapsible`                       | nested accordions                  |
+| Content every user needs                      | Show it on the page                                         | `Accordion`, `Carousel`, `Tooltip` |
+
+**Navigation and structure**
+
+| Situation                            | Use                                               | Not                                           |
+| ------------------------------------ | ------------------------------------------------- | --------------------------------------------- |
+| Go to another page                   | A link (`Button asChild` + `<a>` or router link)  | `Button` with `onClick` navigation            |
+| Steps of a process                   | `Stepper` on its own page                         | `Breadcrumb`, `Tabs`, a stepper in a `Dialog` |
+| Pages of one list                    | `Pagination`                                      | `Stepper`                                     |
+| Location in a hierarchy of 3+ levels | `Breadcrumb` (in addition to the main navigation) | `Breadcrumb` as the only navigation           |
+| Grouped form controls                | `Fieldset` + `FieldsetLegend`                     | `Label` or a heading as the group title       |
+| Tabular data                         | `Table`; one record with many fields: `Card`      | `Card` grid, `Table` for layout               |
+
+### Forms
+
+- Every control has a visible `Label` (or `FormLabel`). Placeholders are examples, never the label.
+- Hints go in `FormDescription` / `FieldsetDescription`, between the label and the control, not in a `Tooltip`.
+- Show `FormMessage` after the field loses focus or after a submit attempt, never while the person is still typing. With several errors on submit, add an `ErrorSummary` above the submit button (top of the page for long forms); it takes focus on mount.
+- Error text names the field, says what is wrong and how to fix it ("Email address must include @"), never just "Error". `ErrorSummary` link text repeats the field message word for word, and links to the input itself (set `FormItem fieldId`).
+- Use `readOnly` (not `disabled`) for values the user must see but not change; disabled controls are skipped by keyboard and screen readers.
+
+### Writing content
+
+- Sentence case for headings, labels and buttons ("Save changes", not "Save Changes").
+- Buttons start with a verb and say what happens ("Delete project", not "OK"). Dialog buttons repeat the action from the title.
+- Alerts and errors: say what happened, then what to do next. One message per `Alert`.
+- Keep `Tag` and `Badge` text to one or two words. Do not rely on colour alone; the text must carry the meaning.
+
+### Accessibility essentials
+
+- One `H1` per page. Do not skip heading levels; use `asChild` (`<H2 asChild><h3>...</h3></H2>`, `<CardTitle asChild><h2>...</h2></CardTitle>`) when the visual size and the level differ.
+- Every page starts with `<SkipLink href="#main" />`; the target is `<main id="main" tabIndex={-1}>`.
+- Icon-only buttons need `aria-label`. Decorative icons get `aria-hidden="true"`.
+- `Spinner` needs `label` when it is the only loading indicator; `Button loading` handles this for you.
+- Give `ScrollArea`, `Carousel` and chart regions an accessible name (`aria-label`). Offer a `Table` with exact values next to a `Chart`.
+- Do not auto-advance carousels or hide required steps in them.
+- Anything reachable only by right click (`ContextMenu`) or hover (`Tooltip`) must also be available through a visible control.
+- Components respect `prefers-reduced-motion`; do not add motion that ignores it.
+
+---
+
+### Compose first, create last
+
+Before creating any new component:
+
+1. Exact match exists in the inventory: use it.
+2. A variation exists: use it with prop values from the API cheat-sheet.
+3. It can be composed from primitives: show the composition.
+4. Only then consider a new component, and ask whether it is truly needed.
+
+New components are acceptable only for domain-specific business logic, multi-step workflows not covered by `Stepper`, brand-specific visual patterns, or performance-critical custom implementations. Build them from library primitives and tokens.
+
+---
+
 ### Anti-patterns
 
 ```tsx
@@ -908,6 +1009,8 @@ export function FeatureSection() {
 11. Only use prop values from the API cheat-sheet — never guess a `variant` or `size`.
 12. Build chat UIs from `Chat` + `MessageScroller*` + `Message`/`Bubble` + `MessageInput`, in the documented nesting — never a hand-rolled scroll container or composer.
 13. Every page starts with `<SkipLink href="#main" />` and has `<main id="main" tabIndex={-1}>` as its target.
+14. Choose components by the "Choosing the right component" tables. When a page has When not to use guidance, follow it.
+15. Forms: visible labels, hints above the control, errors per field plus `ErrorSummary` on submit, `readOnly` instead of `disabled` for visible fixed values.
 ````
 
 ---
