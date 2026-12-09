@@ -2,6 +2,7 @@
  * e-INFRA CZ Design System Setup CSS
  */
 @import "tw-animate-css";
+@import "./color-scales.css";
 
 @custom-variant dark (&:is(.dark, .dark *));
 

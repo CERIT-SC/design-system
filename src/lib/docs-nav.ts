@@ -46,6 +46,12 @@ const STATIC_PAGES: (NavItem & { section: string })[] = [
     slug: "colors",
     path: "/docs/foundations/colors",
   },
+  {
+    section: "foundations",
+    title: "Theme Generator",
+    slug: "theme-generator",
+    path: "/docs/foundations/theme-generator",
+  },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

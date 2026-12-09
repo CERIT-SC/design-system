@@ -171,7 +171,8 @@ Branding themes are switched with `data-theme` on the **same element** as `.dark
 ```
 
 - EOSC needs the app to load Roboto and set `--font-roboto` (body and headings); eLTER needs Montserrat and `--font-montserrat` (headings only). Code text in both still uses Atkinson Hyperlegible Mono.
-- Custom brand colours: there is no theme generator. Write a `[data-theme="mybrand"]` block and a `[data-theme="mybrand"].dark` block that override the colour tokens from `setup.css`, load them after `setup.css`, and set `data-theme="mybrand"` — see the template in [Themes → Custom Colours](/docs/foundations/themes#custom-colours).
+- Custom brand colours: generate a `[data-theme="mybrand"]` CSS theme (light and dark blocks; `.dark` may be on the same element, an ancestor or a descendant) with the [Theme Generator](/docs/foundations/theme-generator) or `bun run generate:theme -- --name mybrand --primary "#6d28d9"` (WCAG 2.2 AA checked), load it after `setup.css`, and set `data-theme="mybrand"`. Writing the override blocks by hand still works, see the template in [Themes → Custom Colours](/docs/foundations/themes#custom-colours).
+- Colour per element: `data-color="neutral|primary|secondary|tertiary|info|success|warning|error"` remaps `--primary`, `--primary-foreground`, `--control`, `--control-foreground`, `--link`, `--border-focus` and `--text-heading` to that colour's scale (see [Themes → Color scales and data-color](/docs/foundations/themes#color-scales-and-data-color)). Limits: a nested `.dark` or `data-theme` element without its own `data-color` resets to the default colour, and under `data-theme="eosc"`/`"elter"` the scales are still e-INFRA's. Use it with the default or a generated theme only.
 
 ---
 
