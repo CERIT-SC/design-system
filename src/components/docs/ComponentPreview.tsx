@@ -3,17 +3,22 @@
 import { Eye } from "lucide-react";
 import { cn } from "../../../lib/lib/utils";
 
-interface ComponentPreviewProps {
+interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
+  /** Header text; defaults to "Preview". */
+  label?: string;
 }
 
 export function ComponentPreview({
   children,
   className,
+  label = "Preview",
+  ...props
 }: ComponentPreviewProps) {
   return (
     <div
+      {...props}
       data-pagefind-ignore
       className={cn(
         "my-6 rounded-xl border border-border overflow-hidden",
@@ -23,7 +28,7 @@ export function ComponentPreview({
       <div className="flex items-center rounded-none justify-between px-4 py-2.5 bg-surface border-b border-border">
         <div className="flex items-center rounded-none gap-1.5 text-text">
           <Eye className="size-3.5" />
-          <span className="text-xs font-medium">Preview</span>
+          <span className="text-xs font-medium">{label}</span>
         </div>
       </div>
 
