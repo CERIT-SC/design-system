@@ -118,7 +118,7 @@ function ErrorSummaryLink({
       href={href}
       onClick={handleClick}
       className={cn(
-        "text-link rounded-xs underline underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-border-focus",
+        "rounded-xs text-inherit underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-border-focus",
         className
       )}
       {...props}
