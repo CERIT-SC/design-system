@@ -25,12 +25,15 @@ const FOUNDATIONS_COPY: Record<string, string> = {
     "Spacing scale and rhythm rules for layouts, components, and content.",
   typography:
     "Type hierarchy, sizing, and text styles for consistent readability.",
+  "theme-generator":
+    "Generate a custom light and dark theme from one brand colour, with an AA contrast report.",
 };
 
 const ZOOM_BY_SLUG: Record<string, number> = {
   colors: 0.74,
   spacing: 0.92,
   typography: 0.88,
+  "theme-generator": 0.9,
 };
 
 function ColorsMiniPreview() {
@@ -155,6 +158,38 @@ function TypographyMiniPreview() {
   );
 }
 
+function ThemeGeneratorMiniPreview() {
+  const steps = [
+    "bg-primary-50",
+    "bg-primary-100",
+    "bg-primary-200",
+    "bg-primary-300",
+    "bg-primary-400",
+    "bg-primary-500",
+    "bg-primary-600",
+    "bg-primary-700",
+    "bg-primary-800",
+    "bg-primary-900",
+    "bg-primary-950",
+  ];
+
+  return (
+    <div className="w-full max-w-2xl space-y-3">
+      <div className="flex items-center gap-3">
+        <div className="size-10 shrink-0 rounded-lg border border-border bg-primary" />
+        <div className="flex h-10 flex-1 overflow-hidden rounded-lg border border-border">
+          {steps.map((step) => (
+            <div key={step} className={`${step} flex-1`} />
+          ))}
+        </div>
+      </div>
+      <Small className={docsTypography.sectionBody}>
+        One seed colour in, a full ramp and AA-checked tokens out.
+      </Small>
+    </div>
+  );
+}
+
 function renderFoundationPreview(slug: string): React.ReactNode {
   switch (slug) {
     case "colors":
@@ -163,6 +198,8 @@ function renderFoundationPreview(slug: string): React.ReactNode {
       return <SpacingMiniPreview />;
     case "typography":
       return <TypographyMiniPreview />;
+    case "theme-generator":
+      return <ThemeGeneratorMiniPreview />;
     default:
       return (
         <div className="rounded-md border border-dashed border-border bg-background p-6 text-sm text-text">
@@ -184,8 +221,9 @@ export default function FoundationsOverviewGrid({
       </ContentHeading>
       <ContentBody>
         <P className={docsTypography.sectionLead}>
-          Core design decisions for colors, spacing, and typography. Open each
-          tile for detailed tokens, usage guidance, and examples.
+          Core design decisions for colors, spacing, and typography, plus a
+          generator for custom themes. Open each tile for detailed tokens, usage
+          guidance, and examples.
         </P>
 
         <section className="space-y-4" aria-labelledby="section-foundations">
@@ -214,9 +252,9 @@ export default function FoundationsOverviewGrid({
         </section>
 
         <div className="flex items-center gap-2">
-          <Badge variant="outline">3 categories</Badge>
+          <Badge variant="outline">{items.length} categories</Badge>
           <Small className={docsTypography.caption}>
-            Colors, Spacing, Typography
+            {items.map((item) => item.title).join(", ")}
           </Small>
         </div>
       </ContentBody>

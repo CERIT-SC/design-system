@@ -24,6 +24,8 @@ export default defineConfig([
     "next-env.d.ts",
     "eslint.config.mjs",
     "scripts/**",
+    "tests/**",
+    "plans/**",
     "public/pagefind/**",
   ]),
 

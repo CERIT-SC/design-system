@@ -84,6 +84,7 @@ const NAV_ITEMS: MobileNavItem[] = [
   { href: "/", label: "Home" },
   { href: "/docs/foundations", label: "Foundations" },
   { href: "/docs/components", label: "Components" },
+  { href: "/docs/foundations/theme-generator", label: "Theme Generator" },
 ];
 
 export default function RootLayout({

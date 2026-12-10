@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a theme generator (docs page at `/docs/foundations/theme-generator` and `generate:theme` CLI) based on the Designsystemet color logic (16-step scales, fixed luminance per step) and a generated `color-scales.css` with `data-color` support; every colour pair is checked for WCAG 2.2 AA and adjusted. Output is static CSS for `[data-theme]` blocks, plus W3C design tokens (DTCG) JSON per mode for Figma (`--tokens-dir` in the CLI); the engine is not part of the package exports
+- Theme generator: added Figma variables export (`<name>.figma.light.tokens.json`, `<name>.figma.dark.tokens.json` and `e-infra.figma.foundations.tokens.json`) for Figma's Import mode, in the docs page dropdown and as `--figma-dir` in the CLI (exit code 3 when validation fails)
+
 ## v0.3.0
 
 - **Breaking (visual):** updated the default e-INFRA CZ theme fonts: Atkinson Hyperlegible Next for headings (`h1`–`h6`), Source Sans 3 for body text and Atkinson Hyperlegible Mono for code.
