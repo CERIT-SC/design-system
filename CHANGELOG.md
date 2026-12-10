@@ -14,7 +14,8 @@
 - Reduced motion: `Button`, `Skeleton`, `Spinner` and the `Card` translate animation respect `prefers-reduced-motion`
 - Visual: `Input` and `Textarea` show read-only styles
 - Label strings: `Pagination` and `Breadcrumb` now announce screen reader labels ("Pagination", "Previous page", "Next page", "Breadcrumb"); tests that query by these labels may need updating
-- `FeedbackForm` markup changed: it now uses `Fieldset` + `RadioGroup` and a labelled `Textarea`; props and the submitted payload are unchanged
+- `FeedbackForm`: the recommendations `Textarea` now has an associated label, and the Yes/No buttons are announced as a group with pressed state; props and the submitted payload are unchanged
+- Visual: `--text-muted` is one step lighter (default dark, eLTER light, EOSC light) so secondary text reads as a lower level than body text; still at least 5:1 on every surface
 - Updated the AI agents manual with the new components, props, SkipLink in the page layouts and heading-level guidance
 
 ## v0.3.0

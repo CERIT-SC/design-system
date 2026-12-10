@@ -9,9 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "../primitives/button";
 import { Textarea } from "../primitives/textarea";
-import { Label } from "../primitives/label";
-import { Fieldset, FieldsetLegend } from "../primitives/fieldset";
-import { RadioGroup, RadioGroupItem } from "../primitives/radio-group";
+import { Small } from "../foundations/typography";
 import { Alert, AlertDescription } from "../primitives/alert";
 import { cn } from "../../lib/utils";
 import { useEffect, useId, useRef, useState } from "react";
@@ -265,35 +263,43 @@ function FeedbackModal({
           ) : (
             <div className="space-y-4">
               {/* Satisfaction question */}
-              <Fieldset>
-                <FieldsetLegend>{satisfactionLabel}</FieldsetLegend>
-                <RadioGroup
-                  value={satisfaction ?? ""}
-                  onValueChange={(value) => {
-                    if (value === "yes" || value === "no")
-                      setSatisfaction(value);
-                  }}
-                  className="flex flex-wrap gap-4"
-                >
-                  <div className="flex items-center gap-2">
-                    <RadioGroupItem id={`${fieldId}-yes`} value="yes" />
-                    <Label htmlFor={`${fieldId}-yes`}>Yes</Label>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <RadioGroupItem id={`${fieldId}-no`} value="no" />
-                    <Label htmlFor={`${fieldId}-no`}>No</Label>
-                  </div>
-                </RadioGroup>
-              </Fieldset>
+              <div role="group" aria-labelledby={`${fieldId}-satisfaction`}>
+                <Small id={`${fieldId}-satisfaction`} className="mb-4 block">
+                  {satisfactionLabel}
+                </Small>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    variant={satisfaction === "yes" ? "default" : "secondary"}
+                    size="sm"
+                    aria-pressed={satisfaction === "yes"}
+                    onClick={() => {
+                      setSatisfaction("yes");
+                    }}
+                  >
+                    Yes
+                  </Button>
+                  <Button
+                    type="button"
+                    variant={satisfaction === "no" ? "default" : "secondary"}
+                    size="sm"
+                    aria-pressed={satisfaction === "no"}
+                    onClick={() => {
+                      setSatisfaction("no");
+                    }}
+                  >
+                    No
+                  </Button>
+                </div>
+              </div>
 
               {/* Recommendations text field */}
-              <div className="grid gap-2">
-                <Label
-                  htmlFor={`${fieldId}-recommendations`}
-                  className="leading-snug"
-                >
-                  {recommendationsLabel}
-                </Label>
+              <div>
+                <Small className="mb-4 block">
+                  <label htmlFor={`${fieldId}-recommendations`}>
+                    {recommendationsLabel}
+                  </label>
+                </Small>
                 <Textarea
                   id={`${fieldId}-recommendations`}
                   value={recommendations}

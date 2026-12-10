@@ -62,7 +62,7 @@ const [isOpen, setIsOpen] = useState(false)
 | onSubmit | `(data: { satisfaction?: "yes" \| "no"; recommendations?: string }) => Promise<{ success: boolean; message: string }>` | - | Async submit handler returning success state and message |
 | title | `React.ReactNode` | `"Leave us Feedback"` | Modal title |
 | description | `React.ReactNode` | `"Help us improve by sharing your experience."` | Modal description |
-| satisfactionLabel | `React.ReactNode` | `"Were you satisfied?"` | Legend of the yes/no radio group |
+| satisfactionLabel | `React.ReactNode` | `"Were you satisfied?"` | Label of the yes/no buttons |
 | recommendationsLabel | `React.ReactNode` | `"Do you have any recommendations for improving? If you are open to follow-up, please leave your contact details."` | Visible label of the textarea |
 | recommendationsPlaceholder | `string` | `"Share your thoughts..."` | Placeholder for the textarea |
 | submitButtonText | `string` | `"Submit Feedback"` | Submit button label |
@@ -77,7 +77,7 @@ const [isOpen, setIsOpen] = useState(false)
 | Behavior | Details |
 |----------|---------|
 | Trigger button | Fixed circular button with hover expansion and `Leave feedback?` label |
-| Satisfaction input | Yes/No radio group inside a `Fieldset`, stored as `"yes"` or `"no"` |
+| Satisfaction input | Yes and No toggle buttons in a labelled group, stored as `"yes"` or `"no"` |
 | Recommendations input | Multiline textarea with 4 rows |
 | Submit state | Shows loading spinner and disables the submit button while the request is in flight |
 | Success state | Replaces form body with success content |
@@ -142,7 +142,7 @@ const [isOpen, setIsOpen] = useState(false)
 
 ### Handled by the component
 
-- The satisfaction question is a native fieldset with a legend, and Yes and No are labelled radios.
+- The satisfaction question labels a `role="group"`; Yes and No are buttons with `aria-pressed`.
 - The textarea has a visible, associated label.
 - The floating trigger has `aria-label="Leave feedback"`; the close button has `aria-label="Close"`.
 
@@ -156,10 +156,10 @@ const [isOpen, setIsOpen] = useState(false)
 
 | Key | Behaviour |
 |-----|-----------|
-| Tab | Moves through close button, radios, textarea and submit |
-| Arrow keys | Switch between Yes and No (Radix radio group behaviour) |
+| Tab | Moves through close button, Yes, No, textarea and submit |
+| Enter / Space | Selects the focused Yes or No button |
 
 ## Related
 
-- [Fieldset](/docs/components/primitives/fieldset), [Radio Group](/docs/components/primitives/radio-group), [Textarea](/docs/components/primitives/textarea)
+- [Button](/docs/components/primitives/button), [Textarea](/docs/components/primitives/textarea)
 - Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/fieldset/overview
