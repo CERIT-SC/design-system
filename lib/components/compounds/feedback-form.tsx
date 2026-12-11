@@ -267,11 +267,12 @@ function FeedbackModal({
                 <Small id={`${fieldId}-satisfaction`} className="mb-4 block">
                   {satisfactionLabel}
                 </Small>
-                <div className="flex flex-wrap gap-2">
+                <div className="-m-1">
                   <Button
                     type="button"
                     variant={satisfaction === "yes" ? "default" : "secondary"}
                     size="sm"
+                    className="m-1"
                     aria-pressed={satisfaction === "yes"}
                     onClick={() => {
                       setSatisfaction("yes");
@@ -283,6 +284,7 @@ function FeedbackModal({
                     type="button"
                     variant={satisfaction === "no" ? "default" : "secondary"}
                     size="sm"
+                    className="m-1"
                     aria-pressed={satisfaction === "no"}
                     onClick={() => {
                       setSatisfaction("no");
