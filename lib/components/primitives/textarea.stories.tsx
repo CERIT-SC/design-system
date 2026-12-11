@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Label } from "./label";
 import { Textarea } from "./textarea";
 
 const meta = {
@@ -31,4 +32,38 @@ export const Disabled: Story = {
     placeholder: "Disabled textarea",
     disabled: true,
   },
+};
+
+export const ReadOnly: Story = {
+  render: (args) => (
+    <div className="grid w-[320px] gap-2">
+      <Label htmlFor="textarea-readonly">Submitted message</Label>
+      <Textarea
+        {...args}
+        id="textarea-readonly"
+        readOnly
+        defaultValue="The cluster account was approved on Monday."
+      />
+    </div>
+  ),
+};
+
+export const Invalid: Story = {
+  render: (args) => (
+    <div className="grid w-[320px] gap-2">
+      <Label htmlFor="textarea-invalid">Project description</Label>
+      <Textarea
+        {...args}
+        id="textarea-invalid"
+        aria-invalid
+        aria-describedby="textarea-invalid-message"
+      />
+      <p
+        id="textarea-invalid-message"
+        className="text-error-700 dark:text-error-300 text-sm"
+      >
+        Project description must have at least 20 characters.
+      </p>
+    </div>
+  ),
 };

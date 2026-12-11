@@ -24,6 +24,18 @@ Breadcrumbs show users their current location within a website's hierarchy and p
   </Breadcrumb>
 </ComponentPreview>
 
+## When to use
+
+- Sites or apps with a hierarchy of three or more levels, where users benefit from a quick way back to a parent page.
+- Place it below the main navigation and above the page H1.
+
+## When not to use
+
+- Flat sites with one or two levels; the navigation already covers it.
+- Steps of a process or wizard. Use [Stepper](/docs/components/primitives/stepper).
+- Moving through pages of one list. Use [Pagination](/docs/components/primitives/pagination).
+- As the only navigation. It complements [NavigationMenu](/docs/components/primitives/navigation-menu), it does not replace it.
+
 ## Usage
 
 ```tsx
@@ -53,6 +65,40 @@ import {
 </Breadcrumb>;
 ```
 
+## Variants and states
+
+- `BreadcrumbLink` is a parent page; `BreadcrumbPage` is the current page and is not a link (it renders `aria-current="page"`).
+- `BreadcrumbEllipsis` stands in for collapsed levels on long trails; wrap it in a `BreadcrumbItem` and consider linking it to a menu.
+- `asChild` on `BreadcrumbLink` lets a router link supply navigation.
+- Disabled, invalid, read-only and loading states are not supported.
+
+## Content
+
+- Link text matches the title of the page it leads to.
+- Start at the site or app root ("Home" or the product name) and end with the current page.
+- Do not repeat the H1 as a long phrase; if the title is long, use a shortened form in the trail.
+
+## Accessibility
+
+### Handled by the component
+
+- The root is a `nav` landmark named "Breadcrumb" (override with `aria-label`).
+- The trail is an ordered list, so the order is announced.
+- The current page has `aria-current="page"`; separators are hidden from assistive technology.
+
+### Your responsibility
+
+- Use a distinct `aria-label` if the page has more than one navigation landmark with the same name (WCAG 2.4.1).
+- Keep link text descriptive out of context (WCAG 2.4.4).
+- Make sure the trail matches the real hierarchy and the URL structure users expect.
+
+### Keyboard
+
+| Key             | Action                        |
+| --------------- | ----------------------------- |
+| Tab / Shift+Tab | Move between breadcrumb links |
+| Enter           | Follow the focused link       |
+
 ## Components
 
 | Component             | Description                 |
@@ -81,3 +127,8 @@ import {
 | asChild   | boolean                    | `false` | Render as child component |
 | className | string                     | -       | Additional CSS classes    |
 | ...props  | React.AnchorHTMLAttributes | -       | Native anchor props       |
+
+## Related
+
+- [NavigationMenu](/docs/components/primitives/navigation-menu), [Pagination](/docs/components/primitives/pagination), [Stepper](/docs/components/primitives/stepper).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/breadcrumbs/overview

@@ -17,6 +17,16 @@ A message lays out a single turn in a conversation: avatar, content, and optiona
   </Message>
 </ComponentPreview>
 
+## When to use
+
+- For one turn in a conversation: an avatar, a bubble or plain content, and optional header, footer and timestamp.
+- Inside [Message Scroller](/docs/components/compounds/message-scroller), one `Message` per item.
+
+## When not to use
+
+- For notices that are not part of a conversation. Use [Alert](/docs/components/primitives/alert).
+- For free-standing cards of content. Use [Card](/docs/components/primitives/card).
+
 ## Usage
 
 ```tsx
@@ -314,3 +324,21 @@ Either way the reveal is opacity-only, so the timestamp stays in the accessibili
 | --------- | -------------------- | ------- | ---------------------- |
 | className | string               | -       | Additional CSS classes |
 | ...props  | React.HTMLAttributes | -       | Native div props       |
+
+## Accessibility
+
+### Handled by the component
+
+- Content is plain markup, so text is selectable and readable in order.
+- Timestamps fade in visually but stay in the DOM.
+
+### Your responsibility
+
+- Say who spoke. Use a visible name in `MessageHeader` or a visually hidden one, so the sender is not conveyed by alignment and colour alone (WCAG 1.4.1).
+- `MessageAvatar` is a wrapper. Give any image inside it meaningful `alt` text, or an empty `alt` when the name is already shown.
+- `MessageTimestamp` renders a `time` element. Pass `dateTime` so the exact time is machine-readable.
+- Keep bubble text at AA contrast in every variant you use.
+
+## Related
+
+[Message Scroller](/docs/components/compounds/message-scroller), [Message Actions](/docs/components/compounds/message-actions), [Bubble](/docs/components/primitives/bubble) and [Chat](/docs/components/compounds/chat).

@@ -6,6 +6,17 @@ Cookies Banner is a fixed consent banner displayed at the bottom of the viewport
   <CookiesBannerPreview />
 </ComponentPreview>
 
+## When to use
+
+- To ask for consent before setting non-essential cookies or similar storage.
+- Where the law or your policy requires an explicit choice.
+
+## When not to use
+
+- For general announcements. Use [Alert](/docs/components/primitives/alert).
+- For confirmations. Use [Sonner](/docs/components/primitives/sonner) sparingly or inline text.
+- For anything that is not a consent decision. A fixed banner covers content and should be rare.
+
 ## Usage
 
 ```tsx
@@ -77,3 +88,38 @@ import { CookiesBanner } from "@e-infra/design-system"
 | Message customization | Both `message` and `learnMoreLink` can be replaced |
 | Styling override | `className` can be used to adapt positioning or appearance in special contexts such as docs previews |
 | Event handling | Buttons call optional callbacks (`onReject`, `onFunctional`, `onAccept`) when provided |
+
+## Variants and states
+
+There are no visual variants. The three actions are `Reject`, `Only Functional` and `Accept All`. Keep the choices equal in weight: Reject and Accept should be equally easy to find and use, and no option may be pre-selected. The default `Accept All` button is emphasised, so if your policy requires neutral weight, restyle it through `className` on the buttons you render yourself. Loading and disabled states are not supported.
+
+## Content
+
+- Say what you use cookies for in plain words, in one or two sentences.
+- Link to the full policy with descriptive text through `learnMoreLink`.
+- Do not use dark patterns such as vague labels or hiding Reject behind a link.
+
+## Accessibility
+
+### Handled by the component
+
+- Native buttons with visible labels, reachable by keyboard and styled with the standard focus ring.
+- Vertical stacking on small screens so actions stay tappable.
+
+### Your responsibility
+
+- The banner renders a plain `div`. Pass `role="region"` and `aria-label="Cookie consent"` through props so it is a named landmark.
+- The banner is fixed at the bottom but should be early in DOM order so keyboard users meet it first. If the page has a skip link, place the banner after it.
+- Make sure it does not hide focused content at 400 percent zoom (WCAG 1.4.10, 2.4.11).
+- Remember the choice and do not show the banner again after a decision.
+
+### Keyboard
+
+| Key | Behaviour |
+| --- | --------- |
+| `Tab` | Moves across the link and the three buttons |
+| `Enter` / `Space` | Activates the focused button |
+
+## Related
+
+[Button](/docs/components/primitives/button) and [Alert](/docs/components/primitives/alert).

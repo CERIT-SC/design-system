@@ -2,9 +2,10 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "../../lib/utils";
+import { Spinner } from "./spinner";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-all duration-500 cursor-pointer hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-border-focus focus-visible:ring-border-focus focus-visible:ring-[3px]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-all duration-500 cursor-pointer hover:-translate-y-0.5 motion-reduce:hover:translate-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-border-focus focus-visible:ring-border-focus focus-visible:ring-[3px]",
   {
     variants: {
       variant: {
@@ -49,21 +50,43 @@ function Button({
   variant = "default",
   size = "default",
   asChild = false,
+  loading = false,
+  onClick,
+  children,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
+    /** Shows a spinner and ignores clicks. Stays focusable, unlike `disabled`. */
+    loading?: boolean;
   }) {
   const Comp = asChild ? Slot : "button";
+
+  // Only wrap while loading: an always-present handler would break Server Component usage with `asChild`.
+  const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
+    event.preventDefault();
+  };
 
   return (
     <Comp
       data-slot="button"
       data-variant={variant}
       data-size={size}
+      data-loading={loading && !asChild ? "" : undefined}
+      aria-busy={loading || undefined}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+      onClick={loading ? handleClick : onClick}
+    >
+      {asChild ? (
+        children
+      ) : (
+        <>
+          {loading ? <Spinner size="sm" /> : null}
+          {children}
+        </>
+      )}
+    </Comp>
   );
 }
 

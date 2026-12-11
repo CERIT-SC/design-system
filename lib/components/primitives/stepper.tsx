@@ -269,6 +269,7 @@ interface StepperFooterProps {
   previousLabel?: string;
   finishLabel?: string;
   onFinish?: () => void;
+  hidePreviousOnFirstStep?: boolean;
 }
 
 export function StepperFooter({
@@ -279,6 +280,7 @@ export function StepperFooter({
   previousLabel = "Previous",
   finishLabel = "Finish",
   onFinish,
+  hidePreviousOnFirstStep = false,
 }: StepperFooterProps) {
   const { currentStep, totalSteps, nextStep, previousStep } = useStepper();
   const isFirstStep = currentStep === 0;
@@ -296,9 +298,14 @@ export function StepperFooter({
 
   return (
     <div className={cn("mt-8 flex justify-between", className)}>
-      <Button variant="outline" onClick={previousStep} disabled={isFirstStep}>
-        {previousLabel}
-      </Button>
+      {hidePreviousOnFirstStep && isFirstStep ? (
+        // Keeps Next right-aligned under justify-between.
+        <span aria-hidden="true" />
+      ) : (
+        <Button variant="outline" onClick={previousStep} disabled={isFirstStep}>
+          {previousLabel}
+        </Button>
+      )}
       {isLastStep ? (
         <Button onClick={onFinish}>{finishLabel}</Button>
       ) : (

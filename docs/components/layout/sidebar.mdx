@@ -22,6 +22,17 @@ Sidebar is a composable navigation container with support for header, content, a
       </div>
 </ComponentPreview>
 
+## When to use
+
+- For navigation between many sections of an application, usually 5 or more destinations.
+- When users move between sections often and need to see where they are.
+
+## When not to use
+
+- For a handful of links. A [Header](/docs/components/layout/header) with a navigation menu is lighter.
+- For content that belongs on the page itself. Use [Content](/docs/components/layout/content).
+- As the only way to reach important pages on small screens without a way to open it.
+
 ## Usage - Default Sidebar
 
 ```tsx
@@ -256,3 +267,30 @@ The previews below override the sticky positioning (`static h-full`) so each lay
 | Active states | `NavItem` supports `isActive` prop for styling active links |
 | Collapsible groups | `CollapsibleGroup` uses Radix UI Collapsible for smooth animations |
 | Flexible content | Header, content, and footer areas can contain any React children |
+
+## Accessibility
+
+### Handled by the component
+
+- `NavItem` marks the current page with the `isActive` styling.
+- `CollapsibleGroup` is built on Radix Collapsible, so the trigger exposes `aria-expanded` and is operable with `Enter` and `Space`.
+
+### Your responsibility
+
+- `Sidebar` renders a `div`, not a landmark. Wrap it in `<nav aria-label="Main">` (or `aside` with a label for non-navigation content) so screen reader users can jump to it.
+- Pair `isActive` with `aria-current="page"` on the link, because colour alone is not enough (WCAG 1.4.1).
+- Add a skip link (an `<a href="#main">` that is the first focusable element) so keyboard users can bypass the sidebar, and give `<main>` `id` and `tabIndex={-1}`.
+- Use link text that makes sense out of context (WCAG 2.4.4).
+
+### Keyboard
+
+| Key | Behaviour |
+| --- | --------- |
+| `Tab` | Moves through items and group triggers in DOM order |
+| `Enter` / `Space` | Activates a link or toggles a group |
+
+## Related
+
+[Header](/docs/components/layout/header), [Collapsible](/docs/components/primitives/collapsible) and [Navigation Menu](/docs/components/primitives/navigation-menu).
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/skip-link/overview

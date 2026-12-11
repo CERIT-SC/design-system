@@ -9,10 +9,10 @@ import {
 } from "lucide-react";
 import { Button } from "../primitives/button";
 import { Textarea } from "../primitives/textarea";
-import { Alert, AlertDescription } from "../primitives/alert";
 import { Small } from "../foundations/typography";
+import { Alert, AlertDescription } from "../primitives/alert";
 import { cn } from "../../lib/utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 // ============================================================================
 // Types
@@ -126,6 +126,7 @@ function FeedbackModal({
   autoCloseOnSuccess = true,
   autoCloseDelay = 3000,
 }: FeedbackModalProps) {
+  const fieldId = useId();
   const [satisfaction, setSatisfaction] = useState<"yes" | "no" | null>(null);
   const [recommendations, setRecommendations] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -262,13 +263,17 @@ function FeedbackModal({
           ) : (
             <div className="space-y-4">
               {/* Satisfaction question */}
-              <div>
-                <Small className="block mb-4">{satisfactionLabel}</Small>
-                <div className="flex flex-wrap gap-2">
+              <div role="group" aria-labelledby={`${fieldId}-satisfaction`}>
+                <Small id={`${fieldId}-satisfaction`} className="mb-4 block">
+                  {satisfactionLabel}
+                </Small>
+                <div className="-m-1">
                   <Button
                     type="button"
                     variant={satisfaction === "yes" ? "default" : "secondary"}
                     size="sm"
+                    className="m-1"
+                    aria-pressed={satisfaction === "yes"}
                     onClick={() => {
                       setSatisfaction("yes");
                     }}
@@ -279,6 +284,8 @@ function FeedbackModal({
                     type="button"
                     variant={satisfaction === "no" ? "default" : "secondary"}
                     size="sm"
+                    className="m-1"
+                    aria-pressed={satisfaction === "no"}
                     onClick={() => {
                       setSatisfaction("no");
                     }}
@@ -290,8 +297,13 @@ function FeedbackModal({
 
               {/* Recommendations text field */}
               <div>
-                <Small className="block mb-4">{recommendationsLabel}</Small>
+                <Small className="mb-4 block">
+                  <label htmlFor={`${fieldId}-recommendations`}>
+                    {recommendationsLabel}
+                  </label>
+                </Small>
                 <Textarea
+                  id={`${fieldId}-recommendations`}
                   value={recommendations}
                   onChange={(e) => {
                     setRecommendations(e.target.value);

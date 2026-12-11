@@ -1,0 +1,97 @@
+# Spinner
+
+A spinner tells people that something is loading and that they should wait. It shows activity, not how far along the work is.
+
+<ComponentPreview>
+  <div className="flex flex-col gap-6 items-center">
+    <div className="flex items-center gap-6">
+      <Spinner size="sm" label="Loading, small" />
+      <Spinner label="Loading, default" />
+      <Spinner size="lg" label="Loading, large" />
+    </div>
+    <div className="flex items-center gap-2">
+      <Spinner size="sm" />
+      <span>Loading projects</span>
+    </div>
+  </div>
+</ComponentPreview>
+
+## When to use
+
+- A short wait of unknown length, such as saving a form or fetching a list.
+- Inside a button while its action runs. Use the `loading` prop of [Button](/docs/components/primitives/button), which adds a spinner for you.
+
+## When not to use
+
+- Waits shorter than about one second. A flash of motion is more distracting than helpful, so show nothing.
+- Loading part of a page whose layout is known. Use [Skeleton](/docs/components/primitives/skeleton) so the layout does not jump.
+- Progress you can measure, such as an upload. Use [Progress](/docs/components/primitives/progress).
+- Steps in a flow. Use [Stepper](/docs/components/primitives/stepper).
+
+## Usage
+
+```tsx
+import { Spinner } from "@e-infra/design-system";
+
+// Visible text explains the wait, so the spinner stays silent
+<div className="flex items-center gap-2">
+  <Spinner size="sm" />
+  <span>Loading projects</span>
+</div>
+
+// No visible text, so give the spinner a name
+<Spinner label="Loading projects" />
+```
+
+## Variants and states
+
+| Prop  | Values                    | Use                                          |
+| ----- | ------------------------- | -------------------------------------------- |
+| size  | `sm` \| `default` \| `lg` | `sm` inline with text, `lg` for a full panel |
+| label | string                    | Accessible name when no text sits beside it  |
+
+- With `label`, the spinner has `role="img"` and that name.
+- Without `label`, it is `aria-hidden`. Always place visible text next to it.
+- Invalid, read-only and disabled states are not supported. A spinner only shows activity.
+
+## Content
+
+- Say what is loading, in one short phrase: "Loading projects".
+- Sentence case, no trailing full stop, no "Please wait".
+- Write the label in the language of the surrounding UI (English).
+
+## Accessibility
+
+### Handled by the component
+
+- Hidden from assistive tech when it has no `label`, so a decorative spinner adds no noise.
+- The spin slows down for people who prefer reduced motion (`motion-reduce`), rather than stopping, so it still reads as activity.
+
+### Your responsibility
+
+- Provide visible text or a `label`. A spinner alone tells screen reader users nothing (WCAG 1.1.1).
+- Announce the result of the wait. A spinner is not a live region. When content appears or an error occurs, use a status message in a live region (WCAG 4.1.3).
+- When a container is loading, set `aria-busy="true"` on it until the content is ready.
+- Do not rely on the spinner as the only cue. Disable or ignore repeat actions in your own logic.
+
+### Keyboard
+
+A spinner is not interactive and is never in the tab order.
+
+## Props
+
+| Prop      | Type                      | Default   | Description                                    |
+| --------- | ------------------------- | --------- | ---------------------------------------------- |
+| size      | `sm` \| `default` \| `lg` | `default` | Icon size (16, 24 and 40 px)                   |
+| label     | string                    | -         | Accessible name. Omit when visible text exists |
+| className | string                    | -         | Additional CSS classes                         |
+| ...props  | Lucide icon props         | -         | Passed to the underlying SVG                   |
+
+`spinnerVariants` is also exported for custom styling.
+
+## Related
+
+- [Button](/docs/components/primitives/button): built-in `loading` state.
+- [Skeleton](/docs/components/primitives/skeleton): placeholder for known layouts.
+- [Progress](/docs/components/primitives/progress): measurable progress.
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/spinner/overview

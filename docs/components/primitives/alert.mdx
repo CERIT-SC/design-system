@@ -1,78 +1,140 @@
 # Alert
 
-Alerts communicate important messages and actions to users with visual indicators for different message types (info, success, warning, error).
+Alerts show a short, important message inside the page flow. Four variants map to severity: info, success, warning and error.
 
 <ComponentPreview>
   <div className="flex flex-col gap-4 w-full">
     <Alert>
-      {" "}
-      <AlertTitle>Heads up!</AlertTitle>{" "}
+      <AlertTitle>Maintenance scheduled</AlertTitle>
       <AlertDescription>
-        {" "}
-        You can add components to your app using the cli.{" "}
-      </AlertDescription>{" "}
+        The storage service is offline on Sunday from 02:00 to 04:00 UTC.
+      </AlertDescription>
     </Alert>
     <Alert variant="success">
-      {" "}
-      <AlertTitle>Success</AlertTitle>{" "}
+      <AlertTitle>Settings saved</AlertTitle>
       <AlertDescription>
-        {" "}
-        Your settings have been saved successfully.{" "}
-      </AlertDescription>{" "}
+        Your notification preferences are now active.
+      </AlertDescription>
     </Alert>
     <Alert variant="warning">
-      {" "}
-      <AlertTitle>Warning</AlertTitle>{" "}
+      <AlertTitle>Allocation expires in 3 days</AlertTitle>
       <AlertDescription>
-        {" "}
-        Your trial period is about to expire.{" "}
-      </AlertDescription>{" "}
+        Renew the allocation before 12 March to keep access to your data.
+      </AlertDescription>
     </Alert>
     <Alert variant="error">
-      {" "}
-      <AlertTitle>Error</AlertTitle>{" "}
+      <AlertTitle>Upload failed</AlertTitle>
       <AlertDescription>
-        {" "}
-        Something went wrong. Please try again.{" "}
-      </AlertDescription>{" "}
+        The file is larger than 2 GB. Choose a smaller file and upload again.
+      </AlertDescription>
     </Alert>
   </div>
 </ComponentPreview>
 
+## When to use
+
+- A message about the page or a whole area that the user should read now, such as a service outage, an expiring allocation or a failed save.
+- Feedback that must stay visible until the situation changes.
+
+## When not to use
+
+- Errors in individual form fields: use [FormMessage](/docs/components/primitives/form) next to the field, plus [ErrorSummary](/docs/components/primitives/error-summary) for the whole form.
+- Short, non-essential confirmations: use [Toaster](/docs/components/primitives/sonner), and only for low-stakes feedback.
+- Decisions that need an answer before the user continues: use [Dialog](/docs/components/primitives/dialog) or [AlertDialog](/docs/components/primitives/dialog#alertdialog).
+- Counts and short markers: use [Badge](/docs/components/primitives/badge). Status words on an item: use [Tag](/docs/components/primitives/tag).
+
 ## Usage
 
 ```tsx
-import { Alert, AlertTitle, AlertDescription } from "@e-infra/design-system"
+import { Alert, AlertTitle, AlertDescription } from "@e-infra/design-system";
 
-<Alert variant="default">
-  <Info className="h-4 w-4" /> // Here add an icon from your own icon library
-  <AlertTitle>Heads up!</AlertTitle>
-  <AlertDescription>You can add components to your app using the CLI.</AlertDescription>
-</Alert>
-
-<Alert variant="success">
-  <CircleCheck className="h-4 w-4" /> // Here add an icon from your own icon library
-  <AlertTitle>Success</AlertTitle>
-  <AlertDescription>Your settings have been saved.</AlertDescription>
-</Alert>
+<Alert variant="warning">
+  <TriangleAlert /> {/* icon from your own icon library */}
+  <AlertTitle asChild>
+    <h2>Allocation expires in 3 days</h2>
+  </AlertTitle>
+  <AlertDescription>
+    Renew the allocation before 12 March to keep access to your data.
+  </AlertDescription>
+</Alert>;
 ```
+
+## Variants and states
+
+| Variant   | Use it for                                          |
+| --------- | --------------------------------------------------- |
+| `default` | Neutral information that is not urgent (info tint)  |
+| `success` | A completed action or a healthy state               |
+| `warning` | Something that needs attention soon, nothing broken |
+| `error`   | A failure or a blocked task                         |
+
+- Show one alert per area. If several messages compete, merge them or keep only the most severe.
+- Closing: there is no built-in close button. If the alert can be dismissed, put a clearly named action inside it (for example a "Dismiss" button). Do not add a bare X icon.
+- Actions: put the action as a link or button inside `AlertDescription`, after the text.
+- Disabled, loading and read-only states are not supported.
+
+## Content
+
+- Title: say what happened, in a few words ("Upload failed"). Sentence case, no full stop.
+- Description: say what the user can do next ("Choose a smaller file and upload again"). Keep it to one or two sentences.
+- Do not open with filler such as "Heads up" or "Oops", and avoid "Please".
+- Do not rely on the colour or the icon alone to carry the severity. The wording must make it clear.
+
+## Accessibility
+
+### Handled by the component
+
+- The root renders with `role="alert"`, so the text is announced by screen readers when it is inserted into the page.
+- The tint, border and text colours meet WCAG AA contrast in every theme.
+
+### Your responsibility
+
+- Choose the right announcement behaviour (WCAG 4.1.3):
+  - An alert that is present when the page loads is not announced as a new message. It is simply read in page order.
+  - To announce an alert that appears later, render an empty container that exists from the start, and insert the alert inside it. Use `role="status"` on the container for normal messages, or `role="alert"` for critical ones. Never combine `role="alert"` with `aria-live`.
+  - For a static message that must stay silent, pass `role={undefined}` to remove the default role. Passing `role="status"` also works. Props are spread after the default role, so they win.
+- Make the title a heading that fits the page outline (WCAG 1.3.1) with `asChild`: `<AlertTitle asChild><h2>...</h2></AlertTitle>`. Without it, the title is a plain `div`.
+- Icons are decorative. Give them no accessible name unless they add information the text does not carry.
+- Any link or button in the alert needs a descriptive name (WCAG 2.4.4).
+
+```tsx
+{
+  /* The container exists at load; the alert is inserted later */
+}
+<div role="status">
+  {saveFailed && (
+    <Alert variant="error" role={undefined}>
+      <AlertTitle asChild>
+        <h2>Save failed</h2>
+      </AlertTitle>
+      <AlertDescription>Check your connection and save again.</AlertDescription>
+    </Alert>
+  )}
+</div>;
+```
+
+### Keyboard
+
+The alert itself is not focusable and has no keyboard behaviour. Interactive content inside it follows the normal tab order.
 
 ## Props
 
 ### Alert
 
-| Prop      | Type                                           | Default   | Description            |
-| --------- | ---------------------------------------------- | --------- | ---------------------- |
-| variant   | `default` \| `success` \| `warning` \| `error` | `default` | Visual style variant   |
-| className | string                                         | -         | Additional CSS classes |
-| ...props  | React.HTMLAttributes                           | -         | Native div props       |
+| Prop      | Type                                           | Default   | Description                                      |
+| --------- | ---------------------------------------------- | --------- | ------------------------------------------------ |
+| variant   | `default` \| `success` \| `warning` \| `error` | `default` | Visual style variant                             |
+| role      | string                                         | `alert`   | Override or remove (`undefined`) the live region |
+| className | string                                         | -         | Additional CSS classes                           |
+| ...props  | React.HTMLAttributes                           | -         | Native div props                                 |
 
 ### AlertTitle
 
-| Prop      | Type                 | Default | Description            |
-| --------- | -------------------- | ------- | ---------------------- |
-| className | string               | -       | Additional CSS classes |
-| ...props  | React.HTMLAttributes | -       | Native div props       |
+| Prop      | Type                 | Default | Description                                   |
+| --------- | -------------------- | ------- | --------------------------------------------- |
+| asChild   | boolean              | `false` | Render the child element, for example an `h2` |
+| className | string               | -       | Additional CSS classes                        |
+| ...props  | React.HTMLAttributes | -       | Native div props                              |
 
 ### AlertDescription
 
@@ -81,7 +143,7 @@ import { Alert, AlertTitle, AlertDescription } from "@e-infra/design-system"
 | className | string               | -       | Additional CSS classes |
 | ...props  | React.HTMLAttributes | -       | Native div props       |
 
-## Variants
+## Colours
 
 | Variant | Background (light) | Background (dark) | Border    | Text   |
 | ------- | ------------------ | ----------------- | --------- | ------ |
@@ -90,4 +152,9 @@ import { Alert, AlertTitle, AlertDescription } from "@e-infra/design-system"
 | warning | `warning/60`       | `warning/40`      | `warning` | `text` |
 | error   | `error/60`         | `error/40`        | `error`   | `text` |
 
-Text uses `text`, not `*-foreground`, fue to usage of tints in dark mode.
+The `/60` fill applies where backdrop blur is supported. Without it, the fill falls back to `/50`. Text uses `text`, not `*-foreground`, due to the use of tints in dark mode.
+
+## Related
+
+- [Tag](/docs/components/primitives/tag), [Badge](/docs/components/primitives/badge), [Toaster](/docs/components/primitives/sonner), [Dialog](/docs/components/primitives/dialog)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/alert/overview

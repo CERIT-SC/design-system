@@ -1,0 +1,102 @@
+# Popover
+
+A popover shows a small floating panel next to the control that opened it. It opens on click and stays open until dismissed.
+
+<ComponentPreview>
+  <Popover>
+    <PopoverTrigger asChild>
+      <Button variant="outline">Dimensions</Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <div className="grid gap-2">
+        <Label htmlFor="popover-width">Width</Label>
+        <Input id="popover-width" defaultValue="100%" />
+      </div>
+    </PopoverContent>
+  </Popover>
+</ComponentPreview>
+
+## When to use
+
+- Short, non-critical extras tied to one control: a mini form, a help text, a set of options.
+- Content the user can ignore without losing the main task.
+
+## When not to use
+
+- Hints of a few words: use a [Tooltip](/docs/components/primitives/tooltip).
+- Lists of commands: use a [Dropdown](/docs/components/primitives/dropdown).
+- Searchable choice lists: use the [Command](/docs/components/primitives/command) combobox pattern.
+- Date selection: compose with the [Calendar](/docs/components/primitives/calendar).
+- Content that must be read or answered: use a [Dialog](/docs/components/primitives/dialog).
+- Anything essential. Content only visible after a click is easy to miss.
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  Button,
+} from "@e-infra/design-system";
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Dimensions</Button>
+  </PopoverTrigger>
+  <PopoverContent>Popover content</PopoverContent>
+</Popover>;
+```
+
+## Variants and states
+
+- `align` on `PopoverContent`: `center` (default), `start` or `end`. `side` and `sideOffset` (default `4`) are also available.
+- `PopoverAnchor` positions the popover against an element other than the trigger.
+- Open state is uncontrolled by default; use `open` and `onOpenChange` on `Popover` to control it.
+- The default width is `w-72`; override it with `className`.
+
+## Content
+
+- Keep it short, a few controls or a couple of sentences.
+- Do not put critical warnings or required fields in a popover.
+- The trigger should say what opens, for example "Filter options", not "More".
+
+## Accessibility
+
+### Handled by the component
+
+- The trigger exposes `aria-expanded` and `aria-controls`.
+- Focus moves into the popover on open and returns to the trigger on close.
+- Escape and an outside click close it.
+
+### Your responsibility
+
+- Give an icon-only trigger an accessible name with `aria-label` (WCAG 4.1.2).
+- Label controls inside the popover (WCAG 1.3.1).
+- The popover is not modal, so keep the page behind usable and do not rely on it to block interaction.
+
+### Keyboard
+
+| Key                              | Action                                  |
+| -------------------------------- | --------------------------------------- |
+| `Enter` / `Space` on the trigger | Toggles the popover                     |
+| `Tab` / `Shift+Tab`              | Moves through the popover content       |
+| `Escape`                         | Closes and returns focus to the trigger |
+
+## Props
+
+### PopoverContent
+
+| Prop       | Type                         | Default  | Description                     |
+| ---------- | ---------------------------- | -------- | ------------------------------- |
+| align      | `start` \| `center` \| `end` | `center` | Alignment against the trigger   |
+| sideOffset | number                       | `4`      | Distance from the trigger in px |
+| className  | string                       | -        | Additional CSS classes          |
+| ...props   | React.ComponentProps         | -        | Radix UI Popover Content props  |
+
+## Related
+
+- [Tooltip](/docs/components/primitives/tooltip) for short hints
+- [Dialog](/docs/components/primitives/dialog) for blocking content
+- [Command](/docs/components/primitives/command) and [Calendar](/docs/components/primitives/calendar) are commonly placed inside a popover
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/popover/overview

@@ -45,7 +45,7 @@
 
   /* Text */
   --text: #0a2033; /* --base-950 */
-  --text-muted: #1a3e5d; /* --base-500 */
+  --text-muted: #31516d; /* between --base-500 and --base-300; 6.0:1 on surface-raised */
   --text-heading: #054a76; /* --primary-700 */
 
   /* Brand — eLTER primary colors */

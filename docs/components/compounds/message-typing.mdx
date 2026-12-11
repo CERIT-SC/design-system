@@ -10,6 +10,15 @@ Three pulsing dots shown while a reply is pending. Place it where the reply will
   </Bubble>
 </ComponentPreview>
 
+## When to use
+
+- To show that a reply is being prepared and nothing has arrived yet.
+
+## When not to use
+
+- For known-length work. Use [Progress](/docs/components/primitives/progress).
+- For loading a whole page or a section. Use [Skeleton](/docs/components/primitives/skeleton) or [Spinner](/docs/components/primitives/spinner).
+
 ## Usage
 
 Render it as a transcript row while waiting, and drop the row once the reply lands.
@@ -97,6 +106,21 @@ Pair it with `busy` on `MessageScrollerContent`, which sets `aria-busy` on the t
 
 The pulse is suppressed under `prefers-reduced-motion`, leaving three static dots.
 
+## Accessibility
+
+### Handled by the component
+
+- The dots are `aria-hidden`, and a visually hidden label carries the meaning.
+- The pulse stops under `prefers-reduced-motion` (WCAG 2.3.3).
+
+### Your responsibility
+
+- Render it only while waiting, and remove it when the first token arrives, so the label is not announced repeatedly.
+- Prefer a specific `label` ("Searching the knowledge base") over the default when the wait has a known cause.
+- Pair it with `busy` on `MessageScrollerContent`.
+
 ## Related
 
 [Message Input](/docs/components/compounds/message-input) drives the `streaming` status, and [Message Scroller](/docs/components/compounds/message-scroller) hosts the row.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/spinner/overview

@@ -1,6 +1,6 @@
 # Typography
 
-The typography foundation exports lightweight React primitives with predefined Tailwind classes for headings, body text, links, code, quotes, and lists. The font families come from the active theme. All components also accept `className`, which is merged with the default classes.
+The typography foundation exports lightweight React primitives with predefined Tailwind classes for headings (`H1` to `H6`), body text, links, code, quotes, and lists. The font families come from the active theme. All components also accept `className`, which is merged with the default classes.
 
 | Theme | Headings | Body | Code |
 |-------|----------|------|------|
@@ -8,7 +8,7 @@ The typography foundation exports lightweight React primitives with predefined T
 | EOSC | Roboto | Roboto | Atkinson Hyperlegible Mono |
 | eLTER | Montserrat | Helvetica Neue | Atkinson Hyperlegible Mono |
 
-Headings get the heading font through the `h1`–`h6` elements, so any heading element — not only `H1`–`H4` — uses it; for other elements use the `font-heading` utility. Font files are not bundled with the library; see [Theme Fonts](/docs/foundations/themes#theme-fonts) for how to load them in your app.
+Headings get the heading font through the `h1`–`h6` elements, so any heading element, not only `H1`-`H6`, uses it; for other elements use the `font-heading` utility. Font files are not bundled with the library; see [Theme Fonts](/docs/foundations/themes#theme-fonts) for how to load them in your app.
 
 <ComponentPreview>
 <div className="flex flex-col gap-4 w-full">
@@ -35,6 +35,16 @@ Headings get the heading font through the `h1`–`h6` elements, so any heading e
 </div>
 </ComponentPreview>
 
+## When to use
+
+- Use the heading components for page and section structure, the body components for running text and the list components for grouped items.
+- Use `Link` for navigation inside a sentence. For a standalone action that looks like a link, use [Button](/docs/components/primitives/button) with `variant="link"`.
+
+## When not to use
+
+- Do not use a heading to make text bigger or bolder. Use `Lead`, `Strong` or a `className` instead.
+- Do not use `Button variant="link"` inside running text. It is a button, so it is announced and focused as one.
+
 ## Usage
 
 ```tsx
@@ -43,6 +53,8 @@ import {
   H2,
   H3,
   H4,
+  H5,
+  H6,
   P,
   Lead,
   Strong,
@@ -68,6 +80,8 @@ import {
 | `H2` | `h2` | `text-3xl font-semibold` |
 | `H3` | `h3` | `text-2xl font-semibold` |
 | `H4` | `h4` | `text-xl font-semibold` |
+| `H5` | `h5` | `text-lg font-semibold` |
+| `H6` | `h6` | `text-base font-semibold` |
 | `P` | `p` | `text-base leading-7` |
 | `Lead` | `p` | `text-lg text-text-muted leading-8` |
 | `Strong` | `p` | `text-base font-semibold leading-7` |
@@ -88,6 +102,8 @@ import {
 <H2>Section Heading</H2>
 <H3>Sub-heading</H3>
 <H4>Sub-section</H4>
+<H5>Minor heading</H5>
+<H6>Smallest heading</H6>
 ```
 
 ### Body Text
@@ -123,16 +139,58 @@ import {
 </OrderedList>
 ```
 
+## Headings and levels
+
+Pick the level from the page structure, then adjust the size separately.
+
+- Use one `H1` per page. It names the page and matches the document title.
+- Do not skip levels. An `H3` belongs under an `H2`, never directly under an `H1`.
+- Never choose a level because of how it looks. `asChild` renders your own element with the heading styles, so the level and the size are independent.
+
+```tsx
+// An h2 in the outline, styled like an H4
+<H4 asChild>
+  <h2>Related datasets</h2>
+</H4>
+```
+
+## Content
+
+- Keep one idea per paragraph. Short paragraphs scan better than long ones.
+- Use `OrderedList` only when the sequence matters, for example steps. Use `List` for items without an order.
+- Write link text that makes sense on its own, such as "Read the storage quota policy", never "click here" or "read more". Screen reader users often browse a list of links without the surrounding text (WCAG 2.4.4).
+- Open links in the same tab. A link that opens a new tab or a file download should say so in its text.
+- `Strong` renders a `<p>`, not an inline `<strong>`. It cannot be placed inside a sentence. For inline emphasis write a plain `<strong>` element.
+
+## Accessibility
+
+### Handled by the component
+
+- Each component renders the native element (`h1` to `h6`, `p`, `a`, `ul`, `ol`, `blockquote`, `code`), so the semantics are available without extra attributes.
+- Link colour and the underline use theme tokens that meet the contrast requirements.
+
+### Your responsibility
+
+- Keep a logical heading outline (WCAG 1.3.1 and 2.4.6).
+- Write descriptive link text (WCAG 2.4.4).
+- Do not rely on colour alone to mark a link inside text. The underline stays on by default, so do not remove it.
+- Put list items (`li`) directly inside `List` and `OrderedList`.
+
+## Related
+
+- [Button](/docs/components/primitives/button) for actions
+- [Separator](/docs/components/primitives/separator) for dividing sections
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/heading/overview
+
 ## Props
 
 | Component | Props |
 |-----------|-------|
-| `H1`, `H2`, `H3`, `H4` | `React.HTMLAttributes<HTMLHeadingElement>` |
+| `H1` to `H6` | `React.HTMLAttributes<HTMLHeadingElement>` plus `asChild?: boolean` |
 | `P`, `Lead`, `Strong`, `Small`, `Muted` | `React.HTMLAttributes<HTMLParagraphElement>` |
 | `Code` | `React.HTMLAttributes<HTMLElement>` |
 | `Link` | `React.AnchorHTMLAttributes<HTMLAnchorElement>` |
 | `Blockquote` | `React.HTMLAttributes<HTMLQuoteElement>` |
 | `List` | `React.HTMLAttributes<HTMLUListElement>` |
 | `OrderedList` | `React.HTMLAttributes<HTMLOListElement>` |
-
-

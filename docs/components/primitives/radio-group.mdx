@@ -1,40 +1,102 @@
 # Radio Group
 
-Radio groups allow users to select exactly one option from a set of mutually exclusive choices.
+Radio groups let people choose exactly one option from a short list of mutually exclusive choices. All options stay visible so they can be compared.
 
 <ComponentPreview>
-  <RadioGroup defaultValue="option-1">
-    <div className="flex items-center gap-2">
-      <RadioGroupItem id="r1" value="option-1" />
-      <Label htmlFor="r1">Option 1</Label>
-    </div>
-    <div className="flex items-center gap-2">
-      <RadioGroupItem id="r2" value="option-2" />
-      <Label htmlFor="r2">Option 2</Label>
-    </div>
-    <div className="flex items-center gap-2">
-      <RadioGroupItem id="r3" value="option-3" />
-      <Label htmlFor="r3">Option 3</Label>
-    </div>
-  </RadioGroup>
+  <div className="flex flex-col gap-2">
+    <p id="notify-legend" className="text-sm font-medium">
+      How should we notify you?
+    </p>
+    <RadioGroup defaultValue="email" aria-labelledby="notify-legend">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="r1" value="email" />
+        <Label htmlFor="r1">Email</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="r2" value="sms" />
+        <Label htmlFor="r2">Text message</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="r3" value="app" />
+        <Label htmlFor="r3">In-app only</Label>
+      </div>
+    </RadioGroup>
+  </div>
 </ComponentPreview>
+
+## When to use
+
+- One answer is required and the options exclude each other.
+- There are about 2 to 7 options and people benefit from seeing them all at once.
+
+## When not to use
+
+- People may choose several options: use [Checkbox](/docs/components/primitives/checkbox).
+- There are more than about 7 options: use [Select](/docs/components/primitives/select), or a searchable list when the options are very many.
+- The choice switches something on or off immediately: use [Switch](/docs/components/primitives/switch).
+- The options change what is shown, such as a view mode: use [Toggle Group](/docs/components/primitives/toggle-group).
+- There is a single yes/no confirmation: use a [Checkbox](/docs/components/primitives/checkbox).
 
 ## Usage
 
 ```tsx
-import { RadioGroup, RadioGroupItem } from "@e-infra/design-system";
+import { RadioGroup, RadioGroupItem, Label } from "@e-infra/design-system";
 
-<RadioGroup defaultValue="option-1">
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem id="option-1" value="option-1" />
-    <Label htmlFor="option-1">Option 1</Label>
+<RadioGroup defaultValue="email" aria-labelledby="notify-legend">
+  <div className="flex items-center gap-2">
+    <RadioGroupItem id="notify-email" value="email" />
+    <Label htmlFor="notify-email">Email</Label>
   </div>
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem id="option-2" value="option-2" />
-    <Label htmlFor="option-2">Option 2</Label>
+  <div className="flex items-center gap-2">
+    <RadioGroupItem id="notify-sms" value="sms" />
+    <Label htmlFor="notify-sms">Text message</Label>
   </div>
 </RadioGroup>;
 ```
+
+Name the group with a `Fieldset` and `FieldsetLegend`, or with `aria-labelledby` pointing at a visible question.
+
+## Variants and states
+
+| State     | How                         | Behaviour                                                                                                                |
+| --------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Layout    | default                     | Vertical stack (`grid gap-3`). Add `className="grid-flow-col"` only for 2 short options                                  |
+| Invalid   | `aria-invalid` on each item | Error border and ring; add a visible error message                                                                       |
+| Read-only | `readOnly` on `RadioGroup`  | Selection cannot change; items stay focusable and the value is still submitted. Sets `aria-readonly` and `data-readonly` |
+| Disabled  | `disabled` on group or item | Dimmed and not focusable                                                                                                 |
+
+Pre-select an option only when there is a safe default. Otherwise leave the group empty and validate on submit.
+
+## Content
+
+- Ask a real question in the legend ("How should we notify you?"), not a generic heading.
+- Options are short, parallel noun phrases in sentence case. Avoid placeholder text such as "Option 1".
+- Put the most likely or the safest option first, unless there is a natural order.
+- Mark the question as "Optional" in the legend when it is not required.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix renders `role="radiogroup"` with `role="radio"` items and manages `aria-checked`.
+- One tab stop for the group. Arrow keys move focus and selection (roving focus).
+- A hidden native input is rendered inside forms, so the value is submitted.
+- `readOnly` sets `aria-readonly` on the group and ignores clicks and arrow selection.
+
+### Your responsibility
+
+- Name the group so the question is read before the options (WCAG 1.3.1): `Fieldset` with `FieldsetLegend`, or `aria-labelledby`.
+- Give every item a visible `Label` linked by `htmlFor` (WCAG 3.3.2).
+- Explain errors in text near the group (WCAG 3.3.1) and do not rely on colour alone.
+
+### Keyboard
+
+| Key                | Action                                                            |
+| ------------------ | ----------------------------------------------------------------- |
+| Tab                | Move focus into the group (selected item, or first) and out of it |
+| Arrow Down / Right | Move to and select the next item                                  |
+| Arrow Up / Left    | Move to and select the previous item                              |
+| Space              | Select the focused item                                           |
 
 ## Components
 
@@ -47,14 +109,15 @@ import { RadioGroup, RadioGroupItem } from "@e-infra/design-system";
 
 ### RadioGroup
 
-| Prop          | Type                    | Default | Description                           |
-| ------------- | ----------------------- | ------- | ------------------------------------- |
-| value         | string                  | -       | Selected value (controlled)           |
-| defaultValue  | string                  | -       | Initial selected value (uncontrolled) |
-| onValueChange | (value: string) => void | -       | Callback when value changes           |
-| disabled      | boolean                 | `false` | Disable the group                     |
-| className     | string                  | -       | Additional CSS classes                |
-| ...props      | React.ComponentProps    | -       | Radix UI RadioGroup props             |
+| Prop          | Type                    | Default | Description                                       |
+| ------------- | ----------------------- | ------- | ------------------------------------------------- |
+| value         | string                  | -       | Selected value (controlled)                       |
+| defaultValue  | string                  | -       | Initial selected value (uncontrolled)             |
+| onValueChange | (value: string) => void | -       | Callback when value changes                       |
+| readOnly      | boolean                 | `false` | Block changes; items stay focusable and submitted |
+| disabled      | boolean                 | `false` | Disable the group                                 |
+| className     | string                  | -       | Additional CSS classes                            |
+| ...props      | React.ComponentProps    | -       | Radix UI RadioGroup props                         |
 
 ### RadioGroupItem
 
@@ -64,3 +127,8 @@ import { RadioGroup, RadioGroupItem } from "@e-infra/design-system";
 | disabled  | boolean              | `false` | Disable this option              |
 | className | string               | -       | Additional CSS classes           |
 | ...props  | React.ComponentProps | -       | Radix UI Item props              |
+
+## Related
+
+- [Label](/docs/components/primitives/label), [Checkbox](/docs/components/primitives/checkbox), [Select](/docs/components/primitives/select), [Toggle Group](/docs/components/primitives/toggle-group)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/radio/overview

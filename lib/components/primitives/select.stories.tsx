@@ -37,12 +37,28 @@ export const Default: Story = {
   ),
 };
 
+export const ReadOnly: Story = {
+  render: () => (
+    <div className="w-80">
+      <Select defaultValue="banana">
+        <SelectTrigger aria-label="Fruit" readOnly>
+          <SelectValue placeholder="Select a fruit" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem value="banana">Banana</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  ),
+};
+
 export const Grouped: Story = {
   render: () => (
     <div className="w-80">
       <Select>
         <SelectTrigger aria-label="Fruit">
-          <SelectValue placeholder="Choose an option" />
+          <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="apple">Apple</SelectItem>

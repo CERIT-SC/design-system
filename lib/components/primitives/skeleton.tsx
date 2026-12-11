@@ -4,7 +4,10 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="skeleton"
-      className={cn("bg-secondary animate-pulse rounded-md", className)}
+      className={cn(
+        "bg-secondary animate-pulse motion-reduce:[animation-duration:4s] rounded-md",
+        className
+      )}
       {...props}
     />
   );

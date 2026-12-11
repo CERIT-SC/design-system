@@ -1,0 +1,117 @@
+# Context Menu
+
+A context menu shows extra actions for an object when the user right-clicks it or long-presses on touch.
+
+<ComponentPreview>
+  <ContextMenu>
+    <ContextMenuTrigger className="flex h-32 w-72 items-center justify-center rounded-md border border-dashed border-border text-sm">
+      Right-click here
+    </ContextMenuTrigger>
+    <ContextMenuContent className="w-48">
+      <ContextMenuItem>Rename</ContextMenuItem>
+      <ContextMenuItem>Duplicate</ContextMenuItem>
+      <ContextMenuSeparator />
+      <ContextMenuItem variant="error">Delete</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+</ComponentPreview>
+
+## When to use
+
+- Shortcuts for power users on objects such as files, rows or canvas items.
+- Actions that are also available somewhere visible, so the menu only speeds things up.
+
+## When not to use
+
+- As the only way to reach an action. Right click is hidden and unavailable to many users; offer the same action in a visible control such as a [DropdownMenu](/docs/components/primitives/dropdown) or a [Button](/docs/components/primitives/button).
+- Menus opened from a visible trigger. Use [DropdownMenu](/docs/components/primitives/dropdown).
+- Top-level application menus. Use [Menubar](/docs/components/primitives/menubar).
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+} from "@e-infra/design-system";
+
+<ContextMenu>
+  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Rename</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="error">Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>;
+```
+
+## Components
+
+| Component                                                          | Description                                           |
+| ------------------------------------------------------------------ | ----------------------------------------------------- |
+| `ContextMenu`                                                      | Root                                                  |
+| `ContextMenuTrigger`                                               | Area that opens the menu on right click or long press |
+| `ContextMenuContent`                                               | Menu panel                                            |
+| `ContextMenuItem`                                                  | Action item; `variant` is `default` or `error`        |
+| `ContextMenuCheckboxItem`                                          | Checkable item                                        |
+| `ContextMenuRadioGroup` / `ContextMenuRadioItem`                   | Single choice group                                   |
+| `ContextMenuLabel`                                                 | Non-interactive group label                           |
+| `ContextMenuSeparator`                                             | Divider                                               |
+| `ContextMenuShortcut`                                              | Shortcut hint text                                    |
+| `ContextMenuGroup`                                                 | Groups items                                          |
+| `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent` | Submenu parts (discouraged)                           |
+| `ContextMenuPortal`                                                | Portal wrapper                                        |
+
+## Variants and states
+
+- Use `variant="error"` for destructive items only, placed last after a separator.
+- `disabled` greys an item out; prefer leaving unavailable actions out.
+- Shortcut text is a label; wire the real shortcut yourself.
+- Invalid, read-only and loading states are not supported.
+
+## Content
+
+- Items are verb phrases in sentence case ("Rename", "Move to folder").
+- Keep the list short and consistent with the equivalent visible menu.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix provides `role="menu"`, `menuitem`, focus management, typeahead and Escape to close.
+- Focus returns to the trigger on close.
+
+### Your responsibility
+
+- Never make the context menu the only path to an action (WCAG 2.1.1, 2.5.1).
+- Make the trigger area focusable if it is not already, so keyboard users can open the menu.
+- Label the actions clearly; icons alone do not name an item (WCAG 4.1.2).
+
+### Keyboard
+
+| Key                               | Action                               |
+| --------------------------------- | ------------------------------------ |
+| Shift+F10 or the Context Menu key | Open the menu on the focused trigger |
+| Arrow up / down                   | Move between items                   |
+| Enter / Space                     | Activate the focused item            |
+| Right / Left arrow                | Open or close a submenu              |
+| Escape                            | Close the menu                       |
+
+## Props
+
+### ContextMenuItem
+
+| Prop     | Type                 | Default   | Description                                     |
+| -------- | -------------------- | --------- | ----------------------------------------------- |
+| variant  | `default` \| `error` | `default` | Visual intent                                   |
+| inset    | boolean              | `false`   | Indent to align with items that have indicators |
+| disabled | boolean              | `false`   | Prevent selection                               |
+| ...props | React.ComponentProps | -         | Radix UI Item props                             |
+
+## Related
+
+- [DropdownMenu](/docs/components/primitives/dropdown), [Menubar](/docs/components/primitives/menubar).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/dropdown/overview

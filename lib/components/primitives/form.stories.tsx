@@ -57,7 +57,7 @@ function ProfileForm() {
             },
           }}
           render={({ field }) => (
-            <FormItem>
+            <FormItem fieldId="profile-username">
               <FormLabel>Username</FormLabel>
               <FormControl>
                 <Input placeholder="jnovakova" {...field} />
