@@ -8,6 +8,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
+  AspectRatio,
   Avatar,
   AvatarFallback,
   AvatarImage,
@@ -18,6 +19,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
+  Bubble,
+  BubbleContent,
   Button,
   Calendar,
   Card,
@@ -25,14 +28,35 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
   Checkbox,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
   Content,
   ContentBody,
   ContentHeading,
   ContentSubheading,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
   CookiesBanner,
   Dialog,
   DialogContent,
@@ -44,17 +68,24 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  ErrorSummary,
+  ErrorSummaryHeading,
+  ErrorSummaryItem,
+  ErrorSummaryLink,
+  ErrorSummaryList,
+  Fieldset,
+  FieldsetLegend,
   Footer,
   FooterContent,
   FooterLeft,
   FooterMeta,
   FooterRight,
+  H2,
   Header,
   HeaderCenter,
   HeaderContent,
   HeaderLeft,
   HeaderRight,
-  H2,
   Input,
   Label,
   Menubar,
@@ -62,26 +93,50 @@ import {
   MenubarItem,
   MenubarMenu,
   MenubarTrigger,
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageTyping,
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  P,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
   Progress,
   RadioGroup,
   RadioGroupItem,
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  ScrollArea,
+  Searchbar,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
   Separator,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
   Sidebar,
   SidebarContent,
   SidebarHeader,
   Skeleton,
   Slider,
+  Small,
+  Spinner,
+  Stepper,
+  StepperContent,
+  StepperHeader,
   Switch,
   Table,
   TableBody,
@@ -89,19 +144,27 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  P,
-  Small,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
   Textarea,
+  Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  type ChartConfig,
 } from "../../../lib/components/index";
 import { Info } from "lucide-react";
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import ChatPreview from "./previews/ChatPreview";
+import MessageActionsPreview from "./previews/MessageActionsPreview";
+import MessageInputPreview from "./previews/MessageInputPreview";
+import MessageScrollerPreview from "./previews/MessageScrollerPreview";
 import { cn } from "../../../lib/lib/utils";
 import type { NavSection } from "../../lib/docs-nav";
 import { ComponentOverviewCard } from "./ComponentOverviewCard";
@@ -120,10 +183,10 @@ const SECTION_COPY: Record<string, string> = {
 const ITEM_DESCRIPTIONS: Record<string, string> = {
   accordion: "Expandable content blocks for grouped information.",
   alert: "Status and contextual messaging.",
-  "alert-dialog": "Modal confirmation that interrupts for a decision.",
   "aspect-ratio": "Keeps media at a fixed width to height ratio.",
   avatar: "User profile image and initials.",
   badge: "Compact status and category labels.",
+  bubble: "Chat message bubble for user and assistant text.",
   breadcrumb: "Hierarchical navigation paths.",
   button: "Primary and secondary action controls.",
   calendar: "Date selection and calendar display.",
@@ -153,7 +216,6 @@ const ITEM_DESCRIPTIONS: Record<string, string> = {
   separator: "Visual dividers for related content.",
   sheet: "Side panel overlay for secondary tasks.",
   skeleton: "Loading placeholders for async content.",
-  "skip-link": "Keyboard shortcut past repeated navigation to main content.",
   slider: "Range input for numeric values.",
   sonner: "Toast notifications for transient feedback.",
   spinner: "Indeterminate loading indicator.",
@@ -165,6 +227,13 @@ const ITEM_DESCRIPTIONS: Record<string, string> = {
   toggle: "Two-state button for pressed and unpressed options.",
   "toggle-group": "Set of toggles for single or multiple selection.",
   tooltip: "Contextual helper text overlays.",
+  chat: "Full conversation layout with messages and input.",
+  message: "A single chat message with avatar and bubble.",
+  "message-actions": "Copy, rate and retry actions under a message.",
+  "message-input": "Auto-growing input for composing chat messages.",
+  "message-scroller": "Scrolling message list that follows new content.",
+  "message-typing": "Animated indicator that a reply is coming.",
+  searchbar: "Search field with keyboard shortcut hint.",
   "cookies-banner": "Cookie consent messaging and actions.",
   "feedback-form": "Floating feedback collection workflow.",
   content: "Main docs/body content composition.",
@@ -193,6 +262,18 @@ const ZOOM_BY_SLUG: Record<string, number> = {
   "cookies-banner": 0.48,
   footer: 0.42,
 };
+
+const CHART_DATA = [
+  { month: "Jan", cpu: 186, gpu: 80 },
+  { month: "Feb", cpu: 305, gpu: 200 },
+  { month: "Mar", cpu: 237, gpu: 120 },
+  { month: "Apr", cpu: 273, gpu: 190 },
+];
+
+const CHART_CONFIG = {
+  cpu: { label: "CPU hours", color: "var(--chart-1)" },
+  gpu: { label: "GPU hours", color: "var(--chart-2)" },
+} satisfies ChartConfig;
 
 function renderPreviewBySlug(slug: string): React.ReactNode {
   switch (slug) {
@@ -622,6 +703,298 @@ function renderPreviewBySlug(slug: string): React.ReactNode {
           </Sidebar>
         </div>
       );
+    case "aspect-ratio":
+      return (
+        <div className="w-full max-w-sm overflow-hidden rounded-md border border-border">
+          <AspectRatio ratio={16 / 9}>
+            <div className="flex h-full w-full items-center justify-center bg-surface-raised text-sm text-text">
+              16:9 area
+            </div>
+          </AspectRatio>
+        </div>
+      );
+    case "bubble":
+      return (
+        <div className="flex w-full max-w-sm flex-col gap-3">
+          <Bubble variant="muted">
+            <BubbleContent>How can I help you today?</BubbleContent>
+          </Bubble>
+          <Bubble align="end">
+            <BubbleContent>I need to increase my storage quota.</BubbleContent>
+          </Bubble>
+        </div>
+      );
+    case "carousel":
+      return (
+        <div className="w-full max-w-xs px-12">
+          <Carousel aria-label="Release highlights">
+            <CarouselContent>
+              {["Faster job scheduling", "New storage dashboard"].map(
+                (label) => (
+                  <CarouselItem key={label}>
+                    <div className="flex h-24 items-center justify-center rounded-md border border-border text-sm text-text">
+                      {label}
+                    </div>
+                  </CarouselItem>
+                )
+              )}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        </div>
+      );
+    case "chart":
+      return (
+        <ChartContainer config={CHART_CONFIG} className="h-40 w-full max-w-md">
+          <BarChart accessibilityLayer data={CHART_DATA}>
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="month" tickLine={false} axisLine={false} />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            <Bar dataKey="cpu" fill="var(--color-cpu)" radius={4} />
+            <Bar dataKey="gpu" fill="var(--color-gpu)" radius={4} />
+          </BarChart>
+        </ChartContainer>
+      );
+    case "command":
+      return (
+        <Command className="w-72 rounded-md border border-border">
+          <CommandInput
+            placeholder="Search projects"
+            aria-label="Search projects"
+          />
+          <CommandList>
+            <CommandEmpty>No results</CommandEmpty>
+            <CommandGroup heading="Projects">
+              <CommandItem>Genomics pipeline</CommandItem>
+              <CommandItem>Climate archive</CommandItem>
+              <CommandItem>Language corpus</CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      );
+    case "context-menu":
+      return (
+        <ContextMenu>
+          <ContextMenuTrigger className="flex h-24 w-64 items-center justify-center rounded-md border border-dashed border-border text-sm text-text">
+            Right-click here
+          </ContextMenuTrigger>
+          <ContextMenuContent className="w-48">
+            <ContextMenuItem>Rename</ContextMenuItem>
+            <ContextMenuItem>Duplicate</ContextMenuItem>
+            <ContextMenuSeparator />
+            <ContextMenuItem variant="error">Delete</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      );
+    case "error-summary":
+      return (
+        <ErrorSummary focusOnMount={false} className="w-full max-w-md">
+          <ErrorSummaryHeading>
+            To continue, you must correct the following errors
+          </ErrorSummaryHeading>
+          <ErrorSummaryList>
+            <ErrorSummaryItem>
+              <ErrorSummaryLink href="#overview-name">
+                Full name must be filled in
+              </ErrorSummaryLink>
+            </ErrorSummaryItem>
+            <ErrorSummaryItem>
+              <ErrorSummaryLink href="#overview-email">
+                Email address must contain an @ sign
+              </ErrorSummaryLink>
+            </ErrorSummaryItem>
+          </ErrorSummaryList>
+        </ErrorSummary>
+      );
+    case "fieldset":
+      return (
+        <Fieldset className="w-80">
+          <FieldsetLegend>Do you want email notifications?</FieldsetLegend>
+          <RadioGroup defaultValue="yes" className="flex gap-4">
+            <div className="flex items-center gap-2">
+              <RadioGroupItem id="overview-fieldset-yes" value="yes" />
+              <Label htmlFor="overview-fieldset-yes">Yes</Label>
+            </div>
+            <div className="flex items-center gap-2">
+              <RadioGroupItem id="overview-fieldset-no" value="no" />
+              <Label htmlFor="overview-fieldset-no">No</Label>
+            </div>
+          </RadioGroup>
+        </Fieldset>
+      );
+    case "popover":
+      return (
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="outline">Dimensions</Button>
+          </PopoverTrigger>
+          <PopoverContent>
+            <div className="grid gap-2">
+              <Label htmlFor="overview-popover-width">Width</Label>
+              <Input id="overview-popover-width" defaultValue="100%" />
+            </div>
+          </PopoverContent>
+        </Popover>
+      );
+    case "resizable":
+      return (
+        <ResizablePanelGroup
+          orientation="horizontal"
+          className="max-w-md rounded-lg border border-border"
+        >
+          <ResizablePanel defaultSize="50%">
+            <div className="flex h-32 items-center justify-center p-4 text-sm font-semibold text-text">
+              Files
+            </div>
+          </ResizablePanel>
+          <ResizableHandle withHandle aria-label="Resize panels" />
+          <ResizablePanel defaultSize="50%">
+            <div className="flex h-full items-center justify-center p-4 text-sm font-semibold text-text">
+              Preview
+            </div>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      );
+    case "scroll-area":
+      return (
+        <ScrollArea
+          className="h-32 w-64 rounded-md border border-border"
+          role="region"
+          aria-label="Release notes"
+        >
+          <div className="space-y-2 p-4 text-sm text-text">
+            <p>Version 1.4: faster job scheduling.</p>
+            <p>Version 1.3: new storage dashboard.</p>
+            <p>Version 1.2: improved search.</p>
+            <p>Version 1.1: accessibility fixes.</p>
+            <p>Version 1.0: first stable release.</p>
+          </div>
+        </ScrollArea>
+      );
+    case "sheet":
+      return (
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline">Open filters</Button>
+          </SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Filters</SheetTitle>
+              <SheetDescription>Narrow the list of resources.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+      );
+    case "sonner":
+      // toast() lives in the sonner package, so the grid shows a static toast
+      // built from the same theme tokens instead of firing a real one.
+      return (
+        <div
+          role="presentation"
+          className="flex w-72 items-center gap-3 rounded-lg border border-border bg-surface-raised p-4 text-sm text-text shadow-md"
+        >
+          <Info className="size-4 shrink-0" aria-hidden="true" />
+          Preferences saved
+        </div>
+      );
+    case "spinner":
+      return (
+        <div className="flex items-center gap-6">
+          <Spinner size="sm" label="Loading, small" />
+          <Spinner label="Loading, default" />
+          <Spinner size="lg" label="Loading, large" />
+        </div>
+      );
+    case "stepper":
+      return (
+        <div className="w-full max-w-xl">
+          <Stepper totalSteps={3}>
+            <StepperHeader
+              steps={[
+                { label: "Info", description: "Enter details" },
+                { label: "Authors", description: "Add authors" },
+                { label: "Finish", description: "Submit" },
+              ]}
+            />
+            <StepperContent>
+              <p className="py-3 text-sm text-text">Enter details</p>
+              <p className="py-3 text-sm text-text">Add authors</p>
+              <p className="py-3 text-sm text-text">Submit</p>
+            </StepperContent>
+          </Stepper>
+        </div>
+      );
+    case "tag":
+      return (
+        <div className="flex flex-wrap gap-3">
+          <Tag>Draft</Tag>
+          <Tag variant="info">In review</Tag>
+          <Tag variant="success">Approved</Tag>
+          <Tag variant="warning">Expiring</Tag>
+          <Tag variant="error">Rejected</Tag>
+          <Tag appearance="outline">Storage</Tag>
+        </div>
+      );
+    case "toggle":
+      return (
+        <div className="flex flex-wrap items-center gap-4">
+          <Toggle variant="outline">Show grid</Toggle>
+          <Toggle variant="outline" defaultPressed>
+            Show labels
+          </Toggle>
+          <Toggle variant="outline" disabled>
+            Show notes
+          </Toggle>
+        </div>
+      );
+    case "toggle-group":
+      return (
+        <ToggleGroup
+          type="single"
+          defaultValue="list"
+          variant="outline"
+          aria-label="View"
+        >
+          <ToggleGroupItem value="list">List</ToggleGroupItem>
+          <ToggleGroupItem value="grid">Grid</ToggleGroupItem>
+          <ToggleGroupItem value="table">Table</ToggleGroupItem>
+        </ToggleGroup>
+      );
+    case "chat":
+      return <ChatPreview />;
+    case "message":
+      return (
+        <Message className="w-full max-w-sm">
+          <MessageAvatar>
+            <Avatar>
+              <AvatarFallback>AI</AvatarFallback>
+            </Avatar>
+          </MessageAvatar>
+          <MessageContent>
+            <Bubble variant="muted">
+              <BubbleContent>How can I help you today?</BubbleContent>
+            </Bubble>
+          </MessageContent>
+        </Message>
+      );
+    case "message-actions":
+      return <MessageActionsPreview />;
+    case "message-input":
+      return <MessageInputPreview />;
+    case "message-scroller":
+      return <MessageScrollerPreview />;
+    case "message-typing":
+      return (
+        <Bubble variant="muted">
+          <BubbleContent>
+            <MessageTyping />
+          </BubbleContent>
+        </Bubble>
+      );
+    case "searchbar":
+      return <Searchbar placeholder="Search documentation…" shortcut="⌘ K" />;
     default:
       return (
         <div className="rounded-md border border-dashed border-border bg-background p-6 text-sm text-text">

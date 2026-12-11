@@ -321,7 +321,6 @@ All imports come from `@e-infra/design-system`. Anything not listed here does no
 - **separator** — Separator
 - **sheet** — Sheet, SheetTrigger, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription, SheetClose
 - **skeleton** — Skeleton
-- **skip-link** — SkipLink
 - **slider** — Slider
 - **sonner** — Toaster
 - **spinner** — Spinner, spinnerVariants
@@ -369,7 +368,7 @@ Common needs that are compositions, not components:
 - Date picker → offer a typed or native date input first (`Input type="date"`), and add `Popover` + `Calendar` only as an optional helper
 - Combobox / autocomplete → `Popover` + `Command` (see `/docs/components/primitives/command`)
 - Grouped controls (radios, checkboxes) → `Fieldset` + `FieldsetLegend`; form-level validation summary → `ErrorSummary`
-- Skip to main content → `SkipLink` as the first focusable element of the page
+- Skip to main content → a plain `<a href="#main">` as the first focusable element of the page (the library has no skip-link component)
 - Command palette (⌘K) → `CommandDialog`
 - Search field → `Searchbar` (presentational; wire `onValueChange` to your own search)
 - Hover card → `Tooltip` for short text, `Popover` for rich content
@@ -460,7 +459,7 @@ Pick one of these three shells. Examples use icons from `lucide-react` (`import 
 **1. Header only** — navigation in the header:
 
 ```tsx
-<SkipLink href="#main" />
+<a href="#main">Skip to main content</a>
 <Header>
   <HeaderContent>
     <HeaderLeft>
@@ -488,7 +487,7 @@ Pick one of these three shells. Examples use icons from `lucide-react` (`import 
 **2. Header on top, sidebar below** — full-width header with branding and utilities; the sidebar sticks under it (default `Sidebar`):
 
 ```tsx
-<SkipLink href="#main" />
+<a href="#main">Skip to main content</a>
 <Header>
   <HeaderContent container={false}>
     <HeaderLeft><Logo /></HeaderLeft>
@@ -511,7 +510,7 @@ Pick one of these three shells. Examples use icons from `lucide-react` (`import 
 **3. Sidebar beside the header** — the sidebar spans the full viewport height and owns the branding; the header only covers the content column. Pass `fullHeight`:
 
 ```tsx
-<SkipLink href="#main" />
+<a href="#main">Skip to main content</a>
 <div className="flex min-h-screen">
   <Sidebar fullHeight>
     <SidebarHeader><span className="font-semibold">App Name</span></SidebarHeader>
@@ -835,7 +834,7 @@ Every component page in the docs has **When to use** and **When not to use** sec
 ### Accessibility essentials
 
 - One `H1` per page. Do not skip heading levels; use `asChild` (`<H2 asChild><h3>...</h3></H2>`, `<CardTitle asChild><h2>...</h2></CardTitle>`) when the visual size and the level differ.
-- Every page starts with `<SkipLink href="#main" />`; the target is `<main id="main" tabIndex={-1}>`.
+- Every page starts with a skip link, `<a href="#main">Skip to main content</a>`; the target is `<main id="main" tabIndex={-1}>`.
 - Icon-only buttons need `aria-label`. Decorative icons get `aria-hidden="true"`.
 - `Spinner` needs `label` when it is the only loading indicator; `Button loading` handles this for you.
 - Give `ScrollArea`, `Carousel` and chart regions an accessible name (`aria-label`). Offer a `Table` with exact values next to a `Chart`.
@@ -1010,7 +1009,7 @@ export function FeatureSection() {
 10. With a client-side router, internal links use `asChild` + the router's link component — never `href` alone (full reload) and never `<Link><Button>` (invalid nesting).
 11. Only use prop values from the API cheat-sheet — never guess a `variant` or `size`.
 12. Build chat UIs from `Chat` + `MessageScroller*` + `Message`/`Bubble` + `MessageInput`, in the documented nesting — never a hand-rolled scroll container or composer.
-13. Every page starts with `<SkipLink href="#main" />` and has `<main id="main" tabIndex={-1}>` as its target.
+13. Every page starts with a skip link (`<a href="#main">Skip to main content</a>`) and has `<main id="main" tabIndex={-1}>` as its target.
 14. Choose components by the "Choosing the right component" tables. When a page has When not to use guidance, follow it.
 15. Forms: visible labels, hints above the control, errors per field plus `ErrorSummary` on submit, `readOnly` instead of `disabled` for visible fixed values.
 ````

@@ -267,7 +267,6 @@ import {
   CollapsibleGroup,
 } from "../../lib/components/layout/sidebar";
 import { Skeleton } from "../../lib/components/primitives/skeleton";
-import { SkipLink } from "../../lib/components/primitives/skip-link";
 import { Slider } from "../../lib/components/primitives/slider";
 import { Toaster } from "../../lib/components/primitives/sonner";
 import { Spinner } from "../../lib/components/primitives/spinner";
@@ -657,8 +656,6 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   CollapsibleGroup,
   // Skeleton
   Skeleton,
-  // SkipLink
-  SkipLink,
   // Slider
   Slider,
   // Sonner

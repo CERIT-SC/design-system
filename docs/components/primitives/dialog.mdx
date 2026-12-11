@@ -35,7 +35,7 @@ Dialogs show focused content in an overlay on top of the page. The rest of the p
 
 ## When not to use
 
-- Irreversible or destructive choices: use [AlertDialog](/docs/components/primitives/alert-dialog), which cannot be dismissed by clicking outside.
+- Irreversible or destructive choices: use [AlertDialog](/docs/components/primitives/dialog#alertdialog), which cannot be dismissed by clicking outside.
 - Long forms or content users may want to compare with the page: use a page, or a [Sheet](/docs/components/primitives/sheet) for a side panel.
 - A hint on hover or focus: use a [Tooltip](/docs/components/primitives/tooltip).
 - Small, non-critical content next to a control: use a [Popover](/docs/components/primitives/popover).
@@ -117,6 +117,49 @@ import {
 | `Tab` / `Shift+Tab`              | Moves focus within the dialog, wrapping at the ends |
 | `Escape`                         | Closes the dialog                                   |
 
+## AlertDialog
+
+`AlertDialog` confirms a choice that is hard or impossible to undo. It must be answered: there is no close icon and clicking outside does not close it. Focus starts on Cancel, the least destructive choice.
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+  Button,
+} from "@e-infra/design-system";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="error">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+      <AlertDialogDescription>
+        All files, settings and members will be removed. This cannot be undone.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Keep project</AlertDialogCancel>
+      <AlertDialogAction variant="error" onClick={handleDelete}>
+        Delete project
+      </AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>;
+```
+
+- `AlertDialogCancel` defaults to the `outline` button variant; `AlertDialogAction` takes the `variant` and `size` of `Button`. Use `error` for destructive actions.
+- Name the object in the title ("Delete this project?"), state the consequence in the description, and repeat the verb on the buttons. Avoid "Yes" and "No".
+- Do not use it for reversible actions (do the action and offer undo) or for frequent ones.
+
 ## Components
 
 | Component           | Description               |
@@ -151,7 +194,7 @@ import {
 
 ## Related
 
-- [AlertDialog](/docs/components/primitives/alert-dialog) for confirmations of destructive actions
+- [AlertDialog](/docs/components/primitives/dialog#alertdialog) for confirmations of destructive actions
 - [Sheet](/docs/components/primitives/sheet) for side panels
 - [Popover](/docs/components/primitives/popover) and [Tooltip](/docs/components/primitives/tooltip) for lighter overlays
 - Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/dialog/overview

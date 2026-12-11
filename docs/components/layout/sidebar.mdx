@@ -279,7 +279,7 @@ The previews below override the sticky positioning (`static h-full`) so each lay
 
 - `Sidebar` renders a `div`, not a landmark. Wrap it in `<nav aria-label="Main">` (or `aside` with a label for non-navigation content) so screen reader users can jump to it.
 - Pair `isActive` with `aria-current="page"` on the link, because colour alone is not enough (WCAG 1.4.1).
-- Place a [Skip Link](/docs/components/primitives/skip-link) first so keyboard users can bypass the sidebar, and give `<main>` `id` and `tabIndex={-1}`.
+- Add a skip link (an `<a href="#main">` that is the first focusable element) so keyboard users can bypass the sidebar, and give `<main>` `id` and `tabIndex={-1}`.
 - Use link text that makes sense out of context (WCAG 2.4.4).
 
 ### Keyboard
@@ -291,6 +291,6 @@ The previews below override the sticky positioning (`static h-full`) so each lay
 
 ## Related
 
-[Header](/docs/components/layout/header), [Skip Link](/docs/components/primitives/skip-link), [Collapsible](/docs/components/primitives/collapsible) and [Navigation Menu](/docs/components/primitives/navigation-menu).
+[Header](/docs/components/layout/header), [Collapsible](/docs/components/primitives/collapsible) and [Navigation Menu](/docs/components/primitives/navigation-menu).
 
 Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/skip-link/overview

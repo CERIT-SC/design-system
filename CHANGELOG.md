@@ -3,20 +3,20 @@
 ## Unreleased
 
 - **Breaking (visual):** `Tabs` now look like tabs in other design systems: an underlined tab row with a bar under the selected tab. The previous pill look is a segmented control, kept as `<TabsList variant="segmented">`
-- Added `Spinner`, `Tag`, `Fieldset` (with `FieldsetLegend`, `FieldsetDescription`, `FieldsetError`), `ErrorSummary` (with heading, list, item and link parts) and `SkipLink` components
+- Added `Spinner`, `Tag`, `Fieldset` (with `FieldsetLegend`, `FieldsetDescription`, `FieldsetError`), `ErrorSummary` (with heading, list, item and link parts) components
 - Added `H5` and `H6` typography components; `H1` to `H6` now accept `asChild`
 - Added `loading` prop to `Button` (shows a `Spinner`, sets `aria-busy`, blocks clicks)
 - Added `fieldId` prop to `FormItem`
 - Added `readOnly` prop to `Checkbox`, `Switch`, `RadioGroup` and `SelectTrigger`; `Switch` now has `aria-invalid` styles
 - Added `hidePreviousOnFirstStep` prop to `StepperFooter`
 - Added `asChild` to `AlertTitle` and `CardTitle` so the heading level can be chosen (`CardTitle` stays an `h3` by default)
-- Added docs pages for `alert-dialog`, `aspect-ratio`, `carousel`, `chart`, `command`, `context-menu`, `error-summary`, `fieldset`, `popover`, `resizable`, `scroll-area`, `sheet`, `skip-link`, `sonner`, `spinner`, `tag`, `toggle` and `toggle-group`; rewrote the other component pages to a common structure (when to use, accessibility, keyboard, related)
+- Added docs pages for `aspect-ratio`, `carousel`, `chart`, `command`, `context-menu`, `error-summary`, `fieldset`, `popover`, `resizable`, `scroll-area`, `sheet`, `sonner`, `spinner`, `tag`, `toggle` and `toggle-group`; rewrote the other component pages to a common structure (when to use, accessibility, keyboard, related)
 - Reduced motion: `Button`, `Skeleton`, `Spinner` and the `Card` translate animation respect `prefers-reduced-motion`
 - Visual: `Input` and `Textarea` show read-only styles
 - Label strings: `Pagination` and `Breadcrumb` now announce screen reader labels ("Pagination", "Previous page", "Next page", "Breadcrumb"); tests that query by these labels may need updating
 - `FeedbackForm`: the recommendations `Textarea` now has an associated label, and the Yes/No buttons are announced as a group with pressed state; props and the submitted payload are unchanged
 - Visual: `--text-muted` is one step lighter (default dark, eLTER light, EOSC light) so secondary text reads as a lower level than body text; still at least 5:1 on every surface
-- Updated the AI agents manual with the new components, props, SkipLink in the page layouts and heading-level guidance
+- Updated the AI agents manual with the new components, props, skip-link guidance in the page layouts and heading-level guidance
 
 ## v0.3.0
 

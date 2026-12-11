@@ -540,11 +540,11 @@ import { Sidebar, SidebarHeader, SidebarContent } from "@e-infra/design-system";
 ### Handled by the component
 
 - Renders a native `header` element, which is a banner landmark when it is a direct child of `body`.
-- Sticky positioning keeps the bar reachable. It sits at `z-50`, so overlays and the [Skip Link](/docs/components/primitives/skip-link) (`z-[60]`) stay above it.
+- Sticky positioning keeps the bar reachable. It sits at `z-50`, so overlays stay above it.
 
 ### Your responsibility
 
-- Put a [Skip Link](/docs/components/primitives/skip-link) before the header as the first focusable element, and give your `<main>` an `id` and `tabIndex={-1}` (WCAG 2.4.1).
+- Put a skip link (an `<a href="#main">`) before the header as the first focusable element, and give your `<main>` an `id` and `tabIndex={-1}` (WCAG 2.4.1).
 - Wrap navigation in `nav` or use `NavigationMenu`, and give each navigation landmark a distinct `aria-label` when a page has more than one, for example "Main" and "Account".
 - Give icon-only buttons an accessible name, such as `aria-label="Notifications"`.
 - Give logo images meaningful `alt` text, and make the logo a link to the home page with its own label (WCAG 1.1.1, 2.4.4).
@@ -556,6 +556,6 @@ Header adds no key handling of its own. Tab order follows the DOM order: left se
 
 ## Related
 
-[Skip Link](/docs/components/primitives/skip-link), [Sidebar](/docs/components/layout/sidebar), [Footer](/docs/components/layout/footer) and [Navigation Menu](/docs/components/primitives/navigation-menu).
+[Sidebar](/docs/components/layout/sidebar), [Footer](/docs/components/layout/footer) and [Navigation Menu](/docs/components/primitives/navigation-menu).
 
 Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/skip-link/accessibility

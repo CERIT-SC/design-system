@@ -35,7 +35,6 @@ export * from "./primitives/select";
 export * from "./primitives/separator";
 export * from "./primitives/sheet";
 export * from "./primitives/skeleton";
-export * from "./primitives/skip-link";
 export * from "./primitives/slider";
 export * from "./primitives/sonner";
 export * from "./primitives/spinner";

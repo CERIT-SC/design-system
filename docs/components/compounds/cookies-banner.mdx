@@ -109,7 +109,7 @@ There are no visual variants. The three actions are `Reject`, `Only Functional` 
 ### Your responsibility
 
 - The banner renders a plain `div`. Pass `role="region"` and `aria-label="Cookie consent"` through props so it is a named landmark.
-- Place it in the DOM so the [Skip Link](/docs/components/primitives/skip-link) comes after it. The banner is fixed at the bottom but should be early in DOM order so keyboard users meet it first.
+- The banner is fixed at the bottom but should be early in DOM order so keyboard users meet it first. If the page has a skip link, place the banner after it.
 - Make sure it does not hide focused content at 400 percent zoom (WCAG 1.4.10, 2.4.11).
 - Remember the choice and do not show the banner again after a decision.
 
@@ -122,4 +122,4 @@ There are no visual variants. The three actions are `Reject`, `Only Functional` 
 
 ## Related
 
-[Skip Link](/docs/components/primitives/skip-link), [Button](/docs/components/primitives/button) and [Alert](/docs/components/primitives/alert).
+[Button](/docs/components/primitives/button) and [Alert](/docs/components/primitives/alert).
