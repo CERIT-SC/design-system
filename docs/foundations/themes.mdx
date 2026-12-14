@@ -147,12 +147,87 @@ Each color family includes a 50-950 shade ramp for styling:
 <div className="text-primary-900">Near-black</div>
 ```
 
+## Color scales and data-color
+
+`setup.css` imports a generated `color-scales.css`. It declares raw
+Designsystemet-style scales for 8 colours: `neutral`, `primary`, `secondary`,
+`tertiary`, `info`, `success`, `warning` and `error`. Every scale has 16 steps,
+named `--{color}-{step}`, for example `--primary-text-subtle`. The steps hold
+the same WCAG luminance for every colour, so a given step has comparable
+contrast whatever the hue. Light and dark values come from `:root` and `.dark`.
+
+| # | Step | Use |
+|---|------|-----|
+| 1-2 | `background-default`, `background-tinted` | Page backgrounds |
+| 3-6 | `surface-default`, `surface-tinted`, `surface-hover`, `surface-active` | Cards, hover and pressed surfaces |
+| 7-9 | `border-subtle`, `border-default`, `border-strong` | Borders |
+| 10-11 | `text-subtle`, `text-default` | Text on steps 1-6 |
+| 12-14 | `base-default`, `base-hover`, `base-active` | Brand fill and its states |
+| 15-16 | `base-contrast-subtle`, `base-contrast-default` | Content on a base fill |
+
+Set `data-color` on any element to re-point seven semantic tokens at that
+colour's scale. The same remap works in light and dark mode.
+
+| Token | Step of the chosen colour |
+|-------|---------------------------|
+| `--primary` | `base-default` |
+| `--primary-foreground` | `base-contrast-default` |
+| `--control` | `text-subtle` |
+| `--control-foreground` | `background-default` |
+| `--link` | `text-subtle` |
+| `--border-focus` | `text-default` |
+| `--text-heading` | `text-default` |
+
+```tsx
+<div data-color="success">
+  <Button>Saved</Button>
+  <a href="/log" className="text-link">Open the log</a>
+</div>
+```
+
+Generated themes include the scales of `neutral`, `primary`, `secondary` and
+`tertiary`; the status colours come from `color-scales.css`.
+
+Known limits:
+
+- A descendant that has its own `.dark` class or `data-theme` but no
+  `data-color` sets those seven tokens again and returns to the default colour.
+  Put `data-color` on that same element.
+- Under `data-theme="eosc"` and `data-theme="elter"` the raw scales are still
+  the e-INFRA ones, so `data-color` shows e-INFRA colours there. Use
+  `data-color` with the default theme or a generated theme.
+
 ## Custom Colours
 
-The design system has no theme generator. To use your own brand colours, copy
-the template below into your app's CSS, load it **after** `setup.css`, replace
-the hex values, and set `data-theme="mybrand"` on `<html>`. Any token you leave
-out falls back to the default e-INFRA CZ theme.
+Generate a full custom theme from your brand colours with the
+[Theme Generator](/docs/foundations/theme-generator) or the CLI in a clone of
+this repository (`bun run generate:theme -- --name mybrand --primary "#6d28d9"`).
+Both produce static CSS with a `[data-theme="mybrand"]` block and a dark block.
+Every colour pair is checked against WCAG 2.2 AA and adjusted where it
+fails. Load the CSS **after** `setup.css` and set `data-theme="mybrand"` on
+`<html>`. The dark block applies when `.dark` is on the same element, an
+ancestor or a descendant. Loaded before `setup.css`, light mode shows the
+default theme.
+
+```css
+/* app/globals.css */
+@import "tailwindcss";
+@import "@e-infra/design-system/setup.css";
+@source "../node_modules/@e-infra/design-system/dist";
+@import "./mybrand.css";
+```
+
+For designers, both can also export the palette as JSON for Figma variables, one file per mode
+plus a theme-independent foundations file (`--figma-dir` in the CLI). In Figma,
+right-click a mode in the Variables panel and choose Import mode. Generic W3C
+design tokens (DTCG) are available with `--tokens-dir`.
+
+### Manual override
+
+To write the tokens by hand instead, copy the template below into your app's
+CSS, load it **after** `setup.css`, replace the hex values, and set
+`data-theme="mybrand"` on `<html>`. Any token you leave out falls back to the
+default e-INFRA CZ theme.
 
 ```css
 /* mybrand.css — load after '@e-infra/design-system/setup.css'.
