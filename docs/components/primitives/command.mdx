@@ -1,0 +1,173 @@
+# Command
+
+Command is a searchable list. Use it as a combobox (pick one value from a long list) or as a command palette in a dialog.
+
+<ComponentPreview>
+  <Command className="w-72 rounded-md border border-border">
+    <CommandInput placeholder="Search projects" aria-label="Search projects" />
+    <CommandList>
+      <CommandEmpty>No results</CommandEmpty>
+      <CommandGroup heading="Projects">
+        <CommandItem>Genomics pipeline</CommandItem>
+        <CommandItem>Climate archive</CommandItem>
+        <CommandItem>Language corpus</CommandItem>
+      </CommandGroup>
+    </CommandList>
+  </Command>
+</ComponentPreview>
+
+## When to use
+
+- The list is long (roughly 10 or more options) and the user knows part of the name.
+- The user needs to jump to an action or page from anywhere (command palette).
+
+## When not to use
+
+- Short lists. Use a [Select](/docs/components/primitives/select), [Radio Group](/docs/components/primitives/radio-group) or [Checkbox](/docs/components/primitives/checkbox).
+- Free text with optional suggestions. Use an [Input](/docs/components/primitives/input); Command only picks from the given items.
+- Global site search with results pages. Use [Searchbar](/docs/components/compounds/searchbar).
+
+## Usage
+
+```tsx
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+} from "@e-infra/design-system";
+
+<Command>
+  <CommandInput placeholder="Search" aria-label="Search" />
+  <CommandList>
+    <CommandEmpty>No results</CommandEmpty>
+    <CommandGroup heading="Projects">
+      <CommandItem onSelect={() => choose("genomics")}>
+        Genomics pipeline
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>;
+```
+
+### Combobox recipe
+
+Put Command inside a [Popover](/docs/components/primitives/popover) opened by a Button. Keep the chosen value in state, show it on the Button, and close the Popover in `onSelect`. Add a visible [Label](/docs/components/primitives/label) that describes the information being chosen ("Project", not "Select").
+
+```tsx
+<Label htmlFor="project">Project</Label>
+<Popover open={open} onOpenChange={setOpen}>
+  <PopoverTrigger asChild>
+    <Button id="project" variant="outline" role="combobox" aria-expanded={open}>
+      {value ?? "Choose a project"}
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-72 p-0">
+    <Command>
+      <CommandInput placeholder="Search projects" aria-label="Search projects" />
+      <CommandList>
+        <CommandEmpty>No results</CommandEmpty>
+        <CommandGroup>
+          {projects.map((p) => (
+            <CommandItem
+              key={p}
+              value={p}
+              onSelect={() => { setValue(p); setOpen(false); }}
+            >
+              {p}
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  </PopoverContent>
+</Popover>
+```
+
+### Command palette
+
+`CommandDialog` wraps Command in a [Dialog](/docs/components/primitives/dialog). Open it from a shortcut such as `Ctrl+K` and also from a visible button, since shortcuts are not discoverable. Set `title` and `description`; they are announced but visually hidden.
+
+## Variants and states
+
+| Part                        | Purpose                                |
+| --------------------------- | -------------------------------------- |
+| `CommandInput`              | Filters items as the user types        |
+| `CommandGroup`              | Groups items under a `heading`         |
+| `CommandEmpty`              | Shown when nothing matches             |
+| `CommandSeparator`          | Divides groups                         |
+| `CommandShortcut`           | Right-aligned shortcut hint on an item |
+| `disabled` on `CommandItem` | Item is dimmed and cannot be chosen    |
+
+Loading and read-only states are not built in. For async results, render a loading item yourself and keep `CommandEmpty` for real empty results.
+
+## Content
+
+- Empty text: "No results". Add a next step if there is one ("No results. Try a shorter search.").
+- Item labels are short, in sentence case, and start with the distinguishing word so they are scannable.
+- The input placeholder describes what can be searched; it does not replace the accessible name.
+
+## Accessibility
+
+### Handled by the component
+
+- `cmdk` provides the list semantics (`role="listbox"`, options with `aria-selected`) and keeps focus in the input while arrow keys move the active option.
+- Filtering and selection are keyboard operable. `CommandDialog` inherits the Dialog focus trap and Escape handling.
+
+### Your responsibility
+
+- Give the input an accessible name (`aria-label` or a Label) (WCAG 4.1.2, 3.3.2).
+- For the combobox recipe, set `role="combobox"` and `aria-expanded` on the trigger, and label it visibly.
+- Show the selected value in the trigger so it persists after closing.
+- Keep a non-shortcut way to open the palette.
+
+### Keyboard
+
+| Key                     | Action                      |
+| ----------------------- | --------------------------- |
+| Type                    | Filter the items            |
+| `ArrowDown` / `ArrowUp` | Move the active item        |
+| `Home` / `End`          | First / last item           |
+| `Enter`                 | Choose the active item      |
+| `Escape`                | Close the popover or dialog |
+
+Check the final behaviour in Storybook, since it comes from `cmdk`.
+
+## Props
+
+### Command
+
+| Prop                  | Type              | Default  | Description                           |
+| --------------------- | ----------------- | -------- | ------------------------------------- |
+| value / onValueChange | string / function | -        | Controlled active item                |
+| filter                | function          | built-in | Custom match scoring                  |
+| shouldFilter          | boolean           | `true`   | Set `false` for server-side filtering |
+| className             | string            | -        | Additional CSS classes                |
+
+### CommandDialog
+
+| Prop                | Type               | Default                          | Description               |
+| ------------------- | ------------------ | -------------------------------- | ------------------------- |
+| open / onOpenChange | boolean / function | -                                | Dialog state              |
+| title               | string             | `Command Palette`                | Hidden dialog title       |
+| description         | string             | `Search for a command to run...` | Hidden dialog description |
+| showCloseButton     | boolean            | `true`                           | Show the close button     |
+
+### CommandItem
+
+| Prop     | Type                      | Default      | Description              |
+| -------- | ------------------------- | ------------ | ------------------------ |
+| value    | string                    | text content | Value used for filtering |
+| onSelect | `(value: string) => void` | -            | Fires when chosen        |
+| disabled | boolean                   | `false`      | Disable the item         |
+
+## Related
+
+- [Popover](/docs/components/primitives/popover): host for the combobox.
+- [Select](/docs/components/primitives/select): short lists.
+- [Dialog](/docs/components/primitives/dialog): host for the command palette.
+- [Searchbar](/docs/components/compounds/searchbar): site search.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/suggestion/overview and https://designsystemet.no/en/components/docs/suggestion/accessibility

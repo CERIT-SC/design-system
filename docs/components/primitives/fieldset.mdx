@@ -1,0 +1,126 @@
+# Fieldset
+
+Fieldset groups related form controls under one legend, so assistive technology announces the question together with each option. It renders a native `<fieldset>` and `<legend>`.
+
+<ComponentPreview>
+  <Fieldset className="w-80">
+    <FieldsetLegend>Do you want email notifications?</FieldsetLegend>
+    <RadioGroup defaultValue="yes" className="flex gap-4">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="fieldset-yes" value="yes" />
+        <Label htmlFor="fieldset-yes">Yes</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="fieldset-no" value="no" />
+        <Label htmlFor="fieldset-no">No</Label>
+      </div>
+    </RadioGroup>
+  </Fieldset>
+</ComponentPreview>
+
+## When to use
+
+- Radio groups and checkbox groups. The legend is the question, the labels are the answers.
+- Related fields that share one purpose, such as the parts of an address or a date split into day, month and year.
+- Splitting a long form into titled sections.
+- A single checkbox when the legend names the decision and the label is the consent text.
+
+## When not to use
+
+- Grouping content that is not a form control. Use [Card](/docs/components/primitives/card) or plain layout.
+- A single text field. Use [Label](/docs/components/primitives/label) with [Input](/docs/components/primitives/input).
+- Fields with no shared purpose. Leave them ungrouped.
+
+## Usage
+
+```tsx
+import {
+  Fieldset,
+  FieldsetLegend,
+  FieldsetDescription,
+  FieldsetError,
+} from "@e-infra/design-system"
+
+<Fieldset>
+  <FieldsetLegend>Which topics interest you?</FieldsetLegend>
+  <FieldsetDescription>You can choose more than one.</FieldsetDescription>
+  {/* checkboxes with labels */}
+  <FieldsetError>Select at least one topic</FieldsetError>
+</Fieldset>
+```
+
+To use the question as a page or section heading, wrap the heading with `asChild`. The heading is rendered inside the legend, so screen readers announce it once:
+
+```tsx
+<FieldsetLegend asChild>
+  <h2>Contact details</h2>
+</FieldsetLegend>
+```
+
+## Variants and states
+
+| State | Support |
+|-------|---------|
+| Invalid | Render `FieldsetError`. One message covers the whole group. |
+| Disabled | Pass `disabled` to `Fieldset`. Native behaviour disables every control inside and dims the group. Avoid it where you can; explain why options are unavailable or remove them. |
+| Read-only | Not supported. Show the values as plain text. |
+| Loading | Not applicable. |
+
+## Content
+
+- State the question or the topic in the legend ("Where do you live?", "Personal details"). Do not repeat the legend text in the labels.
+- Put help text in `FieldsetDescription`. It is placed before the options. Keep it short.
+- Write the error so it starts with the keyword of the question ("Select at least one delivery option"). Show it once for the group.
+- Use "you" in questions and "I" in answer options and consent text.
+
+## Accessibility
+
+### Handled by the component
+
+- Native `<fieldset>` and `<legend>` semantics.
+- `aria-describedby` on the fieldset references `FieldsetDescription` and `FieldsetError` only while they are rendered, so no dangling ids.
+- `disabled` passes through to the native element.
+
+### Your responsibility
+
+- Every radio or checkbox group needs a legend (WCAG 1.3.1, 3.3.2).
+- Give each control inside its own visible label.
+- Mark individual controls `aria-invalid` when the group has an error, so the invalid state is not conveyed by colour alone (WCAG 1.4.1).
+- Link the group error from an [Error Summary](/docs/components/primitives/error-summary) after a submit attempt.
+
+### Keyboard
+
+| Key | Behaviour |
+|-----|-----------|
+| Tab | Moves between the controls inside. The fieldset itself is not focusable. |
+| Arrow keys | Move within a radio group (Radix behaviour). |
+| Space | Toggles the focused checkbox or selects the focused radio. |
+
+## Props
+
+### Fieldset
+
+Extends native `<fieldset>` props.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| disabled | `boolean` | `false` | Disables every control inside |
+| className | `string` | - | Extra classes |
+
+### FieldsetLegend
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| asChild | `boolean` | `false` | Places the single child (for example a heading) inside the legend |
+| className | `string` | - | Extra classes |
+
+### FieldsetDescription and FieldsetError
+
+Extend native `<p>` props. `FieldsetError` renders nothing when it has no children.
+
+## Related
+
+- [Radio Group](/docs/components/primitives/radio-group), [Checkbox](/docs/components/primitives/checkbox), [Label](/docs/components/primitives/label)
+- [Error Summary](/docs/components/primitives/error-summary)
+- [Form](/docs/components/primitives/form) for single fields with react-hook-form
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/fieldset/overview

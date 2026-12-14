@@ -6,6 +6,15 @@ Controls attached to a message: copy, regenerate, rate. They sit under the conte
   <MessageActionsPreview />
 </ComponentPreview>
 
+## When to use
+
+- For per-message actions such as copy, regenerate and rating.
+
+## When not to use
+
+- For page-level actions. Use [Button](/docs/components/primitives/button) in a toolbar.
+- For destructive actions without confirmation. Use [Alert Dialog](/docs/components/primitives/dialog#alertdialog).
+
 ## Plain-text replies
 
 An assistant reply usually reads better as plain prose than as a bubble: full width, no
@@ -162,6 +171,28 @@ screen reader.
 | variant     | Button variant | `ghost`        | Passed through to `Button`           |
 | size        | Button size    | `icon-sm`      | Passed through to `Button`           |
 
+## Accessibility
+
+### Handled by the component
+
+- On devices with a fine pointer the row is hidden until the message is hovered or contains focus, so keyboard users still reach it.
+- `MessageCopyButton` swaps its hidden label between the copy and copied text, which announces the result.
+
+### Your responsibility
+
+- Every icon-only control needs an accessible name. Pass `copyLabel` and `copiedLabel` in the page language and add a label to each extra button.
+- Keep a visible focus ring on custom controls (WCAG 2.4.7).
+- Announce non-copy results, such as "Response regenerated", through a live region (WCAG 4.1.3).
+
+### Keyboard
+
+| Key | Behaviour |
+| --- | --------- |
+| `Tab` | Reveals and focuses the controls |
+| `Enter` / `Space` | Activates the focused control |
+
 ## Related
 
 [Message](/docs/components/compounds/message) and [Bubble](/docs/components/primitives/bubble) build the turn. [Chat](/docs/components/compounds/chat) shows the plain-reply style in a full interface.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/button/accessibility

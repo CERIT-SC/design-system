@@ -3,24 +3,45 @@
 Dropdown menus provide a list of actions or options that appear when a trigger element is clicked.
 
 <ComponentPreview>
-<DropdownMenu>
-  <DropdownMenuTrigger asChild><Button variant="outline">Open menu</Button></DropdownMenuTrigger>
-  <DropdownMenuContent className="w-48">
-    <DropdownMenuLabel>My Account</DropdownMenuLabel>
-    <DropdownMenuSeparator />
-    <DropdownMenuItem>Profile</DropdownMenuItem>
-    <DropdownMenuItem>Settings</DropdownMenuItem>
-    <DropdownMenuItem>Billing</DropdownMenuItem>
-    <DropdownMenuSeparator />
-    <DropdownMenuItem>Log out</DropdownMenuItem>
-  </DropdownMenuContent>
-</DropdownMenu>
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <Button variant="outline">Open menu</Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent className="w-48">
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Settings</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem>Log out</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
 </ComponentPreview>
+
+## When to use
+
+- A short list of secondary actions or choices related to one object or area, opened from a trigger (row actions, account menu).
+- Grouping several low-priority actions behind one control to save space.
+
+## When not to use
+
+- The primary action of a page. Use a visible [Button](/docs/components/primitives/button).
+- A menu with a single item. Show that item directly.
+- Choosing one value in a form. Use [Select](/docs/components/primitives/select).
+- A menu opened by right click. Use [ContextMenu](/docs/components/primitives/context-menu).
+- Site navigation. Use [NavigationMenu](/docs/components/primitives/navigation-menu).
+- A group of always visible menu titles. Use [Menubar](/docs/components/primitives/menubar).
 
 ## Usage
 
 ```tsx
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@e-infra/design-system'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@e-infra/design-system";
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -31,39 +52,82 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
     <DropdownMenuItem>Settings</DropdownMenuItem>
     <DropdownMenuItem>Logout</DropdownMenuItem>
   </DropdownMenuContent>
-</DropdownMenu>
+</DropdownMenu>;
 ```
+
+## Variants and states
+
+- `DropdownMenuItem` has `variant="default"` and `variant="error"`; use the error variant only for destructive actions such as Delete, and place them last, after a separator.
+- Group related items with `DropdownMenuLabel` and `DropdownMenuSeparator`.
+- `DropdownMenuCheckboxItem` and `DropdownMenuRadioItem` hold a persistent choice; plain items run an action.
+- `disabled` on an item greys it out; prefer removing items users cannot use.
+- Submenus (`DropdownMenuSub`) exist but are discouraged: they are hard to operate with touch and tremor. Flatten the list or use groups instead.
+
+## Content
+
+- Item text is a verb phrase in sentence case ("Edit profile", "Delete project").
+- Keep the list short, ideally under seven items, and order it by frequency or logic.
+- A trigger that is only an icon needs an `aria-label`.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix provides `role="menu"` and `menuitem`, focus management, typeahead and closing on Escape.
+- Focus returns to the trigger when the menu closes.
+
+### Your responsibility
+
+- Give icon-only triggers an accessible name (WCAG 4.1.2).
+- Do not put form fields or rich content in a menu; use a [Popover](/docs/components/primitives/popover) or a dialog instead.
+- Ensure every action also has a path that does not depend on a hover.
+
+### Keyboard
+
+| Key                        | Action                                         |
+| -------------------------- | ---------------------------------------------- |
+| Enter / Space / Arrow down | Open the menu from the trigger                 |
+| Arrow up / down            | Move between items                             |
+| Typing a letter            | Jump to the matching item                      |
+| Enter / Space              | Activate the focused item                      |
+| Right / Left arrow         | Open or close a submenu                        |
+| Escape                     | Close the menu and return focus to the trigger |
 
 ## Components
 
-| Component | Description |
-|-----------|-------------|
-| `DropdownMenu` | Container component |
-| `DropdownMenuTrigger` | Element that opens the menu |
-| `DropdownMenuContent` | Menu items container |
-| `DropdownMenuItem` | Individual menu item |
-| `DropdownMenuSeparator` | Horizontal divider |
-| `DropdownMenuLabel` | Non-interactive label |
-| `DropdownMenuCheckboxItem` | Checkable menu item |
-| `DropdownMenuRadioGroup` | Radio group container |
-| `DropdownMenuRadioItem` | Radio menu item |
-| `DropdownMenuSub` | Submenu container |
-| `DropdownMenuSubTrigger` | Submenu trigger |
-| `DropdownMenuSubContent` | Submenu content |
+| Component                  | Description                 |
+| -------------------------- | --------------------------- |
+| `DropdownMenu`             | Container component         |
+| `DropdownMenuTrigger`      | Element that opens the menu |
+| `DropdownMenuContent`      | Menu items container        |
+| `DropdownMenuItem`         | Individual menu item        |
+| `DropdownMenuSeparator`    | Horizontal divider          |
+| `DropdownMenuLabel`        | Non-interactive label       |
+| `DropdownMenuCheckboxItem` | Checkable menu item         |
+| `DropdownMenuRadioGroup`   | Radio group container       |
+| `DropdownMenuRadioItem`    | Radio menu item             |
+| `DropdownMenuSub`          | Submenu container           |
+| `DropdownMenuSubTrigger`   | Submenu trigger             |
+| `DropdownMenuSubContent`   | Submenu content             |
 
 ## Props
 
 ### DropdownMenuTrigger
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| asChild | boolean | `false` | Render as child component |
-| ...props | React.HTMLAttributes | - | Native element props |
+| Prop     | Type                 | Default | Description               |
+| -------- | -------------------- | ------- | ------------------------- |
+| asChild  | boolean              | `false` | Render as child component |
+| ...props | React.HTMLAttributes | -       | Native element props      |
 
 ### DropdownMenuContent
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| side | `top` \| `bottom` \| `left` \| `right` | `bottom` | Side to position menu |
-| align | `start` \| `center` \| `end` | `center` | Alignment with trigger |
-| ...props | React.ComponentProps | - | Radix UI Content props |
+| Prop     | Type                                   | Default  | Description            |
+| -------- | -------------------------------------- | -------- | ---------------------- |
+| side     | `top` \| `bottom` \| `left` \| `right` | `bottom` | Side to position menu  |
+| align    | `start` \| `center` \| `end`           | `center` | Alignment with trigger |
+| ...props | React.ComponentProps                   | -        | Radix UI Content props |
+
+## Related
+
+- [ContextMenu](/docs/components/primitives/context-menu), [Menubar](/docs/components/primitives/menubar), [Select](/docs/components/primitives/select), [Popover](/docs/components/primitives/popover).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/dropdown/overview

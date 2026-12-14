@@ -371,3 +371,42 @@ export const WithCustomImageComponent: Story = {
     );
   },
 };
+
+export const CustomHeadingLevel: Story = {
+  render: () => (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle asChild>
+          <h2>Project overview</h2>
+        </CardTitle>
+        <CardDescription>Title rendered as a level 2 heading</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <P>Use asChild when the page outline needs a different level.</P>
+      </CardContent>
+    </Card>
+  ),
+};
+
+export const LinkCard: Story = {
+  render: () => (
+    <Card animation="translate" className="relative w-full max-w-sm">
+      <CardHeader>
+        <CardTitle asChild>
+          <h2>
+            <a
+              href="#storage-guide"
+              className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+            >
+              Storage guide
+            </a>
+          </h2>
+        </CardTitle>
+        <CardDescription>How to request and manage storage</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <P>The whole card is clickable through the title link.</P>
+      </CardContent>
+    </Card>
+  ),
+};

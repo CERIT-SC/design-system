@@ -1,0 +1,130 @@
+# Toggle Group
+
+A Toggle Group is a row of related toggles. Use it to switch a view or to turn filters on and off, with one or several options active.
+
+<ComponentPreview>
+  <div className="flex flex-col gap-4">
+    <ToggleGroup
+      type="single"
+      defaultValue="list"
+      variant="outline"
+      aria-label="View"
+    >
+      <ToggleGroupItem value="list">List</ToggleGroupItem>
+      <ToggleGroupItem value="grid">Grid</ToggleGroupItem>
+      <ToggleGroupItem value="table">Table</ToggleGroupItem>
+    </ToggleGroup>
+    <ToggleGroup
+      type="multiple"
+      defaultValue={["open"]}
+      variant="outline"
+      aria-label="Status filter"
+    >
+      <ToggleGroupItem value="open">Open</ToggleGroupItem>
+      <ToggleGroupItem value="closed">Closed</ToggleGroupItem>
+    </ToggleGroup>
+  </div>
+</ComponentPreview>
+
+## When to use
+
+- The user switches between views of the same content (list, grid, table), and the change happens at once.
+- The user narrows a list with a few filters that can be combined.
+- There are at least two options and they are short enough to sit in one row.
+
+## When not to use
+
+- Options belong to a form and are saved on submit. Use a [Radio Group](/docs/components/primitives/radio-group) or [Checkbox](/docs/components/primitives/checkbox) group.
+- The options switch between sections of content. Use [Tabs](/docs/components/primitives/tabs).
+- There is a single option. Use a [Toggle](/docs/components/primitives/toggle).
+- There are many options or long labels. Use a [Select](/docs/components/primitives/select).
+
+## Usage
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@e-infra/design-system";
+
+<ToggleGroup
+  type="single"
+  value={view}
+  onValueChange={setView}
+  aria-label="View"
+>
+  <ToggleGroupItem value="list">List</ToggleGroupItem>
+  <ToggleGroupItem value="grid">Grid</ToggleGroupItem>
+</ToggleGroup>;
+```
+
+## Variants and states
+
+| Prop     | Values                 | Intent                                                                  |
+| -------- | ---------------------- | ----------------------------------------------------------------------- |
+| type     | `single`, `multiple`   | One active option (view switch) or any number (filters)                 |
+| variant  | `default`, `outline`   | `outline` shows borders on the items                                    |
+| size     | `sm`, `default`, `lg`  | Set on the group, applies to every item                                 |
+| spacing  | number (spacing scale) | `0` joins items into one segmented control; larger values separate them |
+| disabled | boolean                | On the group or on a single item                                        |
+
+With `type="single"`, a pressed item can be pressed again to clear the value. If a view must always be selected, ignore empty values in `onValueChange`. Read-only and loading states are not supported.
+
+## Content
+
+- Labels are short (one or two words), in sentence case, and describe the result: "List", "Grid".
+- Icon-only items need an `aria-label` and a [Tooltip](/docs/components/primitives/tooltip).
+- Keep the group inside its container at 320 px wide and 400% zoom without wrapping or clipping (WCAG 1.4.10). Past about four items, switch to a Select.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix gives the group `role="group"` (or `role="radiogroup"` semantics for `single`) and each item `aria-pressed` or `aria-checked`.
+- Focus moves through the group with arrow keys (roving tabindex), so the group is a single tab stop.
+
+### Your responsibility
+
+- Always set `aria-label` (or `aria-labelledby`) on the group, so the purpose is announced (WCAG 1.3.1, 4.1.2).
+- Name every icon-only item.
+- When a selection changes the content, make sure the new content is reachable and, where it matters, announce it with a live region (WCAG 4.1.3).
+
+### Keyboard
+
+| Key               | Action                             |
+| ----------------- | ---------------------------------- |
+| `Tab`             | Move focus into / out of the group |
+| Arrow keys        | Move between items                 |
+| `Space` / `Enter` | Toggle the focused item            |
+| `Home` / `End`    | First / last item                  |
+
+Confirm the details in Storybook, since they come from Radix.
+
+## Props
+
+### ToggleGroup
+
+| Prop                 | Type                       | Default      | Description                                       |
+| -------------------- | -------------------------- | ------------ | ------------------------------------------------- |
+| type                 | `single` \| `multiple`     | -            | Required. Selection mode                          |
+| value / defaultValue | `string` or `string[]`     | -            | Controlled / initial value (array for `multiple`) |
+| onValueChange        | function                   | -            | Fires when the value changes                      |
+| variant              | `default` \| `outline`     | `default`    | Visual style for all items                        |
+| size                 | `default` \| `sm` \| `lg`  | `default`    | Size for all items                                |
+| spacing              | number                     | `0`          | Gap between items                                 |
+| disabled             | boolean                    | `false`      | Disable all items                                 |
+| orientation          | `horizontal` \| `vertical` | `horizontal` | Arrow key direction                               |
+| className            | string                     | -            | Additional CSS classes                            |
+
+### ToggleGroupItem
+
+| Prop      | Type    | Default | Description                 |
+| --------- | ------- | ------- | --------------------------- |
+| value     | string  | -       | Required. Value of the item |
+| disabled  | boolean | `false` | Disable this item           |
+| className | string  | -       | Additional CSS classes      |
+
+## Related
+
+- [Toggle](/docs/components/primitives/toggle): a single on/off button.
+- [Tabs](/docs/components/primitives/tabs): switch between sections of content.
+- [Radio Group](/docs/components/primitives/radio-group): one choice inside a form.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/toggle-group/overview and https://designsystemet.no/en/components/docs/toggle-group/accessibility

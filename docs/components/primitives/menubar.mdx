@@ -3,41 +3,60 @@
 Menubars provide a traditional application menu bar at the top of the screen.
 
 <ComponentPreview>
-<Menubar>
-  <MenubarMenu>
-    <MenubarTrigger>File</MenubarTrigger>
-    <MenubarContent>
-      <MenubarItem>New Tab</MenubarItem>
-      <MenubarItem>New Window</MenubarItem>
-      <MenubarSeparator />
-      <MenubarItem>Print</MenubarItem>
-    </MenubarContent>
-  </MenubarMenu>
-  <MenubarMenu>
-    <MenubarTrigger>Edit</MenubarTrigger>
-    <MenubarContent>
-      <MenubarItem>Undo</MenubarItem>
-      <MenubarItem>Redo</MenubarItem>
-      <MenubarSeparator />
-      <MenubarItem>Cut</MenubarItem>
-      <MenubarItem>Copy</MenubarItem>
-      <MenubarItem>Paste</MenubarItem>
-    </MenubarContent>
-  </MenubarMenu>
-  <MenubarMenu>
-    <MenubarTrigger>View</MenubarTrigger>
-    <MenubarContent>
-      <MenubarItem>Zoom In</MenubarItem>
-      <MenubarItem>Zoom Out</MenubarItem>
-    </MenubarContent>
-  </MenubarMenu>
-</Menubar>
+  <Menubar>
+    <MenubarMenu>
+      <MenubarTrigger>File</MenubarTrigger>
+      <MenubarContent>
+        <MenubarItem>New Tab</MenubarItem>
+        <MenubarItem>New Window</MenubarItem>
+        <MenubarSeparator />
+        <MenubarItem>Print</MenubarItem>
+      </MenubarContent>
+    </MenubarMenu>
+    <MenubarMenu>
+      <MenubarTrigger>Edit</MenubarTrigger>
+      <MenubarContent>
+        <MenubarItem>Undo</MenubarItem>
+        <MenubarItem>Redo</MenubarItem>
+        <MenubarSeparator />
+        <MenubarItem>Cut</MenubarItem>
+        <MenubarItem>Copy</MenubarItem>
+        <MenubarItem>Paste</MenubarItem>
+      </MenubarContent>
+    </MenubarMenu>
+    <MenubarMenu>
+      <MenubarTrigger>View</MenubarTrigger>
+      <MenubarContent>
+        <MenubarItem>Zoom In</MenubarItem>
+        <MenubarItem>Zoom Out</MenubarItem>
+      </MenubarContent>
+    </MenubarMenu>
+  </Menubar>
 </ComponentPreview>
+
+## When to use
+
+- Desktop-style applications with a fixed set of top-level menus (File, Edit, View) and many commands.
+- Tools where users expect to move between menus with the keyboard.
+
+## When not to use
+
+- Website navigation. Use [NavigationMenu](/docs/components/primitives/navigation-menu).
+- One list of actions. Use [DropdownMenu](/docs/components/primitives/dropdown).
+- Mobile-first layouts; a menu bar takes horizontal space that small screens lack.
 
 ## Usage
 
 ```tsx
-import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator, MenubarLabel } from '@e-infra/design-system'
+import {
+  Menubar,
+  MenubarMenu,
+  MenubarTrigger,
+  MenubarContent,
+  MenubarItem,
+  MenubarSeparator,
+  MenubarLabel,
+} from "@e-infra/design-system";
 
 <Menubar>
   <MenubarMenu>
@@ -49,44 +68,82 @@ import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, Menu
       <MenubarItem>Exit</MenubarItem>
     </MenubarContent>
   </MenubarMenu>
-</Menubar>
+</Menubar>;
 ```
+
+## Variants and states
+
+- Items can be plain, checkbox, radio, or open a submenu; `disabled` greys an item out.
+- Shortcuts are shown with `MenubarShortcut`; they are labels only, so wire the real shortcut handlers yourself.
+- Invalid, read-only and loading states are not supported.
+
+## Content
+
+- Menu titles are single nouns ("File", "View"); items are verb phrases in sentence case.
+- Keep the same menu order across screens of your app.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix provides `role="menubar"`, `menu` and `menuitem`, roving focus and typeahead.
+- Focus returns to the trigger on close.
+
+### Your responsibility
+
+- Every command must also be reachable another way if the menu bar is hidden at small widths (WCAG 1.4.10).
+- Shortcut text is not announced as a shortcut unless you wire it up; do not rely on it as the only access path.
+
+### Keyboard
+
+| Key                        | Action                                 |
+| -------------------------- | -------------------------------------- |
+| Tab                        | Move focus into or out of the menu bar |
+| Left / Right arrow         | Move between top-level menus           |
+| Enter / Space / Arrow down | Open the focused menu                  |
+| Arrow up / down            | Move between items                     |
+| Escape                     | Close the open menu                    |
 
 ## Components
 
-| Component | Description |
-|-----------|-------------|
-| `Menubar` | Root container |
-| `MenubarMenu` | Menu container |
-| `MenubarTrigger` | Menu trigger button |
-| `MenubarContent` | Menu content |
-| `MenubarItem` | Menu item |
-| `MenubarCheckboxItem` | Checkable item |
-| `MenubarRadioItem` | Radio item |
-| `MenubarLabel` | Non-interactive label |
-| `MenubarSeparator` | Horizontal divider |
-| `MenubarShortcut` | Keyboard shortcut |
-| `MenubarGroup` | Item group |
-| `MenubarPortal` | Portal wrapper |
-| `MenubarSub` | Submenu container |
-| `MenubarSubTrigger` | Submenu trigger |
-| `MenubarSubContent` | Submenu content |
+| Component             | Description           |
+| --------------------- | --------------------- |
+| `Menubar`             | Root container        |
+| `MenubarMenu`         | Menu container        |
+| `MenubarTrigger`      | Menu trigger button   |
+| `MenubarContent`      | Menu content          |
+| `MenubarItem`         | Menu item             |
+| `MenubarCheckboxItem` | Checkable item        |
+| `MenubarRadioItem`    | Radio item            |
+| `MenubarLabel`        | Non-interactive label |
+| `MenubarSeparator`    | Horizontal divider    |
+| `MenubarShortcut`     | Keyboard shortcut     |
+| `MenubarGroup`        | Item group            |
+| `MenubarPortal`       | Portal wrapper        |
+| `MenubarSub`          | Submenu container     |
+| `MenubarSubTrigger`   | Submenu trigger       |
+| `MenubarSubContent`   | Submenu content       |
 
 ## Props
 
 ### MenubarTrigger
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Radix UI Trigger props |
+| Prop      | Type                 | Default | Description            |
+| --------- | -------------------- | ------- | ---------------------- |
+| className | string               | -       | Additional CSS classes |
+| ...props  | React.ComponentProps | -       | Radix UI Trigger props |
 
 ### MenubarContent
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| align | `start` \| `center` \| `end` | `start` | Horizontal alignment |
-| alignOffset | number | `-4` | Alignment offset |
-| sideOffset | number | `8` | Vertical offset |
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Radix UI Content props |
+| Prop        | Type                         | Default | Description            |
+| ----------- | ---------------------------- | ------- | ---------------------- |
+| align       | `start` \| `center` \| `end` | `start` | Horizontal alignment   |
+| alignOffset | number                       | `-4`    | Alignment offset       |
+| sideOffset  | number                       | `8`     | Vertical offset        |
+| className   | string                       | -       | Additional CSS classes |
+| ...props    | React.ComponentProps         | -       | Radix UI Content props |
+
+## Related
+
+- [DropdownMenu](/docs/components/primitives/dropdown), [ContextMenu](/docs/components/primitives/context-menu), [NavigationMenu](/docs/components/primitives/navigation-menu).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/dropdown/overview

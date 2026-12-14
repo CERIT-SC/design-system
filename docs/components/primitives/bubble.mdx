@@ -13,6 +13,16 @@ Bubbles wrap a single piece of conversational content. Pair them with [Message](
   </div>
 </ComponentPreview>
 
+## When to use
+
+- Use a bubble for one message in a conversation, such as chat or an assistant reply.
+- Use `align="end"` for the current user's messages and `align="start"` for the others.
+
+## When not to use
+
+- Do not use a bubble as a general callout. Use [Alert](/docs/components/primitives/alert) for notices.
+- Do not use it for a label or count. Use [Badge](/docs/components/primitives/badge).
+
 ## Usage
 
 ```tsx
@@ -113,6 +123,30 @@ Use `asChild` on `BubbleContent` to render a button or link. Hover and focus sty
     </Bubble>
   </BubbleGroup>
 </ComponentPreview>
+
+## Content
+
+- Write the message text in `BubbleContent` as normal prose. Do not truncate it.
+- Keep reactions short, an emoji and a count.
+- Use `error` only for a message that failed, and say what to do next.
+
+## Accessibility
+
+### Handled by the component
+
+- Renders plain `div` elements, so the text is read in order.
+- Interactive bubbles keep native button or link behaviour with a visible focus style when you use `asChild`.
+
+### Your responsibility
+
+- Do not rely on colour or side to show who is speaking. Add the sender name in text, for example through [Message](/docs/components/compounds/message).
+- For a live conversation, put the list in a region with `role="log"` so new messages are announced.
+- Give each emoji in `BubbleReactions` a text label, for example `aria-label="2 celebration reactions"`.
+
+## Related
+
+- [Message](/docs/components/compounds/message) for the row around a bubble
+- [Avatar](/docs/components/primitives/avatar) to identify the sender
 
 ## Components
 

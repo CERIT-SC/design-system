@@ -1,0 +1,95 @@
+# Toggle
+
+A Toggle is a button that switches one option on or off and stays pressed while it is on.
+
+<ComponentPreview>
+  <div className="flex flex-wrap gap-4 items-center">
+    <Toggle variant="outline">Show grid</Toggle>
+    <Toggle variant="outline" defaultPressed>
+      Show labels
+    </Toggle>
+    <Toggle variant="outline" disabled>
+      Show notes
+    </Toggle>
+  </div>
+</ComponentPreview>
+
+## When to use
+
+- An option changes what the user sees right away, such as showing a grid or pinning a column.
+- The control sits in a toolbar or filter bar and its on/off state must stay visible.
+
+## When not to use
+
+- The choice is saved with a form submit. Use a [Switch](/docs/components/primitives/switch) or a [Checkbox](/docs/components/primitives/checkbox).
+- The user picks one of several options. Use a [Toggle Group](/docs/components/primitives/toggle-group) or [Radio Group](/docs/components/primitives/radio-group).
+- The button runs an action once. Use a [Button](/docs/components/primitives/button).
+
+## Usage
+
+```tsx
+import { Toggle } from "@e-infra/design-system";
+
+<Toggle variant="outline" pressed={showGrid} onPressedChange={setShowGrid}>
+  Show grid
+</Toggle>;
+```
+
+## Variants and states
+
+| Prop                     | Values                | Notes                                                             |
+| ------------------------ | --------------------- | ----------------------------------------------------------------- |
+| variant                  | `default`, `outline`  | `outline` has a visible border and is easier to spot as a control |
+| size                     | `sm`, `default`, `lg` | Keep one size per toolbar                                         |
+| pressed / defaultPressed | boolean               | Controlled / uncontrolled state                                   |
+| disabled                 | boolean               | Not focusable and dimmed                                          |
+
+Invalid styling follows `aria-invalid`. Read-only and loading states are not supported.
+
+## Content
+
+- Use a short noun or verb phrase that stays the same in both states ("Show grid", not "Hide grid" when pressed). The pressed state already communicates the change.
+- Icon-only toggles need `aria-label`, and a [Tooltip](/docs/components/primitives/tooltip) so sighted users get the same name.
+- Keep the control from wrapping or clipping at 320 px wide and at 400% zoom (WCAG 1.4.10).
+
+## Accessibility
+
+### Handled by the component
+
+- Radix renders a `button` with `aria-pressed` reflecting the state, and a `data-state` attribute used for styling.
+- Disabled toggles are removed from the tab order.
+
+### Your responsibility
+
+- Give every toggle an accessible name, especially icon-only ones (WCAG 4.1.2).
+- Do not change the label when the state changes; screen readers would announce both the new name and the new state.
+- The pressed style must not be the only cue. The outline variant plus the label wording helps (WCAG 1.4.1).
+
+### Keyboard
+
+| Key               | Action                   |
+| ----------------- | ------------------------ |
+| `Tab`             | Move focus to the toggle |
+| `Space` / `Enter` | Switch the state         |
+
+## Props
+
+| Prop            | Type                         | Default   | Description                     |
+| --------------- | ---------------------------- | --------- | ------------------------------- |
+| variant         | `default` \| `outline`       | `default` | Visual style                    |
+| size            | `default` \| `sm` \| `lg`    | `default` | Height and padding              |
+| pressed         | boolean                      | -         | Controlled state                |
+| defaultPressed  | boolean                      | `false`   | Initial state when uncontrolled |
+| onPressedChange | `(pressed: boolean) => void` | -         | Fires when the state changes    |
+| disabled        | boolean                      | `false`   | Disable the toggle              |
+| className       | string                       | -         | Additional CSS classes          |
+
+`toggleVariants` is exported for styling other elements like a toggle.
+
+## Related
+
+- [Toggle Group](/docs/components/primitives/toggle-group): several related toggles.
+- [Switch](/docs/components/primitives/switch): on/off setting inside a form.
+- [Tooltip](/docs/components/primitives/tooltip): names for icon-only toggles.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/toggle-group/overview

@@ -33,7 +33,7 @@
 
  /* Text */
   --text: #091013; /* --base-950 */
-  --text-muted: #3A5860; /* --base-600 */
+  --text-muted: #436067; /* between --base-600 and --base-300; 5.07:1 on surface-raised */
   --text-heading: #005B67; /* --primary-700 — 600 was 4.18:1 on surface-raised */
 
   /* Brand — EOSC primary colors */

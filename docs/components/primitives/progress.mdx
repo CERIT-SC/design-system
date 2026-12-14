@@ -1,15 +1,25 @@
 # Progress
 
-Progress indicators show how far a task has progressed, providing visual feedback to users about ongoing processes.
+A progress bar shows how much of a task with a known size is done, such as an upload or an import.
 
 <ComponentPreview>
-<div className="flex flex-col gap-4 w-full">
-  <Progress value={25} aria-label="Upload progress" />
-  <Progress value={50} aria-label="Upload progress" />
-  <Progress value={75} aria-label="Upload progress" />
-  <Progress value={100} aria-label="Upload progress" />
-</div>
+  <div className="flex flex-col gap-4 w-full">
+    <Progress value={25} aria-label="Upload progress" />
+    <Progress value={50} aria-label="Upload progress" />
+    <Progress value={75} aria-label="Upload progress" />
+    <Progress value={100} aria-label="Upload progress" />
+  </div>
 </ComponentPreview>
+
+## When to use
+
+- Work with a measurable end: uploads, imports, multi-part exports.
+
+## When not to use
+
+- Unknown duration. Use [Spinner](/docs/components/primitives/spinner).
+- Placeholder content while loading. Use [Skeleton](/docs/components/primitives/skeleton).
+- Steps in a flow that the user moves through. Use [Stepper](/docs/components/primitives/stepper).
 
 ## Usage
 
@@ -22,20 +32,52 @@ import { Progress } from '@e-infra/design-system'
 
 ## Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| value | number | - | Current progress value (0-100) |
-| max | number | `100` | Maximum value for progress calculation |
-| aria-label | string | - | Accessible name for the progress bar (required unless `aria-labelledby` is set) |
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Radix UI Progress props |
+| Prop       | Type                 | Default | Description                                                                     |
+| ---------- | -------------------- | ------- | ------------------------------------------------------------------------------- |
+| value      | number               | -       | Current progress value (0-100)                                                  |
+| max        | number               | `100`   | Maximum value for progress calculation                                          |
+| aria-label | string               | -       | Accessible name for the progress bar (required unless `aria-labelledby` is set) |
+| className  | string               | -       | Additional CSS classes                                                          |
+| ...props   | React.ComponentProps | -       | Radix UI Progress props                                                         |
 
 ## Examples
 
-| Value | Visual |
-|-------|--------|
-| 0% | Empty progress bar |
-| 25% | Quarter filled |
-| 50% | Half filled |
-| 75% | Three-quarters filled |
-| 100% | Fully filled |
+| Value | Visual                |
+| ----- | --------------------- |
+| 0%    | Empty progress bar    |
+| 25%   | Quarter filled        |
+| 50%   | Half filled           |
+| 75%   | Three-quarters filled |
+| 100%  | Fully filled          |
+
+## Variants and states
+
+- One look only. The filled part follows `value` of `max`.
+- Without `value`, Radix treats the bar as indeterminate, but this component styles only the determinate case. For unknown duration use Spinner.
+- Invalid, read-only and disabled states are not supported.
+
+## Content
+
+- Name what is progressing: "Upload progress", "Import of 120 records".
+- Show the percentage or a count as visible text next to the bar when the number matters. The bar alone is hard to read exactly.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix renders `role="progressbar"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.
+
+### Your responsibility
+
+- An accessible name is required: `aria-label` or `aria-labelledby` (WCAG 4.1.2).
+- Do not announce every change. Updating a live region on each percent is noisy. Announce milestones and completion instead (WCAG 4.1.3).
+- Do not rely on colour or fill length alone. Add visible text with the value (WCAG 1.4.1).
+
+### Keyboard
+
+Not interactive. It is never focusable.
+
+## Related
+
+- [Spinner](/docs/components/primitives/spinner), [Skeleton](/docs/components/primitives/skeleton), [Stepper](/docs/components/primitives/stepper).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/spinner/overview

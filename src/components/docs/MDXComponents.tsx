@@ -41,8 +41,13 @@ import ThemeColorsPreview from "./foundations/ThemeColorsPreview";
 // inline in .mdx. Previews that need callbacks live in a "use client" wrapper
 // here and are used as a single self-contained tag inside <ComponentPreview>.
 // Icons used inside MDX previews must be registered here too.
-import { ChevronDown as ChevronDownIcon } from "lucide-react";
+import {
+  ChevronDown as ChevronDownIcon,
+  CircleCheck,
+  CircleX,
+} from "lucide-react";
 
+import ButtonLoadingPreview from "./previews/ButtonLoadingPreview";
 import ChatPreview from "./previews/ChatPreview";
 import CookiesBannerPreview from "./previews/CookiesBannerPreview";
 import FeedbackFormPreview from "./previews/FeedbackFormPreview";
@@ -62,9 +67,43 @@ export const mdxComponents: MDXComponents = {
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1 className={cn(docsTypography.h1, className)} {...props} />
   ),
-  h2: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h2 className={cn(docsTypography.h2, className)} {...props} />
-  ),
+  h2: ({
+    className,
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLHeadingElement>) => {
+    const guidance =
+      children === "When to use"
+        ? "do"
+        : children === "When not to use"
+          ? "dont"
+          : null;
+    if (!guidance) {
+      return (
+        <h2 className={cn(docsTypography.h2, className)} {...props}>
+          {children}
+        </h2>
+      );
+    }
+    const Icon = guidance === "do" ? CircleCheck : CircleX;
+    return (
+      <h2
+        className={cn(docsTypography.h2, "flex items-center gap-2", className)}
+        {...props}
+      >
+        <Icon
+          aria-hidden="true"
+          className={cn(
+            "size-6 shrink-0",
+            guidance === "do"
+              ? "text-success-800 dark:text-success-300"
+              : "text-error-700 dark:text-error-300"
+          )}
+        />
+        {children}
+      </h2>
+    );
+  },
   h3: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3 className={cn(docsTypography.h3, className)} {...props} />
   ),
@@ -230,6 +269,7 @@ export const mdxComponents: MDXComponents = {
   ...libraryComponents,
   ChevronDownIcon,
   ChatPreview,
+  ButtonLoadingPreview,
   CookiesBannerPreview,
   FeedbackFormPreview,
   MessageActionsPreview,

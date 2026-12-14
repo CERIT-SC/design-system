@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <Tabs defaultValue="account" className="w-[400px]">
-      <TabsList className="grid w-full grid-cols-2">
+      <TabsList>
         <TabsTrigger value="account">Account</TabsTrigger>
         <TabsTrigger value="password">Password</TabsTrigger>
       </TabsList>
@@ -75,6 +75,21 @@ export const Default: Story = {
           </CardFooter>
         </Card>
       </TabsContent>
+    </Tabs>
+  ),
+};
+
+export const Segmented: Story = {
+  render: () => (
+    <Tabs defaultValue="day" className="w-[400px]">
+      <TabsList variant="segmented">
+        <TabsTrigger value="day">Day</TabsTrigger>
+        <TabsTrigger value="week">Week</TabsTrigger>
+        <TabsTrigger value="month">Month</TabsTrigger>
+      </TabsList>
+      <TabsContent value="day">Events for today.</TabsContent>
+      <TabsContent value="week">Events for this week.</TabsContent>
+      <TabsContent value="month">Events for this month.</TabsContent>
     </Tabs>
   ),
 };

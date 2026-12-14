@@ -68,9 +68,14 @@ export function ComponentOverviewCard({
           inert
         >
           <div className="flex h-56 items-center justify-center overflow-hidden p-3">
+            {/* Definite width, not shrink-to-fit: percentage widths in previews
+                (e.g. Bubble's max-w-[80%]) need a size to resolve against, or
+                they collapse below their content. Divided by the zoom so the
+                scaled result still fits the viewport. */}
             <div
-              className="origin-center"
+              className="flex shrink-0 origin-center justify-center"
               style={{
+                width: `${String(100 / safeZoom)}%`,
                 transform: `scale(${String(safeZoom)})`,
               }}
             >

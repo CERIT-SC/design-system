@@ -118,6 +118,18 @@ Cards display related content and actions in a structured container with header,
   </div>
 </ComponentPreview>
 
+## When to use
+
+- Grouping related content and actions about one subject, such as a project, a service or a resource.
+- Showing a collection of similar items side by side.
+
+## When not to use
+
+- Page-level layout or plain text sections: use headings and spacing.
+- Important messages the user must notice: use an [Alert](/docs/components/primitives/alert). Do not use a coloured card as a substitute.
+- Content that is hidden until opened: use an [Accordion](/docs/components/primitives/accordion).
+- Tabular data: use a [Table](/docs/components/primitives/table).
+
 ## Usage
 
 ### Default Card
@@ -242,7 +254,11 @@ Use `CardMedia` to display images that extend to the edges of the card:
 
 ```tsx
 <Card className="w-full max-w-sm">
-  <CardMedia src="/path/to/image.jpg" alt="Description" aspectRatio="video" />
+  <CardMedia
+    src="/path/to/image.jpg"
+    alt="Photo of the data centre hall"
+    aspectRatio="video"
+  />
   <CardHeader>
     <CardTitle>Card with Image</CardTitle>
     <CardDescription>Visual content</CardDescription>
@@ -287,6 +303,70 @@ import Image from "next/image";
 
 When `asChild` is `true`, CardMedia will clone and render the child element instead of an `<img>` tag, passing all styling and props to it.
 
+## Heading level
+
+`CardTitle` renders an `h3` by default. When the card sits under a different heading level, use `asChild` and supply the element, so the page outline stays correct:
+
+```tsx
+<CardTitle asChild>
+  <h2>Project overview</h2>
+</CardTitle>
+```
+
+## Link cards
+
+To make a whole card clickable, put one link inside the title and stretch it over the card with a pseudo-element. Keep a single link per card so keyboard users hear one clear target.
+
+```tsx
+<Card animation="translate" className="relative">
+  <CardHeader>
+    <CardTitle asChild>
+      <h2>
+        <a href="/guides/storage" className="after:absolute after:inset-0">
+          Storage guide
+        </a>
+      </h2>
+    </CardTitle>
+    <CardDescription>How to request and manage storage</CardDescription>
+  </CardHeader>
+</Card>
+```
+
+- The link text describes the destination. Avoid "Read more" (WCAG 2.4.4).
+- When the card image only repeats the title, give it `alt=""` so it is not announced twice.
+- Do not place other buttons or links in a link card; they would sit under the stretched link.
+
+## Variants and states
+
+- `variant`: `default`, `primary`, `secondary` or `tertiary` set the surface colour. Use `default` unless the card needs emphasis.
+- `animation`: `static` (default) or `translate`. Use `translate` only on clickable cards. The lift is disabled for users who prefer reduced motion.
+- Interactive, loading, invalid and read-only states belong to the content inside the card; the card has none of its own.
+
+## Content
+
+- Title: short, sentence case, unique among sibling cards.
+- Description: one line that adds information instead of repeating the title.
+- Put at most one primary action in `CardFooter`.
+- Keep cards in a set similar in length and structure.
+
+## Accessibility
+
+### Handled by the component
+
+- Semantic parts: the title is a real heading and the card itself adds no ARIA role.
+- `CardMedia` renders an `img`, so it follows normal alt text rules.
+
+### Your responsibility
+
+- Choose the heading level with `asChild` so the outline stays logical (WCAG 1.3.1, 2.4.6).
+- Write meaningful `alt` text for informative images and `alt=""` for decorative ones (WCAG 1.1.1).
+- Do not rely on colour alone to convey a card's meaning (WCAG 1.4.1).
+- Make a clickable card focusable through its link and keep a visible focus indicator (WCAG 2.4.7).
+
+### Keyboard
+
+A card is not interactive. Tab moves through the links and buttons inside it in DOM order.
+
 ## Components
 
 | Component         | Description                               |
@@ -305,12 +385,20 @@ When `asChild` is `true`, CardMedia will clone and render the child element inst
 
 ### Card
 
-| Prop      | Type                                                              | Default   | Description              |
-| --------- | ----------------------------------------------------------------- | --------- | ------------------------ |
+| Prop      | Type                                                | Default   | Description              |
+| --------- | --------------------------------------------------- | --------- | ------------------------ |
 | variant   | `default` \| `primary` \| `secondary` \| `tertiary` | `default` | Visual style variant     |
-| animation | `static` \| `translate`                                           | `static`  | Hover animation behavior |
-| className | string                                                            | -         | Additional CSS classes   |
-| ...props  | React.ComponentProps                                              | -         | Native div props         |
+| animation | `static` \| `translate`                             | `static`  | Hover animation behavior |
+| className | string                                              | -         | Additional CSS classes   |
+| ...props  | React.ComponentProps                                | -         | Native div props         |
+
+### CardTitle
+
+| Prop      | Type                 | Default | Description                                 |
+| --------- | -------------------- | ------- | ------------------------------------------- |
+| asChild   | boolean              | `false` | Render the child element (for example `h2`) |
+| className | string               | -       | Additional CSS classes                      |
+| ...props  | React.ComponentProps | -       | Native `h3` props                           |
 
 ### CardHeader/CardFooter/CardContent
 
@@ -344,3 +432,10 @@ Cards are responsive by default. Use `w-full` with `max-w-*` utility classes to 
   ...
 </Card>
 ```
+
+## Related
+
+- [Alert](/docs/components/primitives/alert) for messages that need attention
+- [Button](/docs/components/primitives/button) for card actions
+- [Accordion](/docs/components/primitives/accordion) for collapsible content
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/card/overview

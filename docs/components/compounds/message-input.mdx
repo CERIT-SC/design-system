@@ -6,6 +6,15 @@ The composer for a chat interface: an auto-growing textarea, a send button that 
   <MessageInputPreview />
 </ComponentPreview>
 
+## When to use
+
+- As the composer of a chat or assistant interface, with optional attachments and a stop control during streaming.
+
+## When not to use
+
+- For long-form or structured input. Use a [Form](/docs/components/primitives/form) with [Textarea](/docs/components/primitives/textarea).
+- For a single search term. Use [Searchbar](/docs/components/compounds/searchbar).
+
 ## Usage
 
 ```tsx
@@ -209,8 +218,19 @@ Match the height of the built-in controls: the attach button is 32px, so trim a 
 
 ## Accessibility
 
+### Handled by the component
+
 Every icon-only control carries a visually hidden label: "Send message", "Stop generating", "Attach files", and `Remove {filename}` per chip. The composer is a real `<form>`, so Enter submission and browser autofill work as expected. The focus ring is drawn around the whole composer with `focus-within`, not the bare textarea.
+
+### Your responsibility
+
+- The textarea has no visible label of its own. Pass `aria-label` (for example "Message") or tie a visible [Label](/docs/components/primitives/label) to it, and make the placeholder a hint, not the only name (WCAG 1.3.1, 3.3.2).
+- Disable sending, not typing, while a reply is in flight, and say why in text.
+- Announce status changes such as "Generating" or "Upload failed" through a live region (WCAG 4.1.3).
+- State the Enter and Shift + Enter behaviour near the field if users may expect the opposite.
 
 ## Related
 
 [Message Scroller](/docs/components/compounds/message-scroller) for the transcript, and [Chat](/docs/components/compounds/chat) for the surrounding layout.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/textarea/overview

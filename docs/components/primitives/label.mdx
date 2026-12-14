@@ -1,19 +1,30 @@
 # Label
 
-Labels provide accessible text descriptions for form inputs. They improve accessibility and user experience.
+A label names a form control in text. Every field needs one so people, and assistive technology, know what to enter.
 
 <ComponentPreview>
   <div className="flex flex-col gap-4">
     <div className="flex flex-col gap-1.5">
       <Label htmlFor="label-name">Full name</Label>
-      <Input id="label-name" placeholder="Enter your name" />
+      <Input id="label-name" autoComplete="name" />
     </div>
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor="label-email">Email address</Label>
-      <Input id="label-email" type="email" placeholder="Enter your email" />
+      <Label htmlFor="label-email">Email address (optional)</Label>
+      <Input id="label-email" type="email" autoComplete="email" />
     </div>
   </div>
 </ComponentPreview>
+
+## When to use
+
+- Always, for every input, textarea, select, checkbox, radio and switch.
+- Inside react-hook-form fields use `FormLabel`, which wires `htmlFor` for you (see [Form](/docs/components/primitives/form)).
+
+## When not to use
+
+- Do not use a label as a heading for a group of controls. Use [Fieldset](/docs/components/primitives/fieldset) with a legend.
+- Do not replace a label with a placeholder. Placeholders disappear while typing. See [Input](/docs/components/primitives/input).
+- For icon-only controls with no room for text, use `aria-label` on the control instead.
 
 ## Usage
 
@@ -24,6 +35,35 @@ import { Label } from "@e-infra/design-system"
 <Input id="email" type="email" />
 ```
 
+## Variants and states
+
+- A label has no variants. Inside `FormLabel` it turns red when the field has an error (`data-error`).
+- Labels of disabled controls dim automatically through the peer and group disabled selectors.
+
+## Content
+
+- Place the label above the field and keep it short, in sentence case.
+- No trailing colon.
+- Do not use asterisks. Write "Required" or "Optional" in words, and mark whichever applies to the minority of fields in the form.
+- Put hints and format examples in `FormDescription`, not in the label.
+
+## Accessibility
+
+### Handled by the component
+
+- Radix Label renders a native `label`, so clicking the text focuses or toggles the control.
+- With `htmlFor` the control's accessible name is the label text.
+
+### Your responsibility
+
+- Always set `htmlFor` to the control's `id` (WCAG 1.3.1 and 3.3.2). The `id` must be unique on the page.
+- Keep the visible label text inside the accessible name (WCAG 2.5.3).
+- Make the label specific enough to be understood out of context, for example "Home phone" instead of "Phone" when both exist.
+
+### Keyboard
+
+Labels are not focusable. Activating the label with a pointer moves focus to its control.
+
 ## Props
 
 | Prop      | Type                 | Default | Description                           |
@@ -32,6 +72,7 @@ import { Label } from "@e-infra/design-system"
 | className | string               | -       | Additional CSS classes                |
 | ...props  | React.ComponentProps | -       | Radix UI Label props                  |
 
-## Accessibility
+## Related
 
-When paired with the `htmlFor` prop, labels automatically associate with their inputs and announce the label text when the input receives focus.
+- [Input](/docs/components/primitives/input), [Textarea](/docs/components/primitives/textarea), [Form](/docs/components/primitives/form), [Fieldset](/docs/components/primitives/fieldset)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/label/overview

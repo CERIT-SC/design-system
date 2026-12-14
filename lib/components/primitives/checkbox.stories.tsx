@@ -54,6 +54,15 @@ export const DisabledChecked: Story = {
   ),
 };
 
+export const ReadOnly: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Checkbox id="checkbox-readonly" readOnly defaultChecked />
+      <Label htmlFor="checkbox-readonly">Terms accepted on 12 March</Label>
+    </div>
+  ),
+};
+
 export const WithLabel: Story = {
   render: () => (
     <div className="flex items-center gap-2">

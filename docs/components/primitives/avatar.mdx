@@ -5,11 +5,11 @@ Avatars display user profile images or initials as placeholders when images are 
 <ComponentPreview>
   <div className="flex flex-wrap gap-6 items-center">
     <Avatar>
-      <AvatarImage src="https://github.com/shadcn.png" alt="Avatar" />
+      <AvatarImage src="https://github.com/shadcn.png" alt="Chloe Nguyen" />
       <AvatarFallback>CN</AvatarFallback>
     </Avatar>
     <Avatar className="size-12">
-      <AvatarImage src="https://github.com/shadcn.png" alt="Avatar" />
+      <AvatarImage src="https://github.com/shadcn.png" alt="Jonas Dvorak" />
       <AvatarFallback>JD</AvatarFallback>
     </Avatar>
     <Avatar className="size-16">
@@ -21,13 +21,23 @@ Avatars display user profile images or initials as placeholders when images are 
   </div>
 </ComponentPreview>
 
+## When to use
+
+- Use an avatar to help people recognise a person or an account in lists, comments and headers.
+- Keep one shape and a consistent size set across the product.
+
+## When not to use
+
+- Do not use an avatar as a decorative image. Use a plain image element.
+- Do not use it for a count or a status. Use [Badge](/docs/components/primitives/badge).
+
 ## Usage
 
 ```tsx
 import { Avatar, AvatarImage, AvatarFallback } from "@e-infra/design-system"
 
 <Avatar>
-  <AvatarImage src="https://github.com/user.png" />
+  <AvatarImage src="https://github.com/user.png" alt="Jana Novak" />
   <AvatarFallback>JD</AvatarFallback>
 </Avatar>
 
@@ -35,6 +45,34 @@ import { Avatar, AvatarImage, AvatarFallback } from "@e-infra/design-system"
   <AvatarFallback>AB</AvatarFallback>
 </Avatar>
 ```
+
+## Variants and states
+
+There are no size or shape props. The default is a 40 px circle. Change the size with `className` (`size-12`, `size-16`) and keep one shape throughout the product. The fallback shows while the image loads or when it fails.
+
+## Content
+
+- Use initials in `AvatarFallback`, one or two letters, in upper case.
+- Do not put an icon or a long name in the fallback.
+
+## Accessibility
+
+### Handled by the component
+
+- The image is replaced by the fallback when it fails to load.
+
+### Your responsibility
+
+- Set `alt` on `AvatarImage` to the person's name. If the name is written right next to the avatar, use `alt=""` so it is not read twice.
+- Never use `alt="Avatar"` or `alt="User"`, which says nothing.
+- Fallback initials are read as letters. When the avatar is the only identification, add a visually hidden name next to it.
+
+## Related
+
+- [Badge](/docs/components/primitives/badge) for counts
+- [Message](/docs/components/compounds/message) for chat rows that include an avatar
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/avatar/overview
 
 ## Components
 

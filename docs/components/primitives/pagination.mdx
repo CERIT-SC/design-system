@@ -1,24 +1,58 @@
 # Pagination
 
-Pagination provides navigation controls for multi-page content with page numbers, previous/next buttons, and ellipsis.
+Pagination provides navigation controls for multi-page content with page numbers, previous and next links, and an ellipsis for skipped pages.
 
 <ComponentPreview>
-<Pagination>
-  <PaginationContent>
-    <PaginationItem><PaginationPrevious href="#" /></PaginationItem>
-    <PaginationItem><PaginationLink href="#">1</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationLink href="#" isActive>2</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationLink href="#">3</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationEllipsis /></PaginationItem>
-    <PaginationItem><PaginationNext href="#" /></PaginationItem>
-  </PaginationContent>
-</Pagination>
+  <Pagination>
+    <PaginationContent>
+      <PaginationItem>
+        <PaginationPrevious href="#" />
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#">1</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#" isActive>
+          2
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#">3</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationEllipsis />
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationNext href="#" />
+      </PaginationItem>
+    </PaginationContent>
+  </Pagination>
 </ComponentPreview>
+
+## When to use
+
+- Long lists or search results split over several pages, where users may want to jump to a specific page.
+- Content where the position in the set matters (page 3 of 12).
+
+## When not to use
+
+- Steps of a process. Use [Stepper](/docs/components/primitives/stepper).
+- Moving up a site hierarchy. Use [Breadcrumb](/docs/components/primitives/breadcrumb).
+- Switching between views of the same content. Use [Tabs](/docs/components/primitives/tabs).
+- Showing how far along a task is. Use [Progress](/docs/components/primitives/progress).
 
 ## Usage
 
 ```tsx
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from '@e-infra/design-system'
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
+} from "@e-infra/design-system";
 
 <Pagination>
   <PaginationContent>
@@ -29,45 +63,88 @@ import { Pagination, PaginationContent, PaginationItem, PaginationLink, Paginati
       <PaginationLink href="#">1</PaginationLink>
     </PaginationItem>
     <PaginationItem>
-      <PaginationLink href="#" isActive>2</PaginationLink>
+      <PaginationLink href="#" isActive>
+        2
+      </PaginationLink>
     </PaginationItem>
     <PaginationItem>
       <PaginationLink href="#">3</PaginationLink>
     </PaginationItem>
-    <PaginationEllipsis />
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
     <PaginationItem>
       <PaginationNext href="#" />
     </PaginationItem>
   </PaginationContent>
-</Pagination>
+</Pagination>;
 ```
+
+## Variants and states
+
+- The current page is set with `isActive` on `PaginationLink`; it renders `aria-current="page"` and the outline style.
+- `PaginationLink` sizes: `icon` (default), `default`, `sm`, `lg`.
+- Disabled, invalid, read-only and loading states are not supported. Omit Previous on the first page and Next on the last, or render them with your own disabled styling.
+- Wrap every child of `PaginationContent`, including `PaginationEllipsis`, in a `PaginationItem` so the list markup stays valid.
+
+## Content
+
+- Page links show only the number. Previous and next show the text "Previous" and "Next" on wider screens; on small screens the text hides and the accessible name remains.
+- Show the first page, the last page, the current page and its neighbours; collapse the rest into an ellipsis.
+
+## Accessibility
+
+### Handled by the component
+
+- The root is a `nav` landmark with the accessible name "Pagination" (override with `aria-label`).
+- Previous and next carry the names "Previous page" and "Next page" (override with `aria-label`).
+- The active link exposes `aria-current="page"`.
+- The ellipsis includes hidden text "More pages".
+
+### Your responsibility
+
+- If a page has more than one pagination, give each a distinct `aria-label` (for example "Results pages") so the landmarks differ (WCAG 2.4.1).
+- Render real links (`href`) or use `asChild` with your router link, so navigation works without a script and is announced as a link (WCAG 4.1.2).
+- Translate the default English labels if your UI is not in English.
+
+### Keyboard
+
+| Key             | Action                  |
+| --------------- | ----------------------- |
+| Tab / Shift+Tab | Move between page links |
+| Enter           | Follow the focused link |
 
 ## Components
 
-| Component | Description |
-|-----------|-------------|
-| `Pagination` | Container (nav element) |
-| `PaginationContent` | Content wrapper (ul) |
-| `PaginationItem` | Individual item (li) |
-| `PaginationLink` | Page number link |
-| `PaginationPrevious` | Previous page button |
-| `PaginationNext` | Next page button |
-| `PaginationEllipsis` | Ellipsis indicator |
+| Component            | Description             |
+| -------------------- | ----------------------- |
+| `Pagination`         | Container (nav element) |
+| `PaginationContent`  | Content wrapper (ul)    |
+| `PaginationItem`     | Individual item (li)    |
+| `PaginationLink`     | Page number link        |
+| `PaginationPrevious` | Previous page button    |
+| `PaginationNext`     | Next page button        |
+| `PaginationEllipsis` | Ellipsis indicator      |
 
 ## Props
 
 ### PaginationLink
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| isActive | boolean | `false` | Current page indicator |
-| size | `default` \| `sm` \| `lg` \| `icon` | `icon` | Button size |
-| className | string | - | Additional CSS classes |
-| ...props | React.AnchorHTMLAttributes | - | Native anchor props |
+| Prop      | Type                                | Default | Description            |
+| --------- | ----------------------------------- | ------- | ---------------------- |
+| isActive  | boolean                             | `false` | Current page indicator |
+| size      | `default` \| `sm` \| `lg` \| `icon` | `icon`  | Button size            |
+| className | string                              | -       | Additional CSS classes |
+| ...props  | React.AnchorHTMLAttributes          | -       | Native anchor props    |
 
 ### PaginationPrevious/PaginationNext
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | string | - | Additional CSS classes |
-| ...props | PaginationLink props | - | Extended PaginationLink props |
+| Prop      | Type                 | Default | Description                   |
+| --------- | -------------------- | ------- | ----------------------------- |
+| className | string               | -       | Additional CSS classes        |
+| ...props  | PaginationLink props | -       | Extended PaginationLink props |
+
+## Related
+
+- [Breadcrumb](/docs/components/primitives/breadcrumb), [Stepper](/docs/components/primitives/stepper), [Table](/docs/components/primitives/table) for the data being paged.
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/pagination/overview

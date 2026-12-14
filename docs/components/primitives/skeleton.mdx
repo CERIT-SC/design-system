@@ -1,29 +1,47 @@
 # Skeleton
 
-Skeleton screens display content placeholders while data is loading, improving perceived performance.
+A skeleton is a grey placeholder that mirrors the shape of content while it loads, so the page does not jump when the data arrives.
 
 <ComponentPreview>
-<div className="flex flex-col gap-6 w-full max-w-sm">
-  <div className="flex items-center gap-4">
-    <Skeleton className="size-12 rounded-full" />
-    <div className="flex flex-col gap-2 flex-1">
-      <Skeleton className="h-4 w-3/4" />
-      <Skeleton className="h-3 w-1/2" />
+  <div className="flex flex-col gap-6 w-full max-w-sm">
+    <div className="flex items-center gap-4">
+      <Skeleton className="size-12 rounded-full" />
+      <div className="flex flex-col gap-2 flex-1">
+        <Skeleton className="h-4 w-3/4" />
+        <Skeleton className="h-3 w-1/2" />
+      </div>
+    </div>
+    <Skeleton className="h-32 w-full rounded-lg" />
+    <div className="flex flex-col gap-2">
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-5/6" />
+      <Skeleton className="h-4 w-4/6" />
     </div>
   </div>
-  <Skeleton className="h-32 w-full rounded-lg" />
-  <div className="flex flex-col gap-2">
-    <Skeleton className="h-4 w-full" />
-    <Skeleton className="h-4 w-5/6" />
-    <Skeleton className="h-4 w-4/6" />
-  </div>
-</div>
 </ComponentPreview>
+
+## When to use
+
+- Loading content whose layout you already know: cards, lists, tables, profile headers.
+- Loads that take longer than about a second.
+
+## When not to use
+
+- Unknown layout or a single action. Use [Spinner](/docs/components/primitives/spinner).
+- Measurable progress. Use [Progress](/docs/components/primitives/progress).
+- Very fast loads. Showing nothing avoids a flash of placeholders.
 
 ## Usage
 
 ```tsx
 import { Skeleton } from '@e-infra/design-system'
+
+// Hide the placeholders, mark the region busy
+<div aria-busy="true" aria-label="Loading profile" role="group">
+  <div aria-hidden="true">
+    <Skeleton className="h-12 w-full" />
+  </div>
+</div>
 
 <Skeleton className="h-12 w-full" />
 <Skeleton className="h-4 w-3/4" />
@@ -32,16 +50,47 @@ import { Skeleton } from '@e-infra/design-system'
 
 ## Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Native div props |
+| Prop      | Type                 | Default | Description            |
+| --------- | -------------------- | ------- | ---------------------- |
+| className | string               | -       | Additional CSS classes |
+| ...props  | React.ComponentProps | -       | Native div props       |
 
 ## Usage Patterns
 
-| Pattern | Use Case |
-|---------|----------|
-| `h-12 w-full` | Full-width text line |
-| `h-4 w-3/4` | Partial text line |
+| Pattern                  | Use Case              |
+| ------------------------ | --------------------- |
+| `h-12 w-full`            | Full-width text line  |
+| `h-4 w-3/4`              | Partial text line     |
 | `h-24 w-24 rounded-full` | Circular avatar/image |
-| `h-48 w-full rounded-lg` | Image card |
+| `h-48 w-full rounded-lg` | Image card            |
+
+## Variants and states
+
+- One look only. Shape comes from `className` (size, `rounded-full`, `rounded-lg`).
+- Match the real content: same widths, heights and spacing.
+- Loading, invalid, read-only and disabled states are not supported. The skeleton itself is the loading state.
+
+## Content
+
+A skeleton holds no text. Do not put words inside it. If people need an explanation, show visible text such as "Loading projects" beside or above it.
+
+## Accessibility
+
+### Handled by the component
+
+- The pulse slows down when the user prefers reduced motion, rather than stopping.
+
+### Your responsibility
+
+- Skeletons are plain `div`s with no role, so screen readers get no hint. Set `aria-hidden="true"` on the placeholders and `aria-busy="true"` on the region being loaded (WCAG 4.1.2).
+- Give the region a name, or announce completion in a live region once the content arrives (WCAG 4.1.3).
+- Remove `aria-busy` when content is ready.
+
+### Keyboard
+
+Not interactive. Skeletons are never focusable.
+
+## Related
+
+- [Spinner](/docs/components/primitives/spinner), [Progress](/docs/components/primitives/progress).
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/skeleton/overview

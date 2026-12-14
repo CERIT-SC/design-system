@@ -66,6 +66,16 @@ Footer is a page footer built as a compound component. It is composed from: `Foo
   </div>
 </ComponentPreview>
 
+## When to use
+
+- At the bottom of every page for secondary links, legal text, contact details and the copyright line.
+- As the consistent place users look for privacy, accessibility and contact information.
+
+## When not to use
+
+- For primary navigation. Put it in the [Header](/docs/components/layout/header) or [Sidebar](/docs/components/layout/sidebar).
+- For banners that must be answered, such as consent. Use [Cookies Banner](/docs/components/compounds/cookies-banner).
+
 ## Usage
 
 ### Basic footer
@@ -275,3 +285,26 @@ Omit `copyright` to render children instead. This is the way to put a version st
 | Copyright shorthand   | `FooterMeta` renders `copyright` when given, and falls back to children when it is omitted  |
 | Responsiveness        | The content row stacks at `md:` and the meta row at `sm:`, centering their content          |
 | Custom styling        | Native `className` props allow local overrides without changing the implementation          |
+
+## Accessibility
+
+### Handled by the component
+
+- Renders a native `footer`, a contentinfo landmark when it is a direct child of `body`.
+- `FooterNavHeading` and `FooterNavLink` give link lists a visible title.
+
+### Your responsibility
+
+- Wrap each link list in `nav` with an `aria-label` such as "Legal" or "Resources", and pick a heading level for `FooterNavHeading` that fits the page outline (WCAG 1.3.1).
+- Use descriptive link text, not "click here" (WCAG 2.4.4).
+- Keep the footer text readable at 200 percent zoom (WCAG 1.4.4).
+
+### Keyboard
+
+Footer adds no key handling. Links are native and follow the DOM order.
+
+## Related
+
+[Header](/docs/components/layout/header), [Sidebar](/docs/components/layout/sidebar) and [Content](/docs/components/layout/content).
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/heading/overview

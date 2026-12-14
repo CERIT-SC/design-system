@@ -1,51 +1,107 @@
 # Switch
 
-Switches toggle between two states (on/off) with a visual toggle thumb. They are commonly used for settings and preferences.
+Switches turn a single setting on or off, and the change applies straight away. They suit settings and preferences, not form answers.
 
 <ComponentPreview>
   <div className="flex flex-col gap-4">
     <div className="flex items-center gap-3">
       <Switch id="wifi" />
-      <Label htmlFor="wifi">Wi-Fi</Label>
+      <Label htmlFor="wifi">Email notifications</Label>
     </div>
     <div className="flex items-center gap-3">
       <Switch id="bluetooth" defaultChecked />
-      <Label htmlFor="bluetooth">Bluetooth</Label>
+      <Label htmlFor="bluetooth">Weekly summary</Label>
+    </div>
+    <div className="flex items-center gap-3">
+      <Switch id="managed" readOnly defaultChecked />
+      <Label htmlFor="managed">Managed by your administrator</Label>
     </div>
     <div className="flex items-center gap-3">
       <Switch id="airplane" disabled />
       <Label htmlFor="airplane" className="text-text">
-        Airplane mode
+        Beta features
       </Label>
     </div>
   </div>
 </ComponentPreview>
 
+## When to use
+
+- A setting has two states and flipping it takes effect immediately, with no Save button.
+- The label names the setting itself, for example "Email notifications".
+
+## When not to use
+
+- The answer is submitted later with a form (consent, agreements, filters): use [Checkbox](/docs/components/primitives/checkbox).
+- A person picks one of several options: use [Radio Group](/docs/components/primitives/radio-group) or [Select](/docs/components/primitives/select).
+- The control switches a view or tool, not a setting: use [Toggle](/docs/components/primitives/toggle) or [Toggle Group](/docs/components/primitives/toggle-group).
+- The change needs a confirmation step or can be destructive: use a [Button](/docs/components/primitives/button) with a confirmation dialog.
+
 ## Usage
 
 ```tsx
-import { Switch } from "@e-infra/design-system"
-
-<Switch id="airplane-mode" />
-<Label htmlFor="airplane-mode">Airplane Mode</Label>
+import { Switch, Label } from "@e-infra/design-system"
 
 <Switch id="notifications" defaultChecked />
+<Label htmlFor="notifications">Email notifications</Label>
+
+<Switch id="managed" readOnly defaultChecked />
 ```
+
+## Variants and states
+
+| State     | How                          | Behaviour                                                                                  |
+| --------- | ---------------------------- | ------------------------------------------------------------------------------------------ |
+| Off       | default                      | Thumb on the left, pale track                                                              |
+| On        | `checked` / `defaultChecked` | Thumb on the right, filled track                                                           |
+| Invalid   | `aria-invalid`               | Error border and ring; add a visible message                                               |
+| Read-only | `readOnly`                   | Cannot be changed; stays focusable and submitted. Sets `aria-readonly` and `data-readonly` |
+| Disabled  | `disabled`                   | Dimmed, not focusable                                                                      |
+
+The component has no loading state. If saving can take time, show the result with text next to the switch and revert it on failure.
+
+## Content
+
+- The label names the setting in sentence case ("Email notifications"). It does not describe the action ("Turn on emails").
+- The on/off state is shown by the control, so do not write "On" or "Off" in the label.
+- Keep labels positive and short. Avoid negations such as "Disable tracking".
+
+## Accessibility
+
+### Handled by the component
+
+- Radix renders a `button` with `role="switch"` and keeps `aria-checked` in sync.
+- A hidden native input is rendered inside forms so the value is submitted.
+- The thumb position and the control border keep at least 3:1 contrast against the track in every theme (WCAG 1.4.11).
+- `readOnly` sets `aria-readonly` and ignores clicks and Space while keeping the control focusable.
+
+### Your responsibility
+
+- Always provide a visible label linked with `htmlFor` and `id`, or an `aria-label` (WCAG 4.1.2).
+- Avoid `required`. A switch always has a value, so "required" has no clear meaning. Use a [Checkbox](/docs/components/primitives/checkbox) for a mandatory agreement.
+- Announce the outcome of an asynchronous change, for example through a status message (WCAG 4.1.3).
+
+### Keyboard
+
+| Key   | Action                           |
+| ----- | -------------------------------- |
+| Tab   | Move focus to or from the switch |
+| Space | Toggle the focused switch        |
 
 ## Props
 
-| Prop           | Type                 | Default | Description                          |
-| -------------- | -------------------- | ------- | ------------------------------------ |
-| checked        | boolean              | -       | Checked state (controlled)           |
-| defaultChecked | boolean              | -       | Initial checked state (uncontrolled) |
-| disabled       | boolean              | `false` | Disable the switch                   |
-| required       | boolean              | `false` | Require selection                    |
-| className      | string               | -       | Additional CSS classes               |
-| ...props       | React.ComponentProps | -       | Radix UI Switch props                |
+| Prop            | Type                       | Default | Description                                                    |
+| --------------- | -------------------------- | ------- | -------------------------------------------------------------- |
+| checked         | boolean                    | -       | Checked state (controlled)                                     |
+| defaultChecked  | boolean                    | -       | Initial checked state (uncontrolled)                           |
+| onCheckedChange | (checked: boolean) => void | -       | Called when the state changes                                  |
+| readOnly        | boolean                    | `false` | Block changes; stays focusable and submitted                   |
+| disabled        | boolean                    | `false` | Disable the switch                                             |
+| required        | boolean                    | `false` | Passed to the hidden input; not recommended, see Accessibility |
+| className       | string                     | -       | Additional CSS classes                                         |
+| ...props        | React.ComponentProps       | -       | Radix UI Switch props                                          |
 
-## State
+## Related
 
-| State | Visual                        |
-| ----- | ----------------------------- |
-| Off   | Thumb on left, gray track     |
-| On    | Thumb on right, primary track |
+- [Label](/docs/components/primitives/label), [Checkbox](/docs/components/primitives/checkbox), [Toggle](/docs/components/primitives/toggle)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/switch/overview

@@ -1,0 +1,97 @@
+# Scroll Area
+
+Scroll Area wraps content in a region with custom, themed scrollbars. It is built on Radix UI and keeps native scrolling.
+
+<ComponentPreview>
+  <ScrollArea className="h-40 w-64 rounded-md border" role="region" aria-label="Release notes">
+    <div className="p-4 text-sm">
+      <p className="mb-2">Version 1.4: faster job scheduling.</p>
+      <p className="mb-2">Version 1.3: new storage dashboard.</p>
+      <p className="mb-2">Version 1.2: improved search.</p>
+      <p className="mb-2">Version 1.1: accessibility fixes.</p>
+      <p className="mb-2">Version 1.0: first stable release.</p>
+    </div>
+  </ScrollArea>
+</ComponentPreview>
+
+## When to use
+
+- Use it for a bounded area with its own scrolling, such as a log, a long list inside a panel or a menu body.
+- Use it when you need a consistent scrollbar look across browsers.
+
+## When not to use
+
+- Do not use it for the main page content. Let the page scroll.
+- Do not nest scroll areas. Scrolling inside scrolling is hard to use.
+- Do not use it to hide long text that people must read. Show it, or link to a full page.
+
+## Usage
+
+```tsx
+import { ScrollArea, ScrollBar } from "@e-infra/design-system";
+
+<ScrollArea className="h-72 w-48 rounded-md border" role="region" aria-label="Release notes">
+  <div className="p-4">{/* long content */}</div>
+</ScrollArea>
+
+// Horizontal scrolling
+<ScrollArea className="w-96 whitespace-nowrap rounded-md border" role="region" aria-label="Services">
+  <div className="flex w-max gap-4 p-4">{/* wide content */}</div>
+  <ScrollBar orientation="horizontal" />
+</ScrollArea>
+```
+
+## Variants and states
+
+- A vertical `ScrollBar` is included. Add `<ScrollBar orientation="horizontal" />` for sideways scrolling.
+- Set a fixed height or width with `className`. Without a size limit nothing scrolls.
+- The scrollbar appears when the content overflows.
+
+## Content
+
+- Make it visible that more content exists, for example by letting an item be cut off at the edge.
+- Keep the area large enough to show several lines at once.
+
+## Accessibility
+
+### Handled by the component
+
+- The scrolling viewport is focusable (`tabIndex=0`) with a visible focus ring, so keyboard users can scroll it (WCAG 2.1.1).
+- Native scroll behaviour, such as the mouse wheel and touch, is kept.
+
+### Your responsibility
+
+- A focusable scroll region needs a name. Props go to the root element, which contains the focusable viewport, so set `role="region"` together with `aria-label` or `aria-labelledby` on `ScrollArea` (WCAG 4.1.2).
+- Do not put the only way to reach important content inside a scroll area.
+- Check that interactive content inside is reachable in order with the Tab key.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| Tab | Moves focus to the scroll region, then to controls inside |
+| Up / Down arrow | Scrolls vertically |
+| Left / Right arrow | Scrolls horizontally |
+| Page Up / Page Down | Scrolls by a page |
+| Home / End | Scrolls to the start or end |
+
+## Props
+
+### ScrollArea
+
+| Prop      | Type                 | Default | Description               |
+| --------- | -------------------- | ------- | ------------------------- |
+| className | string               | -       | Additional CSS classes    |
+| ...props  | React.ComponentProps | -       | Radix UI Scroll Area props |
+
+### ScrollBar
+
+| Prop        | Type                       | Default    | Description            |
+| ----------- | -------------------------- | ---------- | ---------------------- |
+| orientation | `vertical` \| `horizontal` | `vertical` | Scrollbar direction    |
+| className   | string                     | -          | Additional CSS classes |
+
+## Related
+
+- [Resizable](/docs/components/primitives/resizable) for resizable regions
+- [Separator](/docs/components/primitives/separator) for dividing list items

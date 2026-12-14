@@ -1,0 +1,74 @@
+# Aspect Ratio
+
+Aspect Ratio keeps its content at a fixed width-to-height ratio, so images and embeds do not shift the layout while they load.
+
+<ComponentPreview>
+  <div className="w-full max-w-sm overflow-hidden rounded-md border">
+    <AspectRatio ratio={16 / 9}>
+      <div className="flex h-full w-full items-center justify-center bg-surface-raised text-sm">
+        16:9 area
+      </div>
+    </AspectRatio>
+  </div>
+</ComponentPreview>
+
+## When to use
+
+- Use it for images, video and embedded frames whose size is known only by ratio.
+- Use it to reserve space before the content loads, which avoids layout shift.
+
+## When not to use
+
+- Do not use it to crop content that carries meaning. Cropped text or faces are lost.
+- Do not use it for ordinary containers. Use `aspect-video` or `aspect-square` utilities if you only need the CSS.
+- For a loading placeholder of the same size, use [Skeleton](/docs/components/primitives/skeleton) inside the ratio box.
+
+## Usage
+
+```tsx
+import { AspectRatio } from "@e-infra/design-system";
+
+<div className="w-full max-w-sm overflow-hidden rounded-md border">
+  <AspectRatio ratio={16 / 9}>
+    <img
+      src="/screenshot.png"
+      alt="Job queue with three running jobs"
+      className="h-full w-full object-cover"
+    />
+  </AspectRatio>
+</div>;
+```
+
+## Variants and states
+
+`ratio` is a number, width divided by height. Common values are `16 / 9`, `4 / 3`, `1` and `3 / 4`. The width comes from the parent, and the height follows from the ratio. There are no other variants.
+
+## Content
+
+- Choose one ratio for a group of images, so a grid stays even.
+- Use `object-cover` only when cropping is acceptable. Otherwise use `object-contain`.
+
+## Accessibility
+
+### Handled by the component
+
+- Renders a plain wrapper. It adds no role and does not change the reading order.
+
+### Your responsibility
+
+- Give every informative image an `alt` that describes it (WCAG 1.1.1). Use `alt=""` for decorative images.
+- Give an embedded frame a `title`.
+- Do not let cropping hide information that is not in the text alternative.
+
+## Props
+
+| Prop      | Type                 | Default | Description                         |
+| --------- | -------------------- | ------- | ----------------------------------- |
+| ratio     | number               | `1`     | Width divided by height             |
+| className | string               | -       | Additional CSS classes              |
+| ...props  | React.ComponentProps | -       | Radix UI Aspect Ratio props         |
+
+## Related
+
+- [Skeleton](/docs/components/primitives/skeleton) for the loading state
+- [Card](/docs/components/primitives/card) for a framed image with text

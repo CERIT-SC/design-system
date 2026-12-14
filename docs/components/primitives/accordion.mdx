@@ -1,33 +1,45 @@
 # Accordion
 
-Accordion displays collapsible content panels that can be expanded or collapsed to show/hide content.
+An accordion stacks headings that each expand to reveal a panel of content. It keeps long, optional material out of the way.
 
 <ComponentPreview>
   <div className="w-full">
-    <Accordion type="single" collapsible>
+    <Accordion type="multiple">
       <AccordionItem value="item-1">
-        <AccordionTrigger>Is it accessible?</AccordionTrigger>
+        <AccordionTrigger>
+          What counts toward my storage quota?
+        </AccordionTrigger>
         <AccordionContent>
-          Yes. It adheres to the WAI-ARIA design pattern.
+          Files, versions and shared folders you own.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">
-        <AccordionTrigger>Is it styled?</AccordionTrigger>
+        <AccordionTrigger>Can I request more storage?</AccordionTrigger>
         <AccordionContent>
-          Yes. It comes with default styles that matches the rest of the
-          components.
+          Yes. Send a request from the project settings page.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-3">
-        <AccordionTrigger>Is it animated?</AccordionTrigger>
+        <AccordionTrigger>How long are deleted files kept?</AccordionTrigger>
         <AccordionContent>
-          Yes. It includes smooth animations for expanding and collapsing
-          content.
+          Deleted files stay recoverable for 30 days.
         </AccordionContent>
       </AccordionItem>
     </Accordion>
   </div>
 </ComponentPreview>
+
+## When to use
+
+- Optional or supporting content, such as FAQs or advanced settings, where most visitors read only one or two items.
+- Long pages that stay scannable when the details are collapsed.
+
+## When not to use
+
+- Content every user needs: show it on the page.
+- A single block of hidden content: use a [Collapsible](/docs/components/primitives/collapsible).
+- Switching between parallel views: use [Tabs](/docs/components/primitives/tabs).
+- Nesting an accordion in another accordion.
 
 ## Usage
 
@@ -39,15 +51,50 @@ import {
   AccordionContent,
 } from "@e-infra/design-system";
 
-<Accordion type="single" collapsible>
+<Accordion type="multiple">
   <AccordionItem value="item-1">
-    <AccordionTrigger>Is it accessible?</AccordionTrigger>
+    <AccordionTrigger>What counts toward my storage quota?</AccordionTrigger>
     <AccordionContent>
-      Yes. It adheres to the WAI-ARIA design pattern.
+      Files, versions and shared folders you own.
     </AccordionContent>
   </AccordionItem>
 </Accordion>;
 ```
+
+## Variants and states
+
+- `type="multiple"` lets several items stay open. Prefer it: users can compare items and are not surprised when one closes another.
+- `type="single"` keeps one item open. Radix requires `type`; this component has no default, so always set it. Add `collapsible` to allow closing the open item.
+- `disabled` works on the whole accordion or on one `AccordionItem`.
+- Loading, invalid and read-only states: not applicable.
+
+## Content
+
+- The trigger text describes what is inside, in a few words, sentence case. A question works well for FAQs.
+- Never rely on the trigger alone for essential information; the panel text must make sense by itself.
+- Keep panels short. Link to a full page for long material.
+
+## Accessibility
+
+### Handled by the component
+
+- Each trigger is a button inside a heading element, with `aria-expanded` and `aria-controls` linking it to its panel.
+- Arrow keys, Home and End move between triggers.
+
+### Your responsibility
+
+- Radix renders each trigger inside an `h3`. Make sure that level fits the page outline (WCAG 1.3.1, 2.4.6).
+- Keep trigger text unique and descriptive.
+- Do not hide content from users who may need it to complete a task.
+
+### Keyboard
+
+| Key                     | Action                                          |
+| ----------------------- | ----------------------------------------------- |
+| `Enter` / `Space`       | Toggles the focused item                        |
+| `Tab` / `Shift+Tab`     | Moves to the next or previous focusable element |
+| `ArrowDown` / `ArrowUp` | Moves focus to the next or previous trigger     |
+| `Home` / `End`          | Moves focus to the first or last trigger        |
 
 ## Components
 
@@ -62,16 +109,16 @@ import {
 
 ### Accordion
 
-| Prop          | Type                                | Default  | Description                         |
-| ------------- | ----------------------------------- | -------- | ----------------------------------- |
-| type          | `single` \| `multiple`              | `single` | Selection type                      |
-| value         | string \| string[]                  | -        | Active items (controlled)           |
-| defaultValue  | string \| string[]                  | -        | Initial active items (uncontrolled) |
-| onValueChange | (value: string \| string[]) => void | -        | Callback when value changes         |
-| collapsible   | boolean                             | -        | Allow collapsing all items          |
-| disabled      | boolean                             | `false`  | Disable the accordion               |
-| className     | string                              | -        | Additional CSS classes              |
-| ...props      | React.ComponentProps                | -        | Radix UI Accordion props            |
+| Prop          | Type                                | Default | Description                         |
+| ------------- | ----------------------------------- | ------- | ----------------------------------- |
+| type          | `single` \| `multiple`              | -       | Selection type (required)           |
+| value         | string \| string[]                  | -       | Active items (controlled)           |
+| defaultValue  | string \| string[]                  | -       | Initial active items (uncontrolled) |
+| onValueChange | (value: string \| string[]) => void | -       | Callback when value changes         |
+| collapsible   | boolean                             | -       | Allow collapsing all items          |
+| disabled      | boolean                             | `false` | Disable the accordion               |
+| className     | string                              | -       | Additional CSS classes              |
+| ...props      | React.ComponentProps                | -       | Radix UI Accordion props            |
 
 ### AccordionItem
 
@@ -88,3 +135,9 @@ import {
 | --------- | -------------------- | ------- | ---------------------- |
 | className | string               | -       | Additional CSS classes |
 | ...props  | React.ComponentProps | -       | Radix UI Trigger props |
+
+## Related
+
+- [Collapsible](/docs/components/primitives/collapsible) for one expandable block
+- [Tabs](/docs/components/primitives/tabs) for parallel views
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/details/overview

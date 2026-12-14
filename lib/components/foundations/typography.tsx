@@ -1,13 +1,21 @@
+import { Slot } from "@radix-ui/react-slot";
 import { forwardRef } from "react";
 import { cn } from "../../lib/utils";
 
+type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> & {
+  asChild?: boolean;
+};
+
+// asChild decouples the semantic level from the visual size; the default
+// element stays the matching h1-h6.
 // H1 - Main Heading
-export const H1 = forwardRef<
-  HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement>
->(function H1({ className, ...props }, ref) {
+export const H1 = forwardRef<HTMLHeadingElement, HeadingProps>(function H1(
+  { className, asChild = false, ...props },
+  ref
+) {
+  const Comp = asChild ? Slot : "h1";
   return (
-    <h1
+    <Comp
       ref={ref}
       className={cn("text-4xl font-bold tracking-tight", className)}
       {...props}
@@ -16,12 +24,13 @@ export const H1 = forwardRef<
 });
 
 // H2 - Section Heading
-export const H2 = forwardRef<
-  HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement>
->(function H2({ className, ...props }, ref) {
+export const H2 = forwardRef<HTMLHeadingElement, HeadingProps>(function H2(
+  { className, asChild = false, ...props },
+  ref
+) {
+  const Comp = asChild ? Slot : "h2";
   return (
-    <h2
+    <Comp
       ref={ref}
       className={cn("text-3xl font-semibold", className)}
       {...props}
@@ -30,19 +39,31 @@ export const H2 = forwardRef<
 });
 
 // H3 - Sub-heading
-export function H3({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn("text-2xl font-semibold", className)} {...props} />;
+export function H3({ className, asChild = false, ...props }: HeadingProps) {
+  const Comp = asChild ? Slot : "h3";
+  return (
+    <Comp className={cn("text-2xl font-semibold", className)} {...props} />
+  );
 }
 
 // H4 - Sub-section
-export function H4({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h4 className={cn("text-xl font-semibold", className)} {...props} />;
+export function H4({ className, asChild = false, ...props }: HeadingProps) {
+  const Comp = asChild ? Slot : "h4";
+  return <Comp className={cn("text-xl font-semibold", className)} {...props} />;
+}
+
+// H5 - Minor heading
+export function H5({ className, asChild = false, ...props }: HeadingProps) {
+  const Comp = asChild ? Slot : "h5";
+  return <Comp className={cn("text-lg font-semibold", className)} {...props} />;
+}
+
+// H6 - Smallest heading
+export function H6({ className, asChild = false, ...props }: HeadingProps) {
+  const Comp = asChild ? Slot : "h6";
+  return (
+    <Comp className={cn("text-base font-semibold", className)} {...props} />
+  );
 }
 
 // P - Body Text

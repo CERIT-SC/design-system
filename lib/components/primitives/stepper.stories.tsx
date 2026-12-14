@@ -179,6 +179,31 @@ export const Default: Story = {
 };
 
 /**
+ * Hides the Previous button on the first step instead of showing it disabled.
+ */
+export const HidePreviousOnFirstStep: Story = {
+  render: () => (
+    <div className="w-200">
+      <Stepper totalSteps={steps.length}>
+        <StepperHeader steps={steps} />
+        <StepperContent>
+          <Step1PublicationInfo />
+          <Step2DuplicityCheck />
+          <Step3Authors />
+          <Step4Acknowledgements />
+        </StepperContent>
+        <StepperFooter
+          hidePreviousOnFirstStep
+          previousLabel="Previous step"
+          nextLabel="Next step"
+          finishLabel="Submit"
+        />
+      </Stepper>
+    </div>
+  ),
+};
+
+/**
  * Demonstrates starting the stepper at a non-zero step index.
  * Useful when resuming a partially completed process or deep-linking
  * to a specific step in a wizard.

@@ -1,64 +1,127 @@
 # Tooltip
 
-Tooltips display additional information when users hover over or focus on an element.
+A tooltip shows a very short label or hint when a user hovers over or focuses an element.
 
 <ComponentPreview>
-<TooltipProvider>
-  <div className="flex flex-wrap gap-6 items-center">
-    <Tooltip>
-      <TooltipTrigger asChild><Button variant="outline">Hover me</Button></TooltipTrigger>
-      <TooltipContent>This is a tooltip</TooltipContent>
-    </Tooltip>
-    <Tooltip>
-      <TooltipTrigger asChild><Button>Save changes</Button></TooltipTrigger>
-      <TooltipContent>Ctrl+S</TooltipContent>
-    </Tooltip>
-  </div>
-</TooltipProvider>
+  <TooltipProvider>
+    <div className="flex flex-wrap gap-6 items-center">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="outline" size="icon" aria-label="Settings">
+            <Settings />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>Settings</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button>Save changes</Button>
+        </TooltipTrigger>
+        <TooltipContent>Ctrl+S</TooltipContent>
+      </Tooltip>
+    </div>
+  </TooltipProvider>
 </ComponentPreview>
+
+## When to use
+
+- Naming an icon-only button, where the tooltip repeats the accessible name.
+- A short hint or keyboard shortcut for a control that is already clear without it.
+
+## When not to use
+
+- Essential information, instructions or errors: write them as visible text next to the control.
+- Anything interactive (links, buttons, forms): use a [Popover](/docs/components/primitives/popover).
+- Longer explanations: use visible helper text, or a [Dialog](/docs/components/primitives/dialog).
+- Touch-only contexts. Tapping does not reliably show tooltips, so nothing important may depend on one.
 
 ## Usage
 
 ```tsx
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@e-infra/design-system'
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipProvider,
+} from "@e-infra/design-system";
 
 <TooltipProvider>
   <Tooltip>
     <TooltipTrigger>Hover me</TooltipTrigger>
     <TooltipContent>Additional information</TooltipContent>
   </Tooltip>
-</TooltipProvider>
+</TooltipProvider>;
 ```
+
+## Variants and states
+
+- `side` (default `top`), `align` and `sideOffset` (default `0`) position the tooltip. Radix flips it when there is not enough space.
+- `TooltipProvider` sets `delayDuration` (default `0`). A single `Tooltip` already wraps itself in a provider; add one around a group to share the delay.
+- Disabled buttons do not fire pointer events; wrap them in a focusable `span` if they need a tooltip.
+- Loading, invalid and read-only states: not applicable.
+
+## Content
+
+- At most about 4 words; sentence case, no final full stop.
+- Describe the control (for example "Copy link"), do not repeat visible text.
+- For shortcuts, write them plainly ("Ctrl+S").
+
+## Accessibility
+
+### Handled by the component
+
+- Radix links the trigger to the tooltip with `aria-describedby` and renders `role="tooltip"`.
+- It opens on keyboard focus as well as hover, and Escape closes it.
+- The pointer can move onto the tooltip content without it disappearing (WCAG 1.4.13).
+
+### Your responsibility
+
+- An icon-only trigger needs its own accessible name (`aria-label`), since the tooltip is only a description (WCAG 4.1.2).
+- Never hide essential information in a tooltip.
+- Keep the content non-interactive; focus never moves into it.
+
+### Keyboard
+
+| Key      | Action                                 |
+| -------- | -------------------------------------- |
+| `Tab`    | Focusing the trigger shows the tooltip |
+| `Escape` | Hides the tooltip                      |
 
 ## Components
 
-| Component | Description |
-|-----------|-------------|
-| `TooltipProvider` | Required provider wrapper |
-| `Tooltip` | Container component |
-| `TooltipTrigger` | Element that shows tooltip on hover |
-| `TooltipContent` | Tooltip content to display |
+| Component         | Description                         |
+| ----------------- | ----------------------------------- |
+| `TooltipProvider` | Required provider wrapper           |
+| `Tooltip`         | Container component                 |
+| `TooltipTrigger`  | Element that shows tooltip on hover |
+| `TooltipContent`  | Tooltip content to display          |
 
 ## Props
 
 ### TooltipProvider
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| delayDuration | number | `0` | Delay before showing tooltip (ms) |
+| Prop          | Type   | Default | Description                       |
+| ------------- | ------ | ------- | --------------------------------- |
+| delayDuration | number | `0`     | Delay before showing tooltip (ms) |
 
 ### TooltipTrigger
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| asChild | boolean | `false` | Render as child component |
-| ...props | React.HTMLAttributes | - | Native element props |
+| Prop     | Type                 | Default | Description               |
+| -------- | -------------------- | ------- | ------------------------- |
+| asChild  | boolean              | `false` | Render as child component |
+| ...props | React.HTMLAttributes | -       | Native element props      |
 
 ### TooltipContent
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| side | `top` \| `bottom` \| `left` \| `right` | `bottom` | Side to position tooltip |
-| sideOffset | number | `0` | Offset from the trigger |
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Radix UI Content props |
+| Prop       | Type                                   | Default | Description              |
+| ---------- | -------------------------------------- | ------- | ------------------------ |
+| side       | `top` \| `bottom` \| `left` \| `right` | `top`   | Side to position tooltip |
+| sideOffset | number                                 | `0`     | Offset from the trigger  |
+| className  | string                                 | -       | Additional CSS classes   |
+| ...props   | React.ComponentProps                   | -       | Radix UI Content props   |
+
+## Related
+
+- [Popover](/docs/components/primitives/popover) for interactive floating content
+- [Dialog](/docs/components/primitives/dialog) for content that must be read
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/tooltip/overview

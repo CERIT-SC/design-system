@@ -1,75 +1,152 @@
 # Form
 
-Form provides a form wrapper with built-in validation states and error messages using React Hook Form.
+Form wraps React Hook Form and wires labels, descriptions and error messages to a control for you.
 
 <ComponentPreview>
-<div className="w-full max-w-sm flex flex-col gap-4">
-  <div className="flex flex-col gap-1.5">
-    <Label htmlFor="form-email">Email</Label>
-    <Input id="form-email" type="email" placeholder="name@example.com" />
-    <p className="text-xs text-text">We will never share your email.</p>
+  <div className="w-full max-w-sm flex flex-col gap-4">
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="form-email">Email address</Label>
+      <Input
+        id="form-email"
+        type="email"
+        autoComplete="email"
+        aria-describedby="form-email-hint"
+      />
+      <p id="form-email-hint" className="text-sm text-text">
+        We will never share your email.
+      </p>
+    </div>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="form-msg">Message (optional)</Label>
+      <Textarea id="form-msg" rows={3} />
+    </div>
+    <Button type="submit">Send message</Button>
   </div>
-  <div className="flex flex-col gap-1.5">
-    <Label htmlFor="form-msg">Message</Label>
-    <Textarea id="form-msg" placeholder="Your message..." rows={3} />
-  </div>
-  <Button type="submit">Submit</Button>
-</div>
 </ComponentPreview>
+
+## When to use
+
+- Forms that need validation, with react-hook-form already in the project.
+
+## When not to use
+
+- Simple forms without validation: use native `form`, [Label](/docs/components/primitives/label) and [Input](/docs/components/primitives/input) directly, as in the preview above.
+- Grouping related controls: add [Fieldset](/docs/components/primitives/fieldset) around the `FormItem`s.
 
 ## Usage
 
 ```tsx
-import { Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormField } from '@e-infra/design-system'
+import {
+  Form,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormDescription,
+  FormMessage,
+  FormField,
+} from "@e-infra/design-system";
 
-<Form>
+<Form {...form}>
   <FormField
+    control={form.control}
     name="email"
     render={({ field }) => (
-      <FormItem>
-        <FormLabel>Email</FormLabel>
+      <FormItem fieldId="email">
+        <FormLabel>Email address</FormLabel>
         <FormControl>
-          <Input type="email" {...field} />
+          <Input type="email" autoComplete="email" {...field} />
         </FormControl>
-        <FormDescription>Your email address</FormDescription>
+        <FormDescription>
+          Used only for replies to this request.
+        </FormDescription>
         <FormMessage />
       </FormItem>
     )}
   />
-</Form>
+</Form>;
 ```
+
+## What FormControl wires
+
+`FormControl` passes these to its single child:
+
+- `id`: shared with `FormLabel` through `htmlFor`.
+- `aria-describedby`: lists the description and message ids, but only while those parts are rendered.
+- `aria-invalid`: true when the field has an error.
+
+`Form` is react-hook-form's `FormProvider`, so these parts only work inside `FormField`. There is no non-react-hook-form version; for plain forms wire `htmlFor`, `id` and `aria-describedby` yourself.
+
+## Variants and states
+
+- Invalid: `FormMessage` shows the error, `FormLabel` and the control turn red.
+- No read-only or loading state at the `Form` level. Use `readOnly` on the control, and the `loading` prop on the submit button where available.
+- Never disable the submit button to enforce validation. Let people submit and show what to fix.
+
+## Content
+
+`FormMessage` is the validation message.
+
+- Place it directly below the field.
+- Show it after the field loses focus or after a submit attempt, never while the person is still typing the first time.
+- Start with the name of the field, then say what is wrong and how to fix it: "Email address must include @".
+- Avoid generic text such as "Error" or "Invalid value".
+- With several errors on submit, add an [Error summary](/docs/components/primitives/error-summary) above the submit button.
+
+## Accessibility
+
+### Handled by the component
+
+- Label, control, description and message are linked by id.
+- `aria-invalid` follows the field state.
+
+### Your responsibility
+
+- Use `noValidate` on the form if you rely on these messages instead of the browser's bubbles.
+- Do not rely on colour alone for errors; the message text carries the meaning (WCAG 1.4.1, 3.3.1).
+- Offer suggestions to fix an error where you can (WCAG 3.3.3).
+- Set `fieldId` when something else must link to the field, such as an error summary link.
+
+### Keyboard
+
+Standard form behaviour: Tab moves between fields, Enter in an input submits the form.
 
 ## Components
 
-| Component | Description |
-|-----------|-------------|
-| `Form` | FormProvider wrapper |
-| `FormItem` | Form field wrapper |
-| `FormLabel` | Accessible label |
-| `FormControl` | Form control wrapper |
-| `FormDescription` | Helper text |
-| `FormMessage` | Validation error message |
-| `FormField` | Field controller |
+| Component         | Description              |
+| ----------------- | ------------------------ |
+| `Form`            | FormProvider wrapper     |
+| `FormItem`        | Form field wrapper       |
+| `FormLabel`       | Accessible label         |
+| `FormControl`     | Form control wrapper     |
+| `FormDescription` | Helper text              |
+| `FormMessage`     | Validation error message |
+| `FormField`       | Field controller         |
 
 ## Props
 
 ### FormItem
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Native div props |
+| Prop      | Type                 | Default   | Description                                                                                           |
+| --------- | -------------------- | --------- | ----------------------------------------------------------------------------------------------------- |
+| fieldId   | string               | generated | Stable id for the control. `FormLabel htmlFor` follows it, so `href="#fieldId"` can target the field. |
+| className | string               | -         | Additional CSS classes                                                                                |
+| ...props  | React.ComponentProps | -         | Native div props                                                                                      |
 
 ### FormLabel
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | LabelPrimitive props |
+| Prop      | Type                 | Default | Description            |
+| --------- | -------------------- | ------- | ---------------------- |
+| className | string               | -       | Additional CSS classes |
+| ...props  | React.ComponentProps | -       | LabelPrimitive props   |
 
 ### FormMessage
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Native p props |
+| Prop      | Type                 | Default | Description            |
+| --------- | -------------------- | ------- | ---------------------- |
+| className | string               | -       | Additional CSS classes |
+| ...props  | React.ComponentProps | -       | Native p props         |
+
+## Related
+
+- [Label](/docs/components/primitives/label), [Input](/docs/components/primitives/input), [Textarea](/docs/components/primitives/textarea), [Fieldset](/docs/components/primitives/fieldset), [Error summary](/docs/components/primitives/error-summary)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/validation-message/overview

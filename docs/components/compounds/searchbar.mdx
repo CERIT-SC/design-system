@@ -8,6 +8,17 @@ Searchbar is a search input with a leading magnifier icon, a clear button that a
   <Searchbar placeholder="Search documentation…" shortcut="⌘ K" />
 </ComponentPreview>
 
+## When to use
+
+- To let users find content in a large site or application by typing.
+- As a shortcut next to navigation, opened through `SearchbarTrigger` and a dialog for command-style search.
+
+## When not to use
+
+- As a replacement for navigation. Search complements menus and links, so users who cannot spell what they want can still browse.
+- For filtering a short list in place. Use a plain [Input](/docs/components/primitives/input) or [Select](/docs/components/primitives/select).
+- For picking one value from a list. Use [Select](/docs/components/primitives/select) or a combobox.
+
 ## Usage
 
 ```tsx
@@ -149,3 +160,41 @@ Drop the border and rounding to seat the field flush against the top of a comman
 | Shortcut binding | Purely visual — the consuming app registers the actual key listener |
 | Responsiveness | The `shortcut` hint is hidden below `sm:`; the shell fills its container width |
 | Escape key | Not intercepted, so the field never swallows a dialog's close |
+
+## Content
+
+- The default `placeholder` ("Search…") repeats the default `aria-label` ("Search"). Pass a meaningful placeholder that describes the scope, such as "Search documentation", or set `placeholder=""` when a visible label is shown.
+- Placeholder text is not a label. When the purpose is unclear from context, add a visible [Label](/docs/components/primitives/label) above the field and tie it with `id` and `htmlFor`.
+- Set `aria-label` to the scope too ("Search documentation") when several searches appear on one page.
+- Show a clear empty-results message with a suggestion, not a blank panel.
+
+## Accessibility
+
+### Handled by the component
+
+- The input carries an accessible name through `aria-label` (default "Search").
+- The magnifier and spinner are decorative (`aria-hidden`), and the clear button is named "Clear search".
+- Escape is not intercepted, so a surrounding dialog still closes. The native search clear button is suppressed to avoid two clear controls.
+
+### Your responsibility
+
+- Announce results: render a live region (`role="status"`) with the result count so screen reader users learn that results changed (WCAG 4.1.3).
+- Pass a unique accessible name when there is more than one search on a page.
+- Keep the `shortcut` hint in sync with the key listener you register, and do not make it the only way in.
+- Wire `loading` to a real pending state, and tell assistive technology through the live region.
+
+### Keyboard
+
+| Key | Behaviour |
+| --- | --------- |
+| `Tab` | Moves focus into the field, then to the clear button once text exists |
+| `Enter` | Submits when the field sits in a form |
+| `Escape` | Passed through to the surrounding dialog or popover |
+
+`SearchbarTrigger` is a native button, so `Enter` and `Space` open the search surface.
+
+## Related
+
+[Input](/docs/components/primitives/input), [Command](/docs/components/primitives/command), [Dialog](/docs/components/primitives/dialog) and [Header](/docs/components/layout/header) for placement.
+
+Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/search/overview

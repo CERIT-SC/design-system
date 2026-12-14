@@ -1,26 +1,73 @@
 # Badge
 
-Badges are used to highlight small pieces of information like statuses, counts, or tags. They can be styled with different variants for context.
+Badges mark an element with a count or a very short marker, such as the number of unread messages.
 
 <ComponentPreview>
   <div className="flex flex-wrap gap-3">
-    <Badge>Default</Badge>
-    <Badge variant="secondary">Secondary</Badge>
-    <Badge variant="error">Error</Badge>
-    <Badge variant="outline">Outline</Badge>
+    <Badge>3</Badge>
+    <Badge variant="secondary">New</Badge>
+    <Badge variant="error">12</Badge>
+    <Badge variant="outline">Beta</Badge>
   </div>
 </ComponentPreview>
+
+## When to use
+
+- A count attached to another element, such as unread notifications on a nav item.
+- A short marker that is not a status, such as "New" or "Beta".
+
+## When not to use
+
+- Words that describe a category or status of an item ("Approved", "Expiring"): use [Tag](/docs/components/primitives/tag).
+- A message to the user: use [Alert](/docs/components/primitives/alert).
+- Anything clickable: Badge is not interactive. Use [Button](/docs/components/primitives/button) or a link.
+- Loading or progress: use [Progress](/docs/components/primitives/progress) or [Skeleton](/docs/components/primitives/skeleton).
 
 ## Usage
 
 ```tsx
 import { Badge } from "@e-infra/design-system"
 
-<Badge>Default</Badge>
-<Badge variant="secondary">Secondary</Badge>
-<Badge variant="error">Error</Badge>
-<Badge variant="outline">Outline</Badge>
+<Badge>3</Badge>
+<Badge variant="secondary">New</Badge>
+<Badge variant="error">12</Badge>
+<Badge variant="outline">Beta</Badge>
 ```
+
+## Variants and states
+
+| Variant     | Intent                                        |
+| ----------- | --------------------------------------------- |
+| `default`   | Primary count or marker                       |
+| `secondary` | Quieter marker                                |
+| `error`     | Counts that signal problems, such as failures |
+| `outline`   | Low emphasis, on busy backgrounds             |
+
+- There are no success, warning or info variants. For those meanings use [Tag](/docs/components/primitives/tag).
+- Invalid, read-only, disabled and loading states are not supported. The badge is static.
+- Do not rely on colour alone. The text must carry the meaning.
+
+## Content
+
+- A number or one short word. Keep it under about 3 characters for counts; show "99+" instead of long numbers.
+- Sentence case.
+- Do not put full sentences or units of time in a badge.
+
+## Accessibility
+
+### Handled by the component
+
+- Renders a plain `span` with readable colour contrast in all themes.
+
+### Your responsibility
+
+- A badge on its own is read as bare text. When it floats over an icon or has no words ("3"), name the whole parent control, for example `aria-label="Notifications, 3 unread"` on the button (WCAG 1.3.1, 4.1.2).
+- Do not use colour as the only signal (WCAG 1.4.1).
+- Do not make it interactive. If it must be, use `asChild` on a real link or button so the right element and focus ring are used.
+
+### Keyboard
+
+Not focusable and no key handling. Only an interactive element passed through `asChild` follows its own keyboard behaviour.
 
 ## Props
 
@@ -31,7 +78,7 @@ import { Badge } from "@e-infra/design-system"
 | asChild   | boolean                                          | `false`   | Render as child component |
 | ...props  | React.HTMLAttributes                             | -         | Native span props         |
 
-## Variants
+## Colours
 
 | Variant   | Background    | Border          | Text                   |
 | --------- | ------------- | --------------- | ---------------------- |
@@ -39,3 +86,8 @@ import { Badge } from "@e-infra/design-system"
 | secondary | `secondary`   | `transparent`   | `secondary-foreground` |
 | error     | `error`       | `transparent`   | `white`                |
 | outline   | `transparent` | `border-border` | `text-text`            |
+
+## Related
+
+- [Tag](/docs/components/primitives/tag), [Alert](/docs/components/primitives/alert)
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/badge/overview

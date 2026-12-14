@@ -27,16 +27,38 @@ function SelectTrigger({
   className,
   size = "default",
   children,
+  readOnly,
+  onClick,
+  onPointerDown,
+  onKeyDown,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: "sm" | "default";
+  /** Blocks opening and changing the value; stays focusable and submitted. */
+  readOnly?: boolean;
 }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
+      aria-readonly={readOnly ? true : undefined}
+      data-readonly={readOnly ? "true" : undefined}
+      // Radix skips its own open logic when the default is prevented.
+      onClick={(event) => {
+        onClick?.(event);
+        if (readOnly) event.preventDefault();
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        if (readOnly) event.preventDefault();
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        // Tab must keep moving focus; every other key would open or type-ahead.
+        if (readOnly && event.key !== "Tab") event.preventDefault();
+      }}
       className={cn(
-        "border-border-control data-[placeholder]:text-text-muted [&_svg:not([class*='text-'])]:text-text focus-visible:border-border-focus focus-visible:ring-border-focus aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 aria-invalid:border-error-600 dark:aria-invalid:border-error dark:bg-surface dark:hover:bg-surface-raised flex w-fit items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "border-border-control data-[placeholder]:text-text-muted [&_svg:not([class*='text-'])]:text-text focus-visible:border-border-focus focus-visible:ring-border-focus aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 aria-invalid:border-error-600 dark:aria-invalid:border-error dark:bg-surface dark:hover:bg-surface-raised flex w-fit items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:border-border data-[readonly=true]:bg-surface data-[readonly=true]:cursor-default data-[readonly=true]:hover:bg-surface data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

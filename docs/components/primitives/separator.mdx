@@ -1,23 +1,36 @@
 # Separator
 
-Separators display a horizontal or vertical divider line to visually separate content sections.
+A separator draws a thin horizontal or vertical line between groups of content.
 
 <ComponentPreview>
-<div className="flex flex-col gap-6 w-full max-w-sm">
-  <div>
-    <p className="text-sm font-medium">e-INFRA CZ Design System</p>
-    <p className="text-sm text-text">A library of accessible, reusable components.</p>
-    <Separator className="my-4" />
-    <div className="flex items-center gap-4 text-sm">
-      <span>Blog</span>
-      <Separator orientation="vertical" className="h-4" />
-      <span>Docs</span>
-      <Separator orientation="vertical" className="h-4" />
-      <span>Source</span>
+  <div className="flex flex-col gap-6 w-full max-w-sm">
+    <div>
+      <p className="text-sm font-medium">e-INFRA CZ Design System</p>
+      <p className="text-sm text-text">
+        A library of accessible, reusable components.
+      </p>
+      <Separator className="my-4" />
+      <div className="flex items-center gap-4 text-sm">
+        <span>Blog</span>
+        <Separator orientation="vertical" className="h-4" />
+        <span>Docs</span>
+        <Separator orientation="vertical" className="h-4" />
+        <span>Source</span>
+      </div>
     </div>
   </div>
-</div>
 </ComponentPreview>
+
+## When to use
+
+- Grouping items inside a menu, toolbar or sidebar.
+- Separating dense inline items, such as links in a footer.
+
+## When not to use
+
+- When spacing already makes the groups clear. Prefer whitespace and headings.
+- To structure a page: use headings and sections.
+- As an empty spacer or a decorative flourish.
 
 ## Usage
 
@@ -28,18 +41,48 @@ import { Separator } from '@e-infra/design-system'
 <Separator orientation="vertical" className="h-8" />
 ```
 
+## Variants and states
+
+- `orientation`: `horizontal` (default) or `vertical`. A vertical separator needs a height, for example `h-4`, or a flex parent that stretches it.
+- It has no interactive, loading, invalid or read-only states.
+
+## Content
+
+Separators carry no text. If a divider needs a label, use a heading.
+
+## Accessibility
+
+### Handled by the component
+
+- `decorative` is `true` by default, so the line is hidden from assistive technology (`role="none"`).
+- With `decorative={false}` Radix exposes `role="separator"` and the orientation.
+
+### Your responsibility
+
+- Keep `decorative` on when the line is purely visual (WCAG 1.3.1). Set `decorative={false}` only when the division carries meaning that headings do not already convey.
+- Do not use it as the only way to show that content is grouped.
+
+### Keyboard
+
+Not focusable and has no keyboard interaction.
+
 ## Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| orientation | `horizontal` \| `vertical` | `horizontal` | Direction of the separator |
-| decorative | boolean | `true` | Whether the separator is decorative |
-| className | string | - | Additional CSS classes |
-| ...props | React.ComponentProps | - | Radix UI Separator props |
+| Prop        | Type                       | Default      | Description                         |
+| ----------- | -------------------------- | ------------ | ----------------------------------- |
+| orientation | `horizontal` \| `vertical` | `horizontal` | Direction of the separator          |
+| decorative  | boolean                    | `true`       | Whether the separator is decorative |
+| className   | string                     | -            | Additional CSS classes              |
+| ...props    | React.ComponentProps       | -            | Radix UI Separator props            |
 
 ## Orientation
 
-| Orientation | CSS |
-|-------------|-----|
-| horizontal | `h-px w-full` |
-| vertical | `h-full w-px` |
+| Orientation | CSS           |
+| ----------- | ------------- |
+| horizontal  | `h-px w-full` |
+| vertical    | `h-full w-px` |
+
+## Related
+
+- [Card](/docs/components/primitives/card) for grouped content in a container
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/components/docs/divider/overview

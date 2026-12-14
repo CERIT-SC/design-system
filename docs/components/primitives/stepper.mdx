@@ -77,6 +77,18 @@ Stepper displays progress through a multi-step process, allowing users to naviga
   </Stepper>
 </ComponentPreview>
 
+## When to use
+
+- A long task that splits into 3 to 7 ordered stages, where the user needs to see progress (registration, submission, onboarding).
+- Steps that depend on each other, so later ones make sense only after earlier ones are done.
+
+## When not to use
+
+- Short forms that fit on one screen. Use a plain [Form](/docs/components/primitives/form) with grouped fields.
+- Switching between sibling views of the same content. Use [Tabs](/docs/components/primitives/tabs).
+- Navigating between pages. Use [Pagination](/docs/components/primitives/pagination) or [Breadcrumb](/docs/components/primitives/breadcrumb).
+- Inside a dialog. Dialogs are for short, focused tasks; give a multi-step flow its own page.
+
 ## Usage
 
 ```tsx
@@ -130,20 +142,20 @@ function StepperActions() {
 
 ### Stepper
 
-| Prop         | Type                   | Default | Description                                                                                                                         |
-| ------------ | ---------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| children     | React.ReactNode        | -       | Step content and child components                                                                                                   |
-| initialStep  | number                 | `0`     | Starting step index (uncontrolled mode)                                                                                             |
-| step         | number                 | -       | Controlled current step (0-based). When set, the parent owns the step and receives updates through onStepChange                      |
+| Prop         | Type                   | Default | Description                                                                                                                                                                                                                       |
+| ------------ | ---------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children     | React.ReactNode        | -       | Step content and child components                                                                                                                                                                                                 |
+| initialStep  | number                 | `0`     | Starting step index (uncontrolled mode)                                                                                                                                                                                           |
+| step         | number                 | -       | Controlled current step (0-based). When set, the parent owns the step and receives updates through onStepChange                                                                                                                   |
 | totalSteps   | number                 | -       | Total number of steps. **Always pass it** (e.g. `steps.length`). If omitted, it is inferred from the number of `Stepper`'s direct children — usually `StepperHeader`, `StepperContent` and `StepperFooter` — not from your steps. |
-| onStepChange | (step: number) => void | -       | Callback when step changes                                                                                                          |
+| onStepChange | (step: number) => void | -       | Callback when step changes                                                                                                                                                                                                        |
 
 ### StepperHeader
 
-| Prop           | Type    | Default | Description                                                                    |
-| -------------- | ------- | ------- | ------------------------------------------------------------------------------ |
-| steps          | Step[]  | -       | Array of step definitions with `label`, optional `description`, and `icon`     |
-| className      | string  | -       | Additional CSS classes                                                         |
+| Prop           | Type    | Default | Description                                                                         |
+| -------------- | ------- | ------- | ----------------------------------------------------------------------------------- |
+| steps          | Step[]  | -       | Array of step definitions with `label`, optional `description`, and `icon`          |
+| className      | string  | -       | Additional CSS classes                                                              |
 | showNavigation | boolean | `true`  | Show the built-in Previous/Next buttons. Hide them when providing custom navigation |
 
 ### StepperContent
@@ -155,15 +167,16 @@ function StepperActions() {
 
 ### StepperFooter
 
-| Prop               | Type            | Default      | Description                                       |
-| ------------------ | --------------- | ------------ | ------------------------------------------------- |
-| children           | React.ReactNode | -            | Custom footer content (overrides default buttons) |
-| className          | string          | -            | Additional CSS classes                            |
-| showDefaultButtons | boolean         | `true`       | Show default Previous/Next/Finish buttons         |
-| nextLabel          | string          | `"Next"`     | Label for Next button                             |
-| previousLabel      | string          | `"Previous"` | Label for Previous button                         |
-| finishLabel        | string          | `"Finish"`   | Label for Finish button on last step              |
-| onFinish           | () => void      | -            | Callback when Finish button is clicked            |
+| Prop                    | Type            | Default      | Description                                       |
+| ----------------------- | --------------- | ------------ | ------------------------------------------------- |
+| children                | React.ReactNode | -            | Custom footer content (overrides default buttons) |
+| className               | string          | -            | Additional CSS classes                            |
+| showDefaultButtons      | boolean         | `true`       | Show default Previous/Next/Finish buttons         |
+| nextLabel               | string          | `"Next"`     | Label for Next button                             |
+| previousLabel           | string          | `"Previous"` | Label for Previous button                         |
+| finishLabel             | string          | `"Finish"`   | Label for Finish button on last step              |
+| onFinish                | () => void      | -            | Callback when Finish button is clicked            |
+| hidePreviousOnFirstStep | boolean         | `false`      | Hide the Previous button on the first step        |
 
 ## Controlled vs Uncontrolled
 
@@ -189,88 +202,51 @@ function ControlledStepper() {
 }
 ```
 
+## Variants and states
+
+- Step state is derived from the current index: completed, current and upcoming steps get different markers.
+- Header navigation (`showNavigation`) disables Previous on the first step and Next on the last. It does not validate; validate in `onStepChange` or in your own controls.
+- `StepperFooter` shows a disabled Previous button on step 1 by default. Pass `hidePreviousOnFirstStep` to remove it there; a spacer keeps Next right-aligned. The prop only affects the first step.
+- Read-only, invalid and loading states are not supported by the stepper itself. Show validation in the step content.
+
+```tsx
+<StepperFooter
+  hidePreviousOnFirstStep
+  previousLabel="Previous step"
+  finishLabel="Submit"
+  onFinish={submit}
+/>
+```
+
+## Content
+
+- Step labels are short nouns or noun phrases in sentence case ("Contact details"), unique within the flow.
+- Name the last action for what it does. The default "Finish" is vague; prefer "Submit" or "Create account" through `finishLabel`.
+- Prefer `previousLabel="Previous step"` and `nextLabel="Next step"` when several navigation controls are on screen, so screen readers can tell them apart.
+
 ## Accessibility
 
-The Stepper component includes built-in accessibility features:
+### Handled by the component
 
-- ARIA labels on navigation buttons
-- Keyboard navigation support via clickable step indicators
-- Screen reader announcements for current step changes via a polite live region
-- Semantic HTML structure with proper landmark roles
+- Header navigation buttons carry accessible names.
+- Step changes are announced through a polite live region.
+- Step markers are clickable and reachable with the keyboard.
 
-## Examples
+### Your responsibility
 
-### With Initial Step
+- Keep the visual order of the steps equal to the DOM order (WCAG 1.3.2, 2.4.3).
+- Give every step content a heading so users know where they are after a change (WCAG 2.4.6).
+- Move focus to the start of the new step content if your flow replaces large areas of the page.
+- Do not rely on colour alone to show state; the markers already carry numbers or icons, so keep that when you customise them.
 
-Start the stepper at a specific step:
+### Keyboard
 
-```tsx
-<Stepper initialStep={2} totalSteps={steps.length}>
-  <StepperHeader steps={steps} />
-  <StepperContent>{/* Your step content */}</StepperContent>
-  <StepperFooter onFinish={() => console.log("Done")} />
-</Stepper>
-```
+| Key             | Action                                                       |
+| --------------- | ------------------------------------------------------------ |
+| Tab / Shift+Tab | Move between header buttons, step markers and footer buttons |
+| Enter / Space   | Activate the focused button or step marker                   |
 
-### Custom Footer
+## Related
 
-Provide custom navigation controls by using `useStepper()` inside a child component:
-
-```tsx
-function CustomFooterActions() {
-  const { currentStep, totalSteps, nextStep, previousStep } = useStepper();
-  const isLastStep = currentStep === totalSteps - 1;
-
-  return (
-    <StepperFooter showDefaultButtons={false}>
-      <Button
-        variant="outline"
-        onClick={previousStep}
-        disabled={currentStep === 0}
-      >
-        Back
-      </Button>
-      <Button onClick={isLastStep ? () => submit() : nextStep}>
-        {isLastStep ? "Submit" : "Continue"}
-      </Button>
-    </StepperFooter>
-  );
-}
-
-<Stepper totalSteps={steps.length}>
-  <StepperHeader steps={steps} showNavigation={false} />
-  <StepperContent>{/* Your step content */}</StepperContent>
-  <CustomFooterActions />
-</Stepper>;
-```
-
-### Step Icons
-
-Show an icon in each step marker instead of the step number. Any component accepting an optional `className` works — the stepper passes marker sizing to it:
-
-```tsx
-import { FileText, FileSearch, BookUser, CircleCheck } from "lucide-react";
-
-const steps = [
-  { label: "Publication Info", icon: FileText },
-  { label: "Duplicity Check", icon: FileSearch },
-  { label: "Authors", icon: BookUser },
-  { label: "Finish", icon: CircleCheck },
-];
-```
-
-### On Step Change Callback
-
-Track or validate before step changes:
-
-```tsx
-<Stepper
-  totalSteps={steps.length}
-  onStepChange={(step) => {
-    console.log(`Moving to step ${step}`);
-    // Perform validation or analytics here
-  }}
->
-  {/* Your stepper content */}
-</Stepper>
-```
+- [Tabs](/docs/components/primitives/tabs) for switching views, [Progress](/docs/components/primitives/progress) for a bare completion bar, [Button](/docs/components/primitives/button) for footer actions.
+- Guidance adapted from Designsystemet: https://designsystemet.no/en/patterns/button-placement-and-order

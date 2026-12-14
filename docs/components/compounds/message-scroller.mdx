@@ -8,6 +8,15 @@ The scroller fills its parent, so give it a height-constrained container. It nee
   <MessageScrollerPreview />
 </ComponentPreview>
 
+## When to use
+
+- For a transcript that grows over time, especially one that streams, where the reader may scroll away from the newest message.
+
+## When not to use
+
+- For a static list. Use a normal list or [Scroll Area](/docs/components/primitives/scroll-area).
+- For paged data. Use [Pagination](/docs/components/primitives/pagination).
+
 ## Usage
 
 ```tsx
@@ -188,10 +197,30 @@ Set it to `false` only when you want prepends to move the viewport.
 
 ## Accessibility
 
+### Handled by the component
+
 The viewport is a focusable `role="region"` labelled "Messages", so keyboard users can scroll the transcript with arrows, Page Up/Down, and Home/End. The content is a `role="log"` with `aria-relevant="additions"`, so assistive technology announces new messages rather than re-reading the transcript. The scroll button is `inert` and `aria-hidden` when its edge is already reached, keeping it out of the tab order.
+
+### Your responsibility
+
+- Set `busy` on `MessageScrollerContent` while a reply streams, so the log is announced as unfinished. The typing indicator should not be announced again on every token, see [Message Typing](/docs/components/compounds/message-typing).
+- Keep the region label ("Messages") meaningful, or override it when a page has more than one transcript.
+- Do not steal focus when messages arrive (WCAG 3.2.1).
+
+### Keyboard
+
+| Key | Behaviour |
+| --- | --------- |
+| `Tab` | Focuses the viewport, then the scroll button when it is active |
+| Arrow keys, `Page Up/Down`, `Home/End` | Scroll the transcript |
+| `Enter` / `Space` | Jumps to the newest message from the scroll button |
 
 ## Differences from shadcn/ui
 
 This is an e-INFRA implementation rather than a port. The part and prop names match, so the shadcn documentation transfers, but the scroll engine is our own: the upstream behaviour package requires React 19, while this library supports React 18 and 19.
 
 Not implemented: `defaultScrollPosition="last-anchor"`, the `scrollAnchor` prop and its anchored-streaming mode, and `useMessageScrollerVisibility`.
+
+## Related
+
+[Chat](/docs/components/compounds/chat), [Message](/docs/components/compounds/message), [Message Input](/docs/components/compounds/message-input) and [Message Typing](/docs/components/compounds/message-typing).
